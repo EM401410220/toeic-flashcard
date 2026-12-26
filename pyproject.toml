@@ -1,0 +1,42 @@
+[project]
+name = "toeic-flashcard-pipeline"
+version = "0.1.0"
+description = "Data & image pipeline for Ultra-Minimalist TOEIC Flashcard app"
+requires-python = ">=3.11"
+dependencies = [
+    "accelerate>=1.16.0",
+    "diffusers>=0.43.0",
+    "imagehash>=5.0.3",
+    "numpy>=2.4.6",
+    "open-clip-torch>=4.3.0",
+    "pillow>=11.1.0",
+    "python-dotenv>=1.2.4",
+    "requests>=2.32.3",
+    "safetensors>=0.8.0",
+    "torch>=2.6.0",
+    "torchvision>=0.21.0",
+    "transformers>=5.27.1",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128" }]
+torchvision = [{ index = "pytorch-cu128" }]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.4",
+    "ruff>=0.9.6",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests_py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

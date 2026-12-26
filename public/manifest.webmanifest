@@ -1,0 +1,18 @@
+{
+  "name": "TOEIC Flashcard — Minimalist Active Recall",
+  "short_name": "TOEIC Flash",
+  "description": "Ứng dụng học từ vựng TOEIC tối giản theo chuẩn FSRS-6, hoạt động offline Local-First.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F1FFFA",
+  "theme_color": "#568259",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

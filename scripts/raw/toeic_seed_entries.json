@@ -1,0 +1,2450 @@
+[
+  {
+    "word": "reimburse",
+    "ipa": "/ˌriːɪmˈbɜːrs/",
+    "pos": "v",
+    "meaning_vi": "hoàn tiền, bồi hoàn chi phí",
+    "topic": "Finance, Banking & Accounting",
+    "level": 750,
+    "collocations": [
+      "reimburse expenses",
+      "be reimbursed for travel costs",
+      "reimburse employees"
+    ],
+    "example_en": "The company will reimburse employees for all approved business travel expenses.",
+    "example_vi": "Công ty sẽ hoàn trả cho nhân viên toàn bộ chi phí công tác đã được phê duyệt.",
+    "visual_query": "business expense receipt cash refund office desk",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "account",
+    "ipa": "/əˈkaʊnt/",
+    "pos": "n",
+    "meaning_vi": "tài khoản ngân hàng, sổ sách kế toán",
+    "topic": "Finance, Banking & Accounting",
+    "level": 450,
+    "collocations": [
+      "open a bank account",
+      "checking account",
+      "settle an account"
+    ],
+    "example_en": "Please transfer the consulting fee directly to our corporate bank account.",
+    "example_vi": "Vui lòng chuyển phí tư vấn trực tiếp vào tài khoản ngân hàng doanh nghiệp của chúng tôi.",
+    "visual_query": "bank passbook debit card laptop online banking desk",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "budget",
+    "ipa": "/ˈbʌdʒɪt/",
+    "pos": "n",
+    "meaning_vi": "ngân sách, kinh phí dự kiến",
+    "topic": "Finance, Banking & Accounting",
+    "level": 450,
+    "collocations": [
+      "annual budget",
+      "within budget",
+      "allocate a budget"
+    ],
+    "example_en": "The marketing department completed the seasonal campaign well within budget.",
+    "example_vi": "Phòng tiếp thị đã hoàn thành chiến dịch theo mùa nằm gọn trong ngân sách.",
+    "visual_query": "calculator spreadsheet financial planner pen office table",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "deposit",
+    "ipa": "/dɪˈpɒzɪt/",
+    "pos": "v",
+    "meaning_vi": "gửi tiền vào tài khoản, đặt cọc",
+    "topic": "Finance, Banking & Accounting",
+    "level": 450,
+    "collocations": [
+      "deposit cash",
+      "pay a security deposit",
+      "direct deposit"
+    ],
+    "example_en": "All retail branches must deposit daily cash earnings before five o'clock.",
+    "example_vi": "Tất cả chi nhánh bán lẻ phải nộp doanh thu tiền mặt hằng ngày trước năm giờ chiều.",
+    "visual_query": "bank teller counter cash bills deposit slip envelope",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "invoice",
+    "ipa": "/ˈɪnvɔɪs/",
+    "pos": "n",
+    "meaning_vi": "hóa đơn thương mại, chứng từ thanh toán",
+    "topic": "Finance, Banking & Accounting",
+    "level": 600,
+    "collocations": [
+      "issue an invoice",
+      "outstanding invoice",
+      "pay an invoice promptly"
+    ],
+    "example_en": "Vendors are asked to submit an itemized invoice within ten days of delivery.",
+    "example_vi": "Các nhà cung cấp được yêu cầu gửi hóa đơn chi tiết trong vòng mười ngày sau khi giao hàng.",
+    "visual_query": "printed commercial invoice paper stamp calculator desk",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "revenue",
+    "ipa": "/ˈrɛvəˌnjuː/",
+    "pos": "n",
+    "meaning_vi": "doanh thu, tổng thu nhập",
+    "topic": "Finance, Banking & Accounting",
+    "level": 600,
+    "collocations": [
+      "annual revenue",
+      "generate revenue",
+      "quarterly revenue growth"
+    ],
+    "example_en": "Online subscriptions generated over forty percent of total revenue this quarter.",
+    "example_vi": "Các gói đăng ký trực tuyến đã tạo ra hơn bốn mươi phần trăm tổng doanh thu quý này.",
+    "visual_query": "bar chart rising revenue report business desk",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "withdraw",
+    "ipa": "/wɪðˈdrɔː/",
+    "pos": "v",
+    "meaning_vi": "rút tiền, rút lui khỏi giao dịch",
+    "topic": "Finance, Banking & Accounting",
+    "level": 600,
+    "collocations": [
+      "withdraw funds",
+      "withdraw cash from an ATM",
+      "withdraw an offer"
+    ],
+    "example_en": "Cardholders may withdraw up to five hundred dollars per day at any partner ATM.",
+    "example_vi": "Chủ thẻ có thể rút tối đa năm trăm đô la mỗi ngày tại bất kỳ cây ATM đối tác nào.",
+    "visual_query": "atm machine dispensing cash banknotes hand card",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "audit",
+    "ipa": "/ˈɔːdɪt/",
+    "pos": "n",
+    "meaning_vi": "cuộc kiểm toán, sự kiểm tra sổ sách",
+    "topic": "Finance, Banking & Accounting",
+    "level": 750,
+    "collocations": [
+      "conduct an external audit",
+      "annual financial audit",
+      "pass an audit"
+    ],
+    "example_en": "An independent firm conducts a thorough financial audit at the end of every year.",
+    "example_vi": "Một công ty độc lập tiến hành kiểm toán tài chính kỹ lưỡng vào cuối mỗi năm.",
+    "visual_query": "auditor reviewing tax folders magnifying glass calculator",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "deduct",
+    "ipa": "/dɪˈdʌkt/",
+    "pos": "v",
+    "meaning_vi": "khấu trừ, trừ vào khoản thanh toán",
+    "topic": "Finance, Banking & Accounting",
+    "level": 750,
+    "collocations": [
+      "deduct income tax",
+      "automatically deducted from pay",
+      "deduct business costs"
+    ],
+    "example_en": "Health insurance premiums are automatically deducted from your monthly paycheck.",
+    "example_vi": "Phí bảo hiểm y tế được tự động khấu trừ từ kỳ lương hằng tháng của bạn.",
+    "visual_query": "paycheck stub tax deduction breakdown pen calculator",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "fluctuate",
+    "ipa": "/ˈflʌk.tʃu.eɪt/",
+    "pos": "v",
+    "meaning_vi": "dao động, biến động lên xuống",
+    "topic": "Finance, Banking & Accounting",
+    "level": 900,
+    "collocations": [
+      "exchange rates fluctuate",
+      "fluctuate wildly",
+      "fluctuate with demand"
+    ],
+    "example_en": "Import costs tend to fluctuate whenever foreign currency exchange rates shift.",
+    "example_vi": "Chi phí nhập khẩu có xu hướng biến động mỗi khi tỷ giá ngoại tệ thay đổi.",
+    "visual_query": "currency exchange trading monitor candlestick line graph",
+    "source": "Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "dividend",
+    "ipa": "/ˈdɪv.ɪ.dend/",
+    "pos": "n",
+    "meaning_vi": "cổ tức được chia cho cổ đông",
+    "topic": "Finance, Banking & Accounting",
+    "level": 900,
+    "collocations": [
+      "pay a quarterly dividend",
+      "dividend payout",
+      "declare a dividend"
+    ],
+    "example_en": "The board voted to distribute a higher quarterly dividend to all shareholders.",
+    "example_vi": "Hội đồng quản trị đã biểu quyết chia mức cổ tức hằng quý cao hơn cho mọi cổ đông.",
+    "visual_query": "stock certificate coins financial report wooden desk",
+    "source": "Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "fiscal",
+    "ipa": "/ˈfɪskəl/",
+    "pos": "adj",
+    "meaning_vi": "thuộc năm tài chính, tài khóa",
+    "topic": "Finance, Banking & Accounting",
+    "level": 900,
+    "collocations": [
+      "current fiscal year",
+      "fiscal policy",
+      "end of the fiscal quarter"
+    ],
+    "example_en": "All departmental spending reports are due before the close of the fiscal year.",
+    "example_vi": "Tất cả báo cáo chi tiêu của các phòng ban phải nộp trước khi kết thúc năm tài chính.",
+    "visual_query": "annual financial report binder calendar desk pen",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "agreement",
+    "ipa": "/əˈɡriːmənt/",
+    "pos": "n",
+    "meaning_vi": "hợp đồng, sự thỏa thuận",
+    "topic": "Contracts & Legal",
+    "level": 450,
+    "collocations": [
+      "reach an agreement",
+      "sign a lease agreement",
+      "mutual agreement"
+    ],
+    "example_en": "Both companies reached a formal agreement after two weeks of talks.",
+    "example_vi": "Cả hai công ty đã đạt được thỏa thuận chính thức sau hai tuần đàm phán.",
+    "visual_query": "two businesspeople shaking hands signed paper desk",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "sign",
+    "ipa": "/saɪn/",
+    "pos": "v",
+    "meaning_vi": "ký tên xác nhận văn bản",
+    "topic": "Contracts & Legal",
+    "level": 450,
+    "collocations": [
+      "sign a contract",
+      "sign on the dotted line",
+      "sign off on a plan"
+    ],
+    "example_en": "Please read every page carefully before you sign the employment contract.",
+    "example_vi": "Vui lòng đọc kỹ từng trang trước khi bạn ký vào hợp đồng lao động.",
+    "visual_query": "close up hand holding fountain pen signing document",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "legal",
+    "ipa": "/ˈliːɡl/",
+    "pos": "adj",
+    "meaning_vi": "hợp pháp, thuộc về pháp lý",
+    "topic": "Contracts & Legal",
+    "level": 450,
+    "collocations": [
+      "seek legal advice",
+      "legal obligation",
+      "legal department"
+    ],
+    "example_en": "Our legal counsel reviewed the partnership terms prior to publication.",
+    "example_vi": "Cố vấn pháp lý của chúng tôi đã rà soát các điều khoản hợp tác trước khi công bố.",
+    "visual_query": "wooden gavel law books scales of justice desk",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "party",
+    "ipa": "/ˈpɑːrti/",
+    "pos": "n",
+    "meaning_vi": "bên tham gia hợp đồng hoặc giao dịch",
+    "topic": "Contracts & Legal",
+    "level": 600,
+    "collocations": [
+      "contracting parties",
+      "third-party vendor",
+      "both parties agree"
+    ],
+    "example_en": "Either party may terminate the service contract with thirty days' written notice.",
+    "example_vi": "Mỗi bên đều có thể chấm dứt hợp đồng dịch vụ bằng thông báo văn bản trước ba mươi ngày.",
+    "visual_query": "two executives reviewing folders across conference table",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "clause",
+    "ipa": "/klɔːz/",
+    "pos": "n",
+    "meaning_vi": "điều khoản cụ thể trong hợp đồng",
+    "topic": "Contracts & Legal",
+    "level": 600,
+    "collocations": [
+      "confidentiality clause",
+      "penalty clause",
+      "insert a clause"
+    ],
+    "example_en": "A penalty clause applies if the contractor fails to meet the completion deadline.",
+    "example_vi": "Một điều khoản phạt sẽ được áp dụng nếu nhà thầu không đáp ứng thời hạn hoàn thành.",
+    "visual_query": "printed contract paragraph highlighted yellow marker glasses",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "valid",
+    "ipa": "/ˈvælɪd/",
+    "pos": "adj",
+    "meaning_vi": "có hiệu lực, hợp lệ",
+    "topic": "Contracts & Legal",
+    "level": 600,
+    "collocations": [
+      "remain valid for one year",
+      "valid identification",
+      "legally valid"
+    ],
+    "example_en": "This promotional offer remains valid until the last day of December.",
+    "example_vi": "Ưu đãi khuyến mãi này vẫn còn hiệu lực cho đến ngày cuối cùng của tháng Mười Hai.",
+    "visual_query": "official stamped certificate check mark desk",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "provision",
+    "ipa": "/prəˈvɪʒn/",
+    "pos": "n",
+    "meaning_vi": "điều khoản dự phòng, quy định pháp lý",
+    "topic": "Contracts & Legal",
+    "level": 750,
+    "collocations": [
+      "under the provisions of",
+      "key contract provisions",
+      "include a provision"
+    ],
+    "example_en": "Under the provisions of the warranty, defective parts are replaced free of charge.",
+    "example_vi": "Theo các quy định của chế độ bảo hành, linh kiện lỗi được thay thế miễn phí.",
+    "visual_query": "legal binder open pages fountain pen eyeglasses",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "obligate",
+    "ipa": "/ˈɑːblɪɡeɪt/",
+    "pos": "v",
+    "meaning_vi": "ràng buộc nghĩa vụ pháp lý",
+    "topic": "Contracts & Legal",
+    "level": 750,
+    "collocations": [
+      "be obligated to pay",
+      "legally obligated",
+      "obligate the supplier"
+    ],
+    "example_en": "The license agreement obligates the distributor to maintain quality standards.",
+    "example_vi": "Thỏa thuận cấp phép ràng buộc nhà phân phối phải duy trì các tiêu chuẩn chất lượng.",
+    "visual_query": "sealed notarized document wax stamp ribbon desk",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "binding",
+    "ipa": "/ˈbaɪndɪŋ/",
+    "pos": "adj",
+    "meaning_vi": "có tính ràng buộc bắt buộc",
+    "topic": "Contracts & Legal",
+    "level": 750,
+    "collocations": [
+      "legally binding contract",
+      "binding commitment",
+      "become binding upon signature"
+    ],
+    "example_en": "Once signed by both directors, the memorandum becomes a legally binding contract.",
+    "example_vi": "Ngay khi được cả hai giám đốc ký tên, bản ghi nhớ trở thành hợp đồng ràng buộc pháp lý.",
+    "visual_query": "signed folder metal clip pen leather desk pad",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "stipulate",
+    "ipa": "/ˈstɪp.jə.leɪt/",
+    "pos": "v",
+    "meaning_vi": "quy định rõ, đặt điều kiện trong hợp đồng",
+    "topic": "Contracts & Legal",
+    "level": 900,
+    "collocations": [
+      "stipulate a deadline",
+      "as stipulated in the contract",
+      "explicitly stipulate"
+    ],
+    "example_en": "The lease stipulates that tenants must obtain permission before altering office walls.",
+    "example_vi": "Hợp đồng thuê quy định rõ khách thuê phải xin phép trước khi sửa đổi tường văn phòng.",
+    "visual_query": "legal contract document fountain pen magnifying glass",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "comply",
+    "ipa": "/kəmˈplaɪ/",
+    "pos": "v",
+    "meaning_vi": "tuân thủ quy định, chấp hành luật lệ",
+    "topic": "Contracts & Legal",
+    "level": 900,
+    "collocations": [
+      "comply with regulations",
+      "strictly comply",
+      "fail to comply with standards"
+    ],
+    "example_en": "All food processing plants must comply with national hygiene regulations.",
+    "example_vi": "Tất cả nhà máy chế biến thực phẩm phải tuân thủ các quy định vệ sinh quốc gia.",
+    "visual_query": "inspector holding clipboard green checkmarks safety helmet",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "arbitration",
+    "ipa": "/ˌɑːr.bɪˈtreɪ.ʃən/",
+    "pos": "n",
+    "meaning_vi": "sự phân xử trọng tài thương mại",
+    "topic": "Contracts & Legal",
+    "level": 900,
+    "collocations": [
+      "settle through arbitration",
+      "binding arbitration",
+      "submit a dispute to arbitration"
+    ],
+    "example_en": "Any commercial dispute will be settled through independent arbitration in Singapore.",
+    "example_vi": "Mọi tranh chấp thương mại sẽ được giải quyết thông qua trọng tài độc lập tại Singapore.",
+    "visual_query": "mediator sitting between two lawyers conference table documents",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "customer",
+    "ipa": "/ˈkʌstəmər/",
+    "pos": "n",
+    "meaning_vi": "khách hàng, người mua hàng",
+    "topic": "Marketing & Sales",
+    "level": 450,
+    "collocations": [
+      "loyal customer",
+      "attract new customers",
+      "customer satisfaction"
+    ],
+    "example_en": "Every loyal customer receives an invitation to our annual preview sale.",
+    "example_vi": "Mỗi khách hàng thân thiết đều nhận được thư mời tham dự đợt giảm giá sớm hằng năm.",
+    "visual_query": "smiling shopper holding paper bag retail store counter",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "advertise",
+    "ipa": "/ˈædvərtaɪz/",
+    "pos": "v",
+    "meaning_vi": "quảng cáo, quảng bá sản phẩm",
+    "topic": "Marketing & Sales",
+    "level": 450,
+    "collocations": [
+      "advertise online",
+      "advertise a new product",
+      "widely advertised"
+    ],
+    "example_en": "The company plans to advertise its electric scooter across major commuter stations.",
+    "example_vi": "Công ty có kế hoạch quảng cáo mẫu xe tay ga điện tại các nhà ga hành khách lớn.",
+    "visual_query": "urban billboard poster commercial display city street",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "product",
+    "ipa": "/ˈprɒdʌkt/",
+    "pos": "n",
+    "meaning_vi": "sản phẩm thương mại",
+    "topic": "Marketing & Sales",
+    "level": 450,
+    "collocations": [
+      "launch a new product",
+      "product catalog",
+      "flagship product"
+    ],
+    "example_en": "Our flagship skincare product sold out within forty-eight hours of its launch.",
+    "example_vi": "Sản phẩm chăm sóc da chủ lực của chúng tôi đã bán hết trong vòng bốn mươi tám giờ ra mắt.",
+    "visual_query": "packaged cosmetic bottle display shelf studio lighting",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "campaign",
+    "ipa": "/kæmˈpeɪn/",
+    "pos": "n",
+    "meaning_vi": "chiến dịch tiếp thị, quảng cáo",
+    "topic": "Marketing & Sales",
+    "level": 600,
+    "collocations": [
+      "launch an ad campaign",
+      "promotional campaign",
+      "nationwide campaign"
+    ],
+    "example_en": "Our digital promotional campaign boosted website traffic by thirty-five percent.",
+    "example_vi": "Chiến dịch quảng bá kỹ thuật số của chúng tôi đã tăng lượng truy cập web thêm ba mươi lăm phần trăm.",
+    "visual_query": "marketing team whiteboard sticky notes analytics laptop",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "attract",
+    "ipa": "/əˈtrækt/",
+    "pos": "v",
+    "meaning_vi": "thu hút sự chú ý hoặc khách hàng",
+    "topic": "Marketing & Sales",
+    "level": 600,
+    "collocations": [
+      "attract buyers",
+      "attract media attention",
+      "attract investment"
+    ],
+    "example_en": "Interactive booth displays helped attract hundreds of visitors at the trade fair.",
+    "example_vi": "Các gian trưng bày tương tác đã giúp thu hút hàng trăm khách tham quan tại hội chợ thương mại.",
+    "visual_query": "exhibition booth trade show visitors product banner",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "competition",
+    "ipa": "/ˌkɑːmpəˈtɪʃn/",
+    "pos": "n",
+    "meaning_vi": "sự cạnh tranh trên thị trường",
+    "topic": "Marketing & Sales",
+    "level": 600,
+    "collocations": [
+      "fierce competition",
+      "stay ahead of the competition",
+      "market competition"
+    ],
+    "example_en": "Fierce competition forced telecom providers to lower monthly subscription fees.",
+    "example_vi": "Sự cạnh tranh khốc liệt đã buộc các nhà mạng viễn thông phải giảm cước thuê bao tháng.",
+    "visual_query": "chess pieces strategy board business office table",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "persuade",
+    "ipa": "/pərˈsweɪd/",
+    "pos": "v",
+    "meaning_vi": "thuyết phục khách hàng hoặc đối tác",
+    "topic": "Marketing & Sales",
+    "level": 750,
+    "collocations": [
+      "persuade clients to upgrade",
+      "hard to persuade",
+      "persuade stakeholders"
+    ],
+    "example_en": "Free trial periods often persuade hesitant buyers to purchase the full software suite.",
+    "example_vi": "Thời gian dùng thử miễn phí thường thuyết phục người mua còn do dự chọn gói phần mềm đầy đủ.",
+    "visual_query": "salesperson presenting tablet chart to client cafe table",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "endorse",
+    "ipa": "/ɪnˈdɔːrs/",
+    "pos": "v",
+    "meaning_vi": "đại diện quảng bá, chứng thực chất lượng",
+    "topic": "Marketing & Sales",
+    "level": 750,
+    "collocations": [
+      "publicly endorse a brand",
+      "endorsed by athletes",
+      "officially endorse"
+    ],
+    "example_en": "A renowned marathon champion agreed to endorse our lightweight running shoes.",
+    "example_vi": "Một nhà vô địch marathon danh tiếng đã đồng ý làm đại diện cho dòng giày chạy siêu nhẹ của chúng tôi.",
+    "visual_query": "running shoes spotlight podium sports stadium",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "survey",
+    "ipa": "/ˈsɜːr.veɪ/",
+    "pos": "n",
+    "meaning_vi": "cuộc khảo sát thị trường, thăm dò ý kiến",
+    "topic": "Marketing & Sales",
+    "level": 750,
+    "collocations": [
+      "conduct a consumer survey",
+      "complete a brief survey",
+      "market research survey"
+    ],
+    "example_en": "Recent survey results indicate strong demand for eco-friendly packaging.",
+    "example_vi": "Kết quả khảo sát gần đây cho thấy nhu cầu cao đối với bao bì thân thiện môi trường.",
+    "visual_query": "printed questionnaire form checkboxes pen wooden clipboard",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "demographic",
+    "ipa": "/ˌdem.əˈɡræf.ɪk/",
+    "pos": "n",
+    "meaning_vi": "nhóm nhân khẩu học, phân khúc khách hàng",
+    "topic": "Marketing & Sales",
+    "level": 900,
+    "collocations": [
+      "target a younger demographic",
+      "key customer demographic",
+      "shifting demographics"
+    ],
+    "example_en": "The compact camera was designed specifically for a younger travel demographic.",
+    "example_vi": "Chiếc máy ảnh nhỏ gọn được thiết kế riêng cho phân khúc khách hàng trẻ yêu du lịch.",
+    "visual_query": "audience segmentation pie chart laptop marketing desk",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "lucrative",
+    "ipa": "/ˈluː.krə.tɪv/",
+    "pos": "adj",
+    "meaning_vi": "sinh lời cao, mang lại lợi nhuận lớn",
+    "topic": "Marketing & Sales",
+    "level": 900,
+    "collocations": [
+      "a lucrative contract",
+      "lucrative overseas market",
+      "prove highly lucrative"
+    ],
+    "example_en": "Expanding into Southeast Asia proved to be a lucrative move for the retailer.",
+    "example_vi": "Mở rộng sang Đông Nam Á đã chứng tỏ là bước đi sinh lời cao cho nhà bán lẻ này.",
+    "visual_query": "growing stack gold coins upward arrow business chart",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "penetrate",
+    "ipa": "/ˈpen.ə.treɪt/",
+    "pos": "v",
+    "meaning_vi": "thâm nhập thị trường mới",
+    "topic": "Marketing & Sales",
+    "level": 900,
+    "collocations": [
+      "penetrate a foreign market",
+      "penetrate new segments",
+      "difficult to penetrate"
+    ],
+    "example_en": "Partnering with local distributors helped the brand penetrate the regional market.",
+    "example_vi": "Hợp tác với các nhà phân phối nội địa đã giúp thương hiệu thâm nhập thị trường khu vực.",
+    "visual_query": "world map pins shipping routes business strategy desk",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "schedule",
+    "ipa": "/ˈskɛdʒuːl/",
+    "pos": "n",
+    "meaning_vi": "lịch làm việc, tiến độ dự kiến",
+    "topic": "Office & Administration",
+    "level": 450,
+    "collocations": [
+      "ahead of schedule",
+      "on a tight schedule",
+      "check the weekly schedule"
+    ],
+    "example_en": "Thanks to overtime shifts, the renovation finished three days ahead of schedule.",
+    "example_vi": "Nhờ các ca làm thêm giờ, việc cải tạo đã hoàn tất sớm hơn kế hoạch ba ngày.",
+    "visual_query": "desk calendar planner pen marked dates coffee cup",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "document",
+    "ipa": "/ˈdɑːkjəmənt/",
+    "pos": "n",
+    "meaning_vi": "tài liệu, văn bản hành chính",
+    "topic": "Office & Administration",
+    "level": 450,
+    "collocations": [
+      "attach a document",
+      "official document",
+      "review a document"
+    ],
+    "example_en": "Please store every signed tax document inside the locked filing cabinet.",
+    "example_vi": "Vui lòng lưu trữ mọi chứng từ thuế đã ký bên trong tủ hồ sơ có khóa.",
+    "visual_query": "stack of printed office documents paperclip folder desk",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "file",
+    "ipa": "/faɪl/",
+    "pos": "v",
+    "meaning_vi": "lưu hồ sơ, nộp đơn hoặc báo cáo",
+    "topic": "Office & Administration",
+    "level": 450,
+    "collocations": [
+      "file a report",
+      "file documents alphabetically",
+      "file an application"
+    ],
+    "example_en": "Administrative assistants file client contracts alphabetically for quick retrieval.",
+    "example_vi": "Trợ lý hành chính lưu trữ hợp đồng khách hàng theo thứ tự chữ cái để tra cứu nhanh.",
+    "visual_query": "metal filing cabinet labeled manila folders office",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "colleague",
+    "ipa": "/ˈkɑː.liːɡ/",
+    "pos": "n",
+    "meaning_vi": "đồng nghiệp cùng cơ quan",
+    "topic": "Office & Administration",
+    "level": 600,
+    "collocations": [
+      "senior colleague",
+      "collaborate with colleagues",
+      "former colleague"
+    ],
+    "example_en": "A senior colleague showed the new intern how to operate the photocopy machine.",
+    "example_vi": "Một đồng nghiệp lâu năm đã hướng dẫn thực tập sinh mới cách vận hành máy photocopy.",
+    "visual_query": "two office coworkers talking over laptop desk",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "stationery",
+    "ipa": "/ˈsteɪ.ʃə.ner.i/",
+    "pos": "n",
+    "meaning_vi": "văn phòng phẩm (giấy, bút, phong bì)",
+    "topic": "Office & Administration",
+    "level": 600,
+    "collocations": [
+      "order office stationery",
+      "company-branded stationery",
+      "stationery supplies"
+    ],
+    "example_en": "Receptionists restock printer paper and office stationery every Monday morning.",
+    "example_vi": "Nhân viên lễ tân bổ sung giấy in và văn phòng phẩm vào mỗi sáng thứ Hai.",
+    "visual_query": "notebooks pens stapler sticky notes neatly arranged desk",
+    "source": "Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "courier",
+    "ipa": "/ˈkʊr.i.ər/",
+    "pos": "n",
+    "meaning_vi": "nhân viên hoặc dịch vụ chuyển phát nhanh",
+    "topic": "Office & Administration",
+    "level": 600,
+    "collocations": [
+      "send by express courier",
+      "overnight courier service",
+      "sign for a courier"
+    ],
+    "example_en": "Urgent legal originals were dispatched to headquarters via overnight courier.",
+    "example_vi": "Các bản gốc pháp lý khẩn đã được gửi tới trụ sở chính qua dịch vụ chuyển phát nhanh qua đêm.",
+    "visual_query": "delivery courier handing padded envelope office reception",
+    "source": "Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "memorandum",
+    "ipa": "/ˌmem.əˈræn.dəm/",
+    "pos": "n",
+    "meaning_vi": "thông báo nội bộ, bản ghi nhớ công sở",
+    "topic": "Office & Administration",
+    "level": 750,
+    "collocations": [
+      "circulate a memorandum",
+      "internal memorandum",
+      "issue a memo to staff"
+    ],
+    "example_en": "The director circulated an internal memorandum outlining the updated dress code.",
+    "example_vi": "Giám đốc đã ban hành thông báo nội bộ nêu rõ quy định trang phục mới.",
+    "visual_query": "printed office memo sheet bulletin board pushpins",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "correspondence",
+    "ipa": "/ˌkɔːr.əˈspɑːn.dəns/",
+    "pos": "n",
+    "meaning_vi": "thư từ giao dịch, trao đổi văn bản",
+    "topic": "Office & Administration",
+    "level": 750,
+    "collocations": [
+      "business correspondence",
+      "handle incoming correspondence",
+      "written correspondence"
+    ],
+    "example_en": "All written correspondence with overseas clients must be archived in the portal.",
+    "example_vi": "Mọi thư từ giao dịch bằng văn bản với khách hàng nước ngoài phải được lưu trên cổng thông tin.",
+    "visual_query": "envelopes business letters fountain pen inbox tray",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "distribute",
+    "ipa": "/dɪˈstrɪb.juːt/",
+    "pos": "v",
+    "meaning_vi": "phân phát tài liệu, phân phối",
+    "topic": "Office & Administration",
+    "level": 750,
+    "collocations": [
+      "distribute handouts",
+      "distribute copies to staff",
+      "equally distribute tasks"
+    ],
+    "example_en": "Volunteers helped distribute printed conference booklets at the main entrance.",
+    "example_vi": "Các tình nguyện viên đã giúp phát tài liệu hội nghị in sẵn tại lối vào chính.",
+    "visual_query": "printed booklets neatly stacked registration table",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "archive",
+    "ipa": "/ˈɑːr.kaɪv/",
+    "pos": "v",
+    "meaning_vi": "lưu trữ hồ sơ lâu dài",
+    "topic": "Office & Administration",
+    "level": 900,
+    "collocations": [
+      "archive old records",
+      "digitally archived files",
+      "archive completed projects"
+    ],
+    "example_en": "Accounting records older than five years are digitally archived on secure servers.",
+    "example_vi": "Hồ sơ kế toán trên năm năm tuổi được lưu trữ số hóa trên các máy chủ bảo mật.",
+    "visual_query": "labeled archive storage boxes shelves document room",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "streamline",
+    "ipa": "/ˈstriːm.laɪn/",
+    "pos": "v",
+    "meaning_vi": "tinh gọn quy trình, tối ưu hóa thủ tục",
+    "topic": "Office & Administration",
+    "level": 900,
+    "collocations": [
+      "streamline daily operations",
+      "streamline approval workflows",
+      "streamline procedures"
+    ],
+    "example_en": "Automating leave requests helped streamline administrative approval workflows.",
+    "example_vi": "Tự động hóa đơn xin nghỉ phép đã giúp tinh gọn quy trình phê duyệt hành chính.",
+    "visual_query": "clean kanban workflow diagram monitor modern desk",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "confidential",
+    "ipa": "/ˌkɑːn.fəˈden.ʃəl/",
+    "pos": "adj",
+    "meaning_vi": "tuyệt mật, bảo mật nội bộ",
+    "topic": "Office & Administration",
+    "level": 900,
+    "collocations": [
+      "strictly confidential",
+      "keep client data confidential",
+      "confidential personnel file"
+    ],
+    "example_en": "Employee medical records must remain strictly confidential at all times.",
+    "example_vi": "Hồ sơ y tế của nhân viên phải được giữ bảo mật tuyệt đối trong mọi thời điểm.",
+    "visual_query": "manila folder stamped confidential lock office desk",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "applicant",
+    "ipa": "/ˈæp.lɪ.kənt/",
+    "pos": "n",
+    "meaning_vi": "ứng viên nộp đơn xin việc",
+    "topic": "Human Resources & Recruitment",
+    "level": 450,
+    "collocations": [
+      "qualified applicant",
+      "screen job applicants",
+      "successful applicant"
+    ],
+    "example_en": "Each applicant must submit two professional references along with a resume.",
+    "example_vi": "Mỗi ứng viên phải nộp hai người tham chiếu chuyên môn kèm theo hồ sơ xin việc.",
+    "visual_query": "resume paper cover letter pen office interview table",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "hire",
+    "ipa": "/ˈhaɪər/",
+    "pos": "v",
+    "meaning_vi": "tuyển dụng, thuê nhân sự",
+    "topic": "Human Resources & Recruitment",
+    "level": 450,
+    "collocations": [
+      "hire full-time staff",
+      "newly hired engineers",
+      "hire seasonal workers"
+    ],
+    "example_en": "The logistics center plans to hire twenty temporary staff before the holidays.",
+    "example_vi": "Trung tâm hậu cần có kế hoạch tuyển hai mươi nhân viên thời vụ trước kỳ nghỉ lễ.",
+    "visual_query": "handshake welcome badge desk modern office",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "salary",
+    "ipa": "/ˈsæləri/",
+    "pos": "n",
+    "meaning_vi": "tiền lương cố định hằng tháng/năm",
+    "topic": "Human Resources & Recruitment",
+    "level": 450,
+    "collocations": [
+      "competitive starting salary",
+      "negotiate a salary",
+      "annual salary review"
+    ],
+    "example_en": "We offer a competitive starting salary and comprehensive dental coverage.",
+    "example_vi": "Chúng tôi đưa ra mức lương khởi điểm cạnh tranh cùng gói bảo hiểm nha khoa toàn diện.",
+    "visual_query": "envelope payslip calculator banknotes office desk",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "candidate",
+    "ipa": "/ˈkændɪˌdeɪt/",
+    "pos": "n",
+    "meaning_vi": "ứng cử viên sáng giá cho vị trí tuyển dụng",
+    "topic": "Human Resources & Recruitment",
+    "level": 600,
+    "collocations": [
+      "shortlist candidates",
+      "promising candidate",
+      "interview final candidates"
+    ],
+    "example_en": "Human resources shortlisted three promising candidates for the director role.",
+    "example_vi": "Phòng nhân sự đã chọn ra danh sách rút gọn ba ứng viên triển vọng cho vị trí giám đốc.",
+    "visual_query": "job interview panel talking with candidate office room",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "benefit",
+    "ipa": "/ˈbɛnɪfɪt/",
+    "pos": "n",
+    "meaning_vi": "phúc lợi đãi ngộ dành cho nhân viên",
+    "topic": "Human Resources & Recruitment",
+    "level": 600,
+    "collocations": [
+      "employee benefits package",
+      "fringe benefits",
+      "retirement benefits"
+    ],
+    "example_en": "Full-time staff enjoy generous health benefits and paid parental leave.",
+    "example_vi": "Nhân viên toàn thời gian được hưởng chế độ phúc lợi sức khỏe hậu hĩnh và nghỉ thai sản có lương.",
+    "visual_query": "employee handbook stethoscope family card desk",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "retire",
+    "ipa": "/rɪˈtaɪər/",
+    "pos": "v",
+    "meaning_vi": "nghỉ hưu sau thời gian công tác",
+    "topic": "Human Resources & Recruitment",
+    "level": 600,
+    "collocations": [
+      "retire from the company",
+      "plan to retire early",
+      "retire after thirty years"
+    ],
+    "example_en": "Ms. Alvarez will retire next month after thirty years as chief accountant.",
+    "example_vi": "Bà Alvarez sẽ nghỉ hưu vào tháng tới sau ba mươi năm giữ chức kế toán trưởng.",
+    "visual_query": "farewell gift watch greeting card bouquet office desk",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "recruit",
+    "ipa": "/rɪˈkruːt/",
+    "pos": "v",
+    "meaning_vi": "chiêu mộ, tuyển mộ nhân tài",
+    "topic": "Human Resources & Recruitment",
+    "level": 750,
+    "collocations": [
+      "recruit top graduates",
+      "actively recruit specialists",
+      "campus recruiting fair"
+    ],
+    "example_en": "Tech firms visit engineering universities every spring to recruit top graduates.",
+    "example_vi": "Các công ty công nghệ đến các trường đại học kỹ thuật mỗi mùa xuân để chiêu mộ sinh viên giỏi.",
+    "visual_query": "university career fair booth recruiter brochures students",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "eligible",
+    "ipa": "/ˈɛlɪdʒəbl/",
+    "pos": "adj",
+    "meaning_vi": "đủ điều kiện, đủ tiêu chuẩn hưởng quyền lợi",
+    "topic": "Human Resources & Recruitment",
+    "level": 750,
+    "collocations": [
+      "eligible for promotion",
+      "eligible to receive a bonus",
+      "become eligible after"
+    ],
+    "example_en": "Employees become eligible for tuition assistance after completing one year of service.",
+    "example_vi": "Nhân viên đủ điều kiện nhận hỗ trợ học phí sau khi hoàn tất một năm làm việc.",
+    "visual_query": "approved application form checkmark badge office desk",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "probation",
+    "ipa": "/proʊˈbeɪʃn/",
+    "pos": "n",
+    "meaning_vi": "thời gian thử việc",
+    "topic": "Human Resources & Recruitment",
+    "level": 750,
+    "collocations": [
+      "three-month probation period",
+      "complete probation successfully",
+      "on probation"
+    ],
+    "example_en": "New hires undergo a ninety-day probation period before signing a permanent contract.",
+    "example_vi": "Nhân sự mới trải qua kỳ thử việc chín mươi ngày trước khi ký hợp đồng chính thức.",
+    "visual_query": "new employee lanyard id card ninety day calendar desk",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "credential",
+    "ipa": "/krɪˈden.ʃəl/",
+    "pos": "n",
+    "meaning_vi": "bằng cấp chứng chỉ, hồ sơ năng lực",
+    "topic": "Human Resources & Recruitment",
+    "level": 900,
+    "collocations": [
+      "academic credentials",
+      "verify professional credentials",
+      "impressive credentials"
+    ],
+    "example_en": "The hospital verifies the professional credentials of every newly appointed physician.",
+    "example_vi": "Bệnh viện xác minh chứng chỉ hành nghề của mọi bác sĩ mới được bổ nhiệm.",
+    "visual_query": "framed diploma certificate seal resume wooden desk",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "compensate",
+    "ipa": "/ˈkɑːm.pən.seɪt/",
+    "pos": "v",
+    "meaning_vi": "đền bù, trả thù lao xứng đáng",
+    "topic": "Human Resources & Recruitment",
+    "level": 900,
+    "collocations": [
+      "compensate for overtime",
+      "fairly compensated",
+      "compensate workers with time off"
+    ],
+    "example_en": "Technicians called in on weekends are compensated with double hourly pay.",
+    "example_vi": "Kỹ thuật viên được gọi đi làm cuối tuần được trả thù lao gấp đôi theo giờ.",
+    "visual_query": "timesheet overtime log paycheck calculator desk",
+    "source": "Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "remuneration",
+    "ipa": "/rɪˌmjuː.nəˈreɪ.ʃən/",
+    "pos": "n",
+    "meaning_vi": "tổng thù lao, lương thưởng đãi ngộ",
+    "topic": "Human Resources & Recruitment",
+    "level": 900,
+    "collocations": [
+      "attractive remuneration package",
+      "executive remuneration",
+      "annual remuneration"
+    ],
+    "example_en": "An attractive remuneration package helped secure an experienced chief architect.",
+    "example_vi": "Gói thù lao hấp dẫn đã giúp giữ chân một kiến trúc sư trưởng giàu kinh nghiệm.",
+    "visual_query": "executive contract offer letter fountain pen briefcase",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "meeting",
+    "ipa": "/ˈmiː.tɪŋ/",
+    "pos": "n",
+    "meaning_vi": "cuộc họp công việc",
+    "topic": "Business Meetings & Negotiations",
+    "level": 450,
+    "collocations": [
+      "hold a staff meeting",
+      "chair a meeting",
+      "schedule a brief meeting"
+    ],
+    "example_en": "Department heads hold a brief progress meeting every Tuesday at nine.",
+    "example_vi": "Các trưởng bộ phận tổ chức cuộc họp tiến độ ngắn vào chín giờ sáng thứ Ba hằng tuần.",
+    "visual_query": "boardroom table chairs projector screen notebooks",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "discuss",
+    "ipa": "/dɪˈskʌs/",
+    "pos": "v",
+    "meaning_vi": "thảo luận, bàn bạc công việc",
+    "topic": "Business Meetings & Negotiations",
+    "level": 450,
+    "collocations": [
+      "discuss project timelines",
+      "discuss terms in detail",
+      "meet to discuss"
+    ],
+    "example_en": "We should discuss the revised staffing plan before presenting it to management.",
+    "example_vi": "Chúng ta nên thảo luận kế hoạch nhân sự sửa đổi trước khi trình lên ban giám đốc.",
+    "visual_query": "colleagues seated round table discussing charts laptop",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "attend",
+    "ipa": "/əˈtɛnd/",
+    "pos": "v",
+    "meaning_vi": "tham dự sự kiện, cuộc họp hoặc hội thảo",
+    "topic": "Business Meetings & Negotiations",
+    "level": 450,
+    "collocations": [
+      "attend a seminar",
+      "mandatory to attend",
+      "attend in person"
+    ],
+    "example_en": "Over two hundred regional managers will attend the annual leadership summit.",
+    "example_vi": "Hơn hai trăm quản lý khu vực sẽ tham dự hội nghị thượng đỉnh lãnh đạo thường niên.",
+    "visual_query": "conference hall audience seated speaker stage screen",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "agenda",
+    "ipa": "/əˈdʒɛndə/",
+    "pos": "n",
+    "meaning_vi": "chương trình nghị sự, nội dung cuộc họp",
+    "topic": "Business Meetings & Negotiations",
+    "level": 600,
+    "collocations": [
+      "circulate the meeting agenda",
+      "first item on the agenda",
+      "set the agenda"
+    ],
+    "example_en": "Cost reduction is the top item on the agenda for tomorrow's board session.",
+    "example_vi": "Cắt giảm chi phí là nội dung đầu tiên trong chương trình nghị sự của phiên họp ngày mai.",
+    "visual_query": "printed meeting agenda numbered bullet points pen table",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "attendee",
+    "ipa": "/əˌtɛnˈdiː/",
+    "pos": "n",
+    "meaning_vi": "người tham dự hội nghị hoặc cuộc họp",
+    "topic": "Business Meetings & Negotiations",
+    "level": 600,
+    "collocations": [
+      "conference attendees",
+      "register each attendee",
+      "handouts for attendees"
+    ],
+    "example_en": "Each registered attendee receives a name badge and meal voucher upon arrival.",
+    "example_vi": "Mỗi người tham dự đã đăng ký sẽ nhận thẻ tên và phiếu ăn ngay khi đến nơi.",
+    "visual_query": "conference name badge lanyard welcome folder table",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "postpone",
+    "ipa": "/poʊstˈpoʊn/",
+    "pos": "v",
+    "meaning_vi": "hoãn lại sang thời điểm sau",
+    "topic": "Business Meetings & Negotiations",
+    "level": 600,
+    "collocations": [
+      "postpone until next week",
+      "indefinitely postponed",
+      "postpone a briefing"
+    ],
+    "example_en": "Severe weather forced organizers to postpone the outdoor product briefing.",
+    "example_vi": "Thời tiết khắc nghiệt đã buộc ban tổ chức phải hoãn buổi giới thiệu sản phẩm ngoài trời.",
+    "visual_query": "calendar date crossed out arrow moved next week pen",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "negotiate",
+    "ipa": "/nɪˈɡoʊʃieɪt/",
+    "pos": "v",
+    "meaning_vi": "đàm phán, thương lượng điều khoản",
+    "topic": "Business Meetings & Negotiations",
+    "level": 750,
+    "collocations": [
+      "negotiate favorable terms",
+      "negotiate a bulk discount",
+      "reopen negotiations"
+    ],
+    "example_en": "Our procurement lead traveled to Seoul to negotiate a multi-year supply deal.",
+    "example_vi": "Trưởng bộ phận thu mua của chúng tôi đã tới Seoul để đàm phán thỏa thuận cung ứng nhiều năm.",
+    "visual_query": "business executives across boardroom table documents coffee",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "proposal",
+    "ipa": "/prəˈpoʊ.zəl/",
+    "pos": "n",
+    "meaning_vi": "bản đề xuất dự án, phương án chào thầu",
+    "topic": "Business Meetings & Negotiations",
+    "level": 750,
+    "collocations": [
+      "submit a project proposal",
+      "approve a budget proposal",
+      "review competing proposals"
+    ],
+    "example_en": "The committee approved Ms. Tran's proposal to upgrade warehouse lighting.",
+    "example_vi": "Ủy ban đã phê duyệt đề xuất nâng cấp hệ thống chiếu sáng nhà kho của bà Trần.",
+    "visual_query": "bound business proposal booklet charts conference table",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "compromise",
+    "ipa": "/ˈkɑːm.prə.maɪz/",
+    "pos": "n",
+    "meaning_vi": "sự thỏa hiệp, nhượng bộ đôi bên",
+    "topic": "Business Meetings & Negotiations",
+    "level": 750,
+    "collocations": [
+      "reach a fair compromise",
+      "willing to make a compromise",
+      "acceptable compromise"
+    ],
+    "example_en": "After hours of debate, union leaders and management reached a fair compromise.",
+    "example_vi": "Sau nhiều giờ tranh luận, đại diện công đoàn và ban lãnh đạo đã đạt được sự thỏa hiệp công bằng.",
+    "visual_query": "two hands meeting middle puzzle pieces wooden table",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "consensus",
+    "ipa": "/kənˈsen.səs/",
+    "pos": "n",
+    "meaning_vi": "sự đồng thuận chung của tập thể",
+    "topic": "Business Meetings & Negotiations",
+    "level": 900,
+    "collocations": [
+      "reach a consensus",
+      "broad consensus among members",
+      "build consensus"
+    ],
+    "example_en": "The steering committee reached a consensus on relocating the regional headquarters.",
+    "example_vi": "Ban chỉ đạo đã đạt được sự đồng thuận về việc di dời trụ sở khu vực.",
+    "visual_query": "team members raising hands voting boardroom table",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "adjourn",
+    "ipa": "/əˈdʒɜːrn/",
+    "pos": "v",
+    "meaning_vi": "tạm nghỉ hoặc bế mạc phiên họp",
+    "topic": "Business Meetings & Negotiations",
+    "level": 900,
+    "collocations": [
+      "adjourn the meeting",
+      "adjourn until Monday",
+      "motion to adjourn"
+    ],
+    "example_en": "The chairperson decided to adjourn the hearing until nine o'clock tomorrow.",
+    "example_vi": "Chủ tọa đã quyết định tạm dừng phiên họp cho đến chín giờ sáng ngày mai.",
+    "visual_query": "empty boardroom chairs pushed in closed laptops table",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "unanimous",
+    "ipa": "/juˈnænɪməs/",
+    "pos": "adj",
+    "meaning_vi": "nhất trí hoàn toàn (100% tán thành)",
+    "topic": "Business Meetings & Negotiations",
+    "level": 900,
+    "collocations": [
+      "by unanimous vote",
+      "unanimous approval",
+      "reach a unanimous decision"
+    ],
+    "example_en": "The merger plan received unanimous approval from all twelve board directors.",
+    "example_vi": "Kế hoạch sáp nhập đã nhận được sự chấp thuận nhất trí từ toàn bộ mười hai thành viên hội đồng.",
+    "visual_query": "circle of hands raised together conference table",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "flight",
+    "ipa": "/flaɪt/",
+    "pos": "n",
+    "meaning_vi": "chuyến bay hành khách",
+    "topic": "Corporate Travel & Hospitality",
+    "level": 450,
+    "collocations": [
+      "book a direct flight",
+      "connecting flight",
+      "delayed flight"
+    ],
+    "example_en": "Our connecting flight to Frankfurt departs from Gate B14 in thirty minutes.",
+    "example_vi": "Chuyến bay nối chuyến đi Frankfurt của chúng tôi khởi hành từ Cổng B14 sau ba mươi phút nữa.",
+    "visual_query": "commercial airplane parked airport terminal gate window",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "hotel",
+    "ipa": "/hoʊˈtel/",
+    "pos": "n",
+    "meaning_vi": "khách sạn lưu trú",
+    "topic": "Corporate Travel & Hospitality",
+    "level": 450,
+    "collocations": [
+      "check into a hotel",
+      "waterfront hotel",
+      "hotel lobby"
+    ],
+    "example_en": "Conference speakers will stay at a business hotel adjacent to the convention center.",
+    "example_vi": "Các diễn giả hội nghị sẽ lưu trú tại khách sạn thương nhân sát trung tâm hội nghị.",
+    "visual_query": "modern hotel reception lobby desk warm lighting",
+    "source": "Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "luggage",
+    "ipa": "/ˈlʌɡ.ɪdʒ/",
+    "pos": "n",
+    "meaning_vi": "hành lý mang theo khi đi công tác",
+    "topic": "Corporate Travel & Hospitality",
+    "level": 450,
+    "collocations": [
+      "carry-on luggage",
+      "luggage claim carousel",
+      "store luggage"
+    ],
+    "example_en": "Passengers are allowed one piece of carry-on luggage in the overhead bin.",
+    "example_vi": "Hành khách được phép mang một kiện hành lý xách tay để trên ngăn chứa phía trên.",
+    "visual_query": "rolling suitcase travel bag airport terminal floor",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "passenger",
+    "ipa": "/ˈpæsɪndʒə(r)/",
+    "pos": "n",
+    "meaning_vi": "hành khách đi tàu, xe, máy bay",
+    "topic": "Corporate Travel & Hospitality",
+    "level": 600,
+    "collocations": [
+      "fellow passengers",
+      "passenger boarding pass",
+      "assist stranded passengers"
+    ],
+    "example_en": "Airline staff offered meal vouchers to passengers affected by the storm delay.",
+    "example_vi": "Nhân viên hãng bay đã tặng phiếu ăn cho các hành khách bị ảnh hưởng bởi đợt trễ chuyến do bão.",
+    "visual_query": "traveler holding passport ticket waiting airport lounge",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "reservation",
+    "ipa": "/ˌrɛzərˈveɪʃn/",
+    "pos": "n",
+    "meaning_vi": "việc đặt chỗ trước (phòng, bàn, vé)",
+    "topic": "Corporate Travel & Hospitality",
+    "level": 600,
+    "collocations": [
+      "confirm a reservation",
+      "make a dinner reservation",
+      "cancel a reservation"
+    ],
+    "example_en": "Please call the front desk to confirm your room reservation twenty-four hours ahead.",
+    "example_vi": "Vui lòng gọi quầy lễ tân để xác nhận đặt phòng của bạn trước hai mươi bốn giờ.",
+    "visual_query": "hotel reception bell reserved sign guest register book",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "boarding",
+    "ipa": "/ˈbɔːr.dɪŋ/",
+    "pos": "n",
+    "meaning_vi": "việc lên máy bay hoặc tàu",
+    "topic": "Corporate Travel & Hospitality",
+    "level": 600,
+    "collocations": [
+      "print a boarding pass",
+      "priority boarding",
+      "boarding gate"
+    ],
+    "example_en": "Priority boarding begins forty minutes prior to scheduled departure.",
+    "example_vi": "Việc lên máy bay ưu tiên bắt đầu bốn mươi phút trước giờ khởi hành dự kiến.",
+    "visual_query": "printed airline boarding pass passport departure gate",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "itinerary",
+    "ipa": "/aɪˈtɪnəˌrɛri/",
+    "pos": "n",
+    "meaning_vi": "lịch trình chi tiết của chuyến công tác",
+    "topic": "Corporate Travel & Hospitality",
+    "level": 750,
+    "collocations": [
+      "detailed travel itinerary",
+      "revise an itinerary",
+      "attached flight itinerary"
+    ],
+    "example_en": "The executive assistant emailed a revised travel itinerary to the visiting delegation.",
+    "example_vi": "Trợ lý điều hành đã gửi email lịch trình di chuyển cập nhật cho phái đoàn đến thăm.",
+    "visual_query": "printed travel schedule map airplane ticket coffee desk",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "venue",
+    "ipa": "/ˈvɛnjuː/",
+    "pos": "n",
+    "meaning_vi": "địa điểm tổ chức sự kiện hoặc hội nghị",
+    "topic": "Corporate Travel & Hospitality",
+    "level": 750,
+    "collocations": [
+      "banquet venue",
+      "reserve an event venue",
+      "spacious conference venue"
+    ],
+    "example_en": "Organizers selected a waterfront banquet hall as the venue for the awards gala.",
+    "example_vi": "Ban tổ chức đã chọn sảnh tiệc ven sông làm địa điểm cho đêm gala trao giải.",
+    "visual_query": "conference auditorium stage podium rows of seats",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "shuttle",
+    "ipa": "/ˈʃʌt.əl/",
+    "pos": "n",
+    "meaning_vi": "xe buýt trung chuyển sân bay - khách sạn",
+    "topic": "Corporate Travel & Hospitality",
+    "level": 750,
+    "collocations": [
+      "complimentary airport shuttle",
+      "shuttle bus schedule",
+      "board the shuttle"
+    ],
+    "example_en": "A free shuttle runs every fifteen minutes between Terminal 2 and the downtown hotel.",
+    "example_vi": "Xe trung chuyển miễn phí chạy mỗi mười lăm phút giữa Nhà ga số 2 và khách sạn trung tâm.",
+    "visual_query": "minibus shuttle parked outside airport arrivals curb",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "accommodate",
+    "ipa": "/əˈkɑː.mə.deɪt/",
+    "pos": "v",
+    "meaning_vi": "cung cấp chỗ ở/chỗ ngồi, đáp ứng yêu cầu",
+    "topic": "Corporate Travel & Hospitality",
+    "level": 900,
+    "collocations": [
+      "accommodate up to 300 guests",
+      "accommodate dietary requests",
+      "comfortably accommodate"
+    ],
+    "example_en": "The grand ballroom can comfortably accommodate up to four hundred dinner guests.",
+    "example_vi": "Khánh phòng lớn có thể đón tiếp thoải mái tới bốn trăm thực khách dự tiệc tối.",
+    "visual_query": "spacious banquet hall round dining tables white linens",
+    "source": "Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "complimentary",
+    "ipa": "/ˌkɒmplɪˈmentri/",
+    "pos": "adj",
+    "meaning_vi": "miễn phí tặng kèm (bữa sáng, đồ uống, dịch vụ)",
+    "topic": "Corporate Travel & Hospitality",
+    "level": 900,
+    "collocations": [
+      "complimentary buffet breakfast",
+      "complimentary Wi-Fi access",
+      "complimentary upgrade"
+    ],
+    "example_en": "Hotel guests enjoy complimentary continental breakfast in the ground-floor lounge.",
+    "example_vi": "Khách lưu trú tại khách sạn được thưởng thức bữa sáng kiểu Âu miễn phí tại sảnh tầng trệt.",
+    "visual_query": "hotel breakfast croissant coffee orange juice tray",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "concierge",
+    "ipa": "/ˌkɑːn.siˈerʒ/",
+    "pos": "n",
+    "meaning_vi": "nhân viên hỗ trợ thông tin & đặt dịch vụ khách sạn",
+    "topic": "Corporate Travel & Hospitality",
+    "level": 900,
+    "collocations": [
+      "ask the hotel concierge",
+      "concierge desk",
+      "twenty-four-hour concierge service"
+    ],
+    "example_en": "The hotel concierge arranged theater tickets and an early morning taxi for our client.",
+    "example_vi": "Nhân viên hỗ trợ khách sạn đã thu xếp vé xem kịch và xe taxi sáng sớm cho khách của chúng tôi.",
+    "visual_query": "uniformed hotel concierge desk city map key cards",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "delivery",
+    "ipa": "/dɪˈlɪvəri/",
+    "pos": "n",
+    "meaning_vi": "việc giao hàng, chuyến hàng giao",
+    "topic": "Logistics, Shipping & Supply Chain",
+    "level": 450,
+    "collocations": [
+      "express delivery",
+      "cash on delivery",
+      "scheduled delivery date"
+    ],
+    "example_en": "Orders placed before noon qualify for same-day delivery within the city.",
+    "example_vi": "Các đơn đặt trước buổi trưa đủ điều kiện giao hàng ngay trong ngày ở nội thành.",
+    "visual_query": "cardboard parcel boxes delivery van doorstep",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "package",
+    "ipa": "/ˈpækɪdʒ/",
+    "pos": "n",
+    "meaning_vi": "kiện hàng, bưu kiện đóng gói",
+    "topic": "Logistics, Shipping & Supply Chain",
+    "level": 450,
+    "collocations": [
+      "track a package",
+      "fragile package",
+      "sealed cardboard package"
+    ],
+    "example_en": "Use the barcode number on your receipt to track your package online.",
+    "example_vi": "Hãy dùng mã vạch trên biên lai của bạn để theo dõi kiện hàng trực tuyến.",
+    "visual_query": "brown cardboard box shipping label barcode tape",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "truck",
+    "ipa": "/trʌk/",
+    "pos": "n",
+    "meaning_vi": "xe tải vận chuyển hàng hóa",
+    "topic": "Logistics, Shipping & Supply Chain",
+    "level": 450,
+    "collocations": [
+      "loading dock truck",
+      "refrigerated delivery truck",
+      "fleet of trucks"
+    ],
+    "example_en": "Fresh dairy goods arrive every morning in refrigerated transport trucks.",
+    "example_vi": "Các sản phẩm sữa tươi được chở đến mỗi sáng bằng xe tải đông lạnh.",
+    "visual_query": "freight cargo truck parked warehouse loading dock",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "shipment",
+    "ipa": "/ˈʃɪpmənt/",
+    "pos": "n",
+    "meaning_vi": "lô hàng vận chuyển, việc gửi hàng",
+    "topic": "Logistics, Shipping & Supply Chain",
+    "level": 600,
+    "collocations": [
+      "incoming shipment",
+      "delay a shipment",
+      "bulk shipment of parts"
+    ],
+    "example_en": "Port congestion delayed our incoming shipment of ceramic tiles by four days.",
+    "example_vi": "Tình trạng ùn tắc cảng biển đã làm trễ lô hàng gạch men nhập về mất bốn ngày.",
+    "visual_query": "cargo containers stacked seaport crane ship",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "warehouse",
+    "ipa": "/ˈwɛrhaʊs/",
+    "pos": "n",
+    "meaning_vi": "nhà kho lưu trữ hàng hóa",
+    "topic": "Logistics, Shipping & Supply Chain",
+    "level": 600,
+    "collocations": [
+      "central distribution warehouse",
+      "warehouse inventory",
+      "automated warehouse"
+    ],
+    "example_en": "Finished appliances are stored in our central warehouse near the highway.",
+    "example_vi": "Các thiết bị hoàn thiện được lưu giữ tại nhà kho trung tâm gần đường cao tốc.",
+    "visual_query": "tall metal warehouse racks wooden pallets forklift",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "supplier",
+    "ipa": "/səˈplaɪər/",
+    "pos": "n",
+    "meaning_vi": "nhà cung cấp nguyên vật liệu hoặc hàng hóa",
+    "topic": "Logistics, Shipping & Supply Chain",
+    "level": 600,
+    "collocations": [
+      "reliable parts supplier",
+      "switch suppliers",
+      "approved supplier list"
+    ],
+    "example_en": "Finding a reliable local supplier reduced our raw material shipping costs.",
+    "example_vi": "Việc tìm được nhà cung cấp nội địa uy tín đã giúp giảm chi phí vận chuyển nguyên liệu thô.",
+    "visual_query": "workers checking wooden crates delivery clipboard warehouse",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "inventory",
+    "ipa": "/ˈɪnvənˌtɔːri/",
+    "pos": "n",
+    "meaning_vi": "hàng tồn kho, việc kiểm kê kho",
+    "topic": "Logistics, Shipping & Supply Chain",
+    "level": 750,
+    "collocations": [
+      "conduct an inventory check",
+      "excess inventory",
+      "real-time inventory tracking"
+    ],
+    "example_en": "Retail stores close early on Sunday to complete a quarterly inventory count.",
+    "example_vi": "Các cửa hàng bán lẻ đóng cửa sớm vào Chủ nhật để hoàn tất kiểm kê hàng tồn kho hằng quý.",
+    "visual_query": "worker scanning boxes handheld barcode scanner shelves",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "freight",
+    "ipa": "/freɪt/",
+    "pos": "n",
+    "meaning_vi": "hàng hóa chuyên chở khối lượng lớn, cước vận tải",
+    "topic": "Logistics, Shipping & Supply Chain",
+    "level": 750,
+    "collocations": [
+      "air freight charges",
+      "sea freight forwarder",
+      "heavy freight"
+    ],
+    "example_en": "Air freight costs more than ocean shipping but cuts transit time in half.",
+    "example_vi": "Vận tải hàng không tốn kém hơn đường biển nhưng rút ngắn một nửa thời gian vận chuyển.",
+    "visual_query": "cargo airplane open nose loading freight pallets",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "dispatch",
+    "ipa": "/dɪˈspætʃ/",
+    "pos": "v",
+    "meaning_vi": "xuất kho gửi đi, điều phối giao hàng",
+    "topic": "Logistics, Shipping & Supply Chain",
+    "level": 750,
+    "collocations": [
+      "dispatch replacement parts",
+      "ready to be dispatched",
+      "dispatch within 24 hours"
+    ],
+    "example_en": "Replacement circuit boards are dispatched within twenty-four hours of a claim.",
+    "example_vi": "Bo mạch thay thế được xuất kho gửi đi trong vòng hai mươi bốn giờ sau khi tiếp nhận yêu cầu.",
+    "visual_query": "conveyor belt parcels shipping labels dispatch warehouse",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "procure",
+    "ipa": "/prəˈkjʊr/",
+    "pos": "v",
+    "meaning_vi": "thu mua, mua sắm vật tư cho tổ chức",
+    "topic": "Logistics, Shipping & Supply Chain",
+    "level": 900,
+    "collocations": [
+      "procure raw materials",
+      "procure medical equipment",
+      "sustainably procured timber"
+    ],
+    "example_en": "The plant manager was authorized to procure high-grade steel from two mills.",
+    "example_vi": "Giám đốc nhà máy được ủy quyền thu mua thép chất lượng cao từ hai xưởng luyện kim.",
+    "visual_query": "industrial steel coils warehouse purchase order clipboard",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "consignment",
+    "ipa": "/kənˈsaɪn.mənt/",
+    "pos": "n",
+    "meaning_vi": "lô hàng ký gửi hoặc giao theo đợt",
+    "topic": "Logistics, Shipping & Supply Chain",
+    "level": 900,
+    "collocations": [
+      "on consignment",
+      "inspect a consignment",
+      "consignment note"
+    ],
+    "example_en": "Customs officers inspected the entire consignment of imported coffee beans.",
+    "example_vi": "Nhân viên hải quan đã kiểm tra toàn bộ lô hàng hạt cà phê nhập khẩu.",
+    "visual_query": "burlap coffee sacks wooden pallet shipping manifest",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "customs",
+    "ipa": "/ˈkʌs.təmz/",
+    "pos": "n",
+    "meaning_vi": "hải quan, thủ tục thông quan xuất nhập khẩu",
+    "topic": "Logistics, Shipping & Supply Chain",
+    "level": 900,
+    "collocations": [
+      "clear customs",
+      "customs declaration form",
+      "pay customs duties"
+    ],
+    "example_en": "International parcels may take two extra days to clear customs inspection.",
+    "example_vi": "Bưu kiện quốc tế có thể mất thêm hai ngày để hoàn tất thủ tục kiểm tra hải quan.",
+    "visual_query": "customs inspection desk stamped passport cargo manifest port",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "factory",
+    "ipa": "/ˈfæk.tər.i/",
+    "pos": "n",
+    "meaning_vi": "nhà máy, xí nghiệp sản xuất",
+    "topic": "Manufacturing & Operations",
+    "level": 450,
+    "collocations": [
+      "assembly factory",
+      "factory floor",
+      "expand factory capacity"
+    ],
+    "example_en": "The automaker invested fifty million dollars to modernize its assembly factory.",
+    "example_vi": "Hãng xe đã đầu tư năm mươi triệu đô la để hiện đại hóa nhà máy lắp ráp của mình.",
+    "visual_query": "modern industrial factory building production line machines",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "machine",
+    "ipa": "/məˈʃiːn/",
+    "pos": "n",
+    "meaning_vi": "máy móc, thiết bị vận hành",
+    "topic": "Manufacturing & Operations",
+    "level": 450,
+    "collocations": [
+      "operate heavy machines",
+      "packaging machine",
+      "shut down a machine"
+    ],
+    "example_en": "Operators must wear protective goggles while running the cutting machine.",
+    "example_vi": "Công nhân vận hành phải đeo kính bảo hộ trong khi chạy máy cắt.",
+    "visual_query": "industrial cnc metal cutting machine factory workshop",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "repair",
+    "ipa": "/rɪˈpɛr/",
+    "pos": "v",
+    "meaning_vi": "sửa chữa, khắc phục hư hỏng",
+    "topic": "Manufacturing & Operations",
+    "level": 450,
+    "collocations": [
+      "repair faulty wiring",
+      "undergoing repair",
+      "repair free of charge"
+    ],
+    "example_en": "Maintenance crews worked overnight to repair the main conveyor belt.",
+    "example_vi": "Đội bảo trì đã làm việc xuyên đêm để sửa chữa băng chuyền chính.",
+    "visual_query": "technician wrench toolbox fixing industrial motor",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "assemble",
+    "ipa": "/əˈsem.bəl/",
+    "pos": "v",
+    "meaning_vi": "lắp ráp linh kiện thành sản phẩm",
+    "topic": "Manufacturing & Operations",
+    "level": 600,
+    "collocations": [
+      "assemble electronic components",
+      "easy to assemble",
+      "assembled by hand"
+    ],
+    "example_en": "Robotic arms assemble smartphone circuit boards with millimeter precision.",
+    "example_vi": "Các cánh tay robot lắp ráp bo mạch điện thoại thông minh với độ chính xác từng milimét.",
+    "visual_query": "robotic arm assembling electronic circuit board factory",
+    "source": "Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "inspect",
+    "ipa": "/ɪnˈspɛkt/",
+    "pos": "v",
+    "meaning_vi": "kiểm tra chất lượng, thanh tra kỹ thuật",
+    "topic": "Manufacturing & Operations",
+    "level": 600,
+    "collocations": [
+      "inspect finished goods",
+      "routinely inspect safety gear",
+      "thoroughly inspected"
+    ],
+    "example_en": "Quality engineers inspect random samples from every batch before packaging.",
+    "example_vi": "Kỹ sư chất lượng kiểm tra các mẫu ngẫu nhiên từ mỗi lô sản xuất trước khi đóng gói.",
+    "visual_query": "engineer hard hat clipboard inspecting factory pipes",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "equipment",
+    "ipa": "/ɪˈkwɪp.mənt/",
+    "pos": "n",
+    "meaning_vi": "trang thiết bị chuyên dụng",
+    "topic": "Manufacturing & Operations",
+    "level": 600,
+    "collocations": [
+      "protective safety equipment",
+      "install laboratory equipment",
+      "heavy equipment"
+    ],
+    "example_en": "All visitors entering the plant must wear standard protective safety equipment.",
+    "example_vi": "Tất cả khách tham quan vào nhà máy phải trang bị đồ bảo hộ an toàn tiêu chuẩn.",
+    "visual_query": "yellow hard hat safety goggles gloves workbench",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "defect",
+    "ipa": "/ˈdiːfɛkt/",
+    "pos": "n",
+    "meaning_vi": "lỗi kỹ thuật, khuyết tật sản phẩm",
+    "topic": "Manufacturing & Operations",
+    "level": 750,
+    "collocations": [
+      "manufacturing defect",
+      "detect minor defects",
+      "zero-defect target"
+    ],
+    "example_en": "Optical sensors automatically detect tiny surface defects on glass panels.",
+    "example_vi": "Các cảm biến quang học tự động phát hiện những vết lỗi bề mặt nhỏ trên tấm kính.",
+    "visual_query": "magnifying lens examining metal gear flaw workbench",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "prototype",
+    "ipa": "/ˈproʊtəˌtaɪp/",
+    "pos": "n",
+    "meaning_vi": "nguyên mẫu thử nghiệm đầu tiên",
+    "topic": "Manufacturing & Operations",
+    "level": 750,
+    "collocations": [
+      "build a working prototype",
+      "test a prototype",
+      "early prototype model"
+    ],
+    "example_en": "Engineers unveiled a working prototype of the solar-powered water pump.",
+    "example_vi": "Các kỹ sư đã ra mắt nguyên mẫu hoạt động được của máy bơm nước năng lượng mặt trời.",
+    "visual_query": "3d printed mechanical prototype model calipers desk",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "output",
+    "ipa": "/ˈaʊt.pʊt/",
+    "pos": "n",
+    "meaning_vi": "sản lượng đầu ra, công suất sản xuất",
+    "topic": "Manufacturing & Operations",
+    "level": 750,
+    "collocations": [
+      "boost daily output",
+      "manufacturing output",
+      "peak production output"
+    ],
+    "example_en": "Adding a second shift increased daily manufacturing output by forty percent.",
+    "example_vi": "Việc bổ sung ca làm thứ hai đã giúp tăng sản lượng sản xuất hằng ngày thêm bốn mươi phần trăm.",
+    "visual_query": "rows of finished bottled goods moving conveyor belt",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "specification",
+    "ipa": "/ˌspɛsɪfɪˈkeɪʃn/",
+    "pos": "n",
+    "meaning_vi": "thông số kỹ thuật chi tiết",
+    "topic": "Manufacturing & Operations",
+    "level": 900,
+    "collocations": [
+      "meet technical specifications",
+      "exact design specifications",
+      "built to specification"
+    ],
+    "example_en": "Every aircraft bolt must be machined to exact engineering specifications.",
+    "example_vi": "Mỗi chiếc bu-lông máy bay đều phải được gia công theo đúng thông số kỹ thuật chính xác.",
+    "visual_query": "technical blueprint schematic digital caliper ruler table",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "malfunction",
+    "ipa": "/ˌmælˈfʌŋk.ʃən/",
+    "pos": "v",
+    "meaning_vi": "trục trặc, vận hành sai chức năng",
+    "topic": "Manufacturing & Operations",
+    "level": 900,
+    "collocations": [
+      "cooling system malfunctioned",
+      "cause a sensor to malfunction",
+      "malfunction warning"
+    ],
+    "example_en": "An overheated valve caused the pressure regulator to malfunction briefly.",
+    "example_vi": "Một chiếc van quá nhiệt đã khiến bộ điều áp gặp trục trặc trong thời gian ngắn.",
+    "visual_query": "industrial control panel warning indicator gauge",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "calibrate",
+    "ipa": "/ˈkæl.ə.breɪt/",
+    "pos": "v",
+    "meaning_vi": "hiệu chuẩn, cân chỉnh độ chính xác thiết bị",
+    "topic": "Manufacturing & Operations",
+    "level": 900,
+    "collocations": [
+      "calibrate laboratory scales",
+      "precisely calibrated instruments",
+      "recalibrate sensors"
+    ],
+    "example_en": "Technicians calibrate the digital weighing scales every morning before production.",
+    "example_vi": "Kỹ thuật viên hiệu chuẩn cân điện tử vào mỗi buổi sáng trước khi vào ca sản xuất.",
+    "visual_query": "precision laboratory digital scale calibration weights bench",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "computer",
+    "ipa": "/kəmˈpjuː.tər/",
+    "pos": "n",
+    "meaning_vi": "máy vi tính làm việc",
+    "topic": "Technology & IT Workplace",
+    "level": 450,
+    "collocations": [
+      "desktop computer",
+      "shut down your computer",
+      "restart the computer"
+    ],
+    "example_en": "Please save all open spreadsheets before restarting your office computer.",
+    "example_vi": "Vui lòng lưu tất cả bảng tính đang mở trước khi khởi động lại máy tính văn phòng.",
+    "visual_query": "desktop computer monitor keyboard mouse minimalist desk",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "screen",
+    "ipa": "/skriːn/",
+    "pos": "n",
+    "meaning_vi": "màn hình hiển thị",
+    "topic": "Technology & IT Workplace",
+    "level": 450,
+    "collocations": [
+      "high-resolution screen",
+      "share your screen",
+      "touch-sensitive screen"
+    ],
+    "example_en": "Designers prefer wide high-resolution screens when editing architectural layouts.",
+    "example_vi": "Các nhà thiết kế ưa chuộng màn hình rộng độ phân giải cao khi chỉnh sửa bản vẽ kiến trúc.",
+    "visual_query": "ultrawide monitor screen displaying clean wireframe desk",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "password",
+    "ipa": "/ˈpæs.wɜːrd/",
+    "pos": "n",
+    "meaning_vi": "mật khẩu đăng nhập bảo mật",
+    "topic": "Technology & IT Workplace",
+    "level": 450,
+    "collocations": [
+      "reset a forgotten password",
+      "strong password policy",
+      "enter your password"
+    ],
+    "example_en": "Staff are prompted to update their network password every ninety days.",
+    "example_vi": "Nhân viên được nhắc cập nhật mật khẩu mạng nội bộ mỗi chín mươi ngày.",
+    "visual_query": "laptop login screen padlock icon keyboard hands",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "software",
+    "ipa": "/ˈsɔːftwɛr/",
+    "pos": "n",
+    "meaning_vi": "phần mềm ứng dụng máy tính",
+    "topic": "Technology & IT Workplace",
+    "level": 600,
+    "collocations": [
+      "install accounting software",
+      "software update",
+      "enterprise software license"
+    ],
+    "example_en": "The IT team installed new payroll software across all regional branches.",
+    "example_vi": "Đội CNTT đã cài đặt phần mềm tính lương mới trên toàn bộ các chi nhánh khu vực.",
+    "visual_query": "laptop displaying dashboard code interface office desk",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "network",
+    "ipa": "/ˈnɛtwɜːrk/",
+    "pos": "n",
+    "meaning_vi": "hệ thống mạng máy tính nội bộ/viễn thông",
+    "topic": "Technology & IT Workplace",
+    "level": 600,
+    "collocations": [
+      "wireless office network",
+      "network outage",
+      "connect to the corporate network"
+    ],
+    "example_en": "Remote employees use a virtual private connection to access the corporate network.",
+    "example_vi": "Nhân viên làm việc từ xa dùng kết nối riêng ảo để truy cập mạng nội bộ công ty.",
+    "visual_query": "ethernet cables plugged network switch blinking lights",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "upgrade",
+    "ipa": "/ˈʌpɡreɪd/",
+    "pos": "v",
+    "meaning_vi": "nâng cấp phiên bản phần cứng hoặc phần mềm",
+    "topic": "Technology & IT Workplace",
+    "level": 600,
+    "collocations": [
+      "upgrade server hardware",
+      "upgrade to the latest version",
+      "system upgrade"
+    ],
+    "example_en": "We plan to upgrade our cloud storage servers this Saturday night.",
+    "example_vi": "Chúng tôi dự kiến nâng cấp các máy chủ lưu trữ đám mây vào tối thứ Bảy tuần này.",
+    "visual_query": "technician installing memory module open server rack",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "database",
+    "ipa": "/ˈdeɪ.t̬ə.beɪs/",
+    "pos": "n",
+    "meaning_vi": "cơ sở dữ liệu lưu trữ tập trung",
+    "topic": "Technology & IT Workplace",
+    "level": 750,
+    "collocations": [
+      "customer database",
+      "query a database",
+      "update the central database"
+    ],
+    "example_en": "Sales representatives log every client call directly into the central database.",
+    "example_vi": "Nhân viên kinh doanh ghi nhận mọi cuộc gọi khách hàng trực tiếp vào cơ sở dữ liệu trung tâm.",
+    "visual_query": "server racks blue indicator leds modern data center",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "compatible",
+    "ipa": "/kəmˈpætəbl/",
+    "pos": "adj",
+    "meaning_vi": "tương thích, hoạt động ăn khớp với nhau",
+    "topic": "Technology & IT Workplace",
+    "level": 750,
+    "collocations": [
+      "compatible with mobile devices",
+      "backward compatible",
+      "fully compatible plug-in"
+    ],
+    "example_en": "Ensure the new scanner driver is compatible with our operating system.",
+    "example_vi": "Hãy đảm bảo trình điều khiển máy quét mới tương thích với hệ điều hành của chúng ta.",
+    "visual_query": "laptop tablet smartphone connected usb cable desk",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "backup",
+    "ipa": "/ˈbæk.ʌp/",
+    "pos": "n",
+    "meaning_vi": "bản sao lưu dữ liệu dự phòng",
+    "topic": "Technology & IT Workplace",
+    "level": 750,
+    "collocations": [
+      "automated daily backup",
+      "restore from a backup",
+      "external backup drive"
+    ],
+    "example_en": "An automated nightly backup protects project files against accidental deletion.",
+    "example_vi": "Bản sao lưu tự động mỗi đêm giúp bảo vệ tệp dự án khỏi nguy cơ bị xóa nhầm.",
+    "visual_query": "external solid state hard drive usb cable laptop",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "encrypt",
+    "ipa": "/ɪnˈkrɪpt/",
+    "pos": "v",
+    "meaning_vi": "mã hóa dữ liệu bảo mật",
+    "topic": "Technology & IT Workplace",
+    "level": 900,
+    "collocations": [
+      "encrypt sensitive files",
+      "end-to-end encrypted messages",
+      "encrypt payment data"
+    ],
+    "example_en": "Our payment gateway encrypts credit card numbers before transmitting any data.",
+    "example_vi": "Cổng thanh toán của chúng tôi mã hóa số thẻ tín dụng trước khi truyền tải bất kỳ dữ liệu nào.",
+    "visual_query": "digital security hardware token key laptop keyboard",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "troubleshoot",
+    "ipa": "/ˈtrʌb.əl.ʃuːt/",
+    "pos": "v",
+    "meaning_vi": "chẩn đoán và xử lý sự cố kỹ thuật",
+    "topic": "Technology & IT Workplace",
+    "level": 900,
+    "collocations": [
+      "troubleshoot connection issues",
+      "IT troubleshooting guide",
+      "troubleshoot errors"
+    ],
+    "example_en": "Help-desk specialists troubleshoot printer and network issues within an hour.",
+    "example_vi": "Chuyên viên hỗ trợ kỹ thuật chẩn đoán và xử lý sự cố máy in, mạng trong vòng một giờ.",
+    "visual_query": "it engineer testing laptop diagnostic cables desk",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "bandwidth",
+    "ipa": "/ˈbænd.wɪdθ/",
+    "pos": "n",
+    "meaning_vi": "băng thông truyền tải mạng",
+    "topic": "Technology & IT Workplace",
+    "level": 900,
+    "collocations": [
+      "high-speed network bandwidth",
+      "consume excessive bandwidth",
+      "increase bandwidth"
+    ],
+    "example_en": "High-definition video conferences require stable internet bandwidth across floors.",
+    "example_vi": "Các cuộc họp trực tuyến độ phân giải cao đòi hỏi băng thông mạng ổn định ở mọi tầng.",
+    "visual_query": "fiber optic glowing cables network router rack",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "receipt",
+    "ipa": "/rɪˈsiːt/",
+    "pos": "n",
+    "meaning_vi": "biên lai mua hàng, giấy biên nhận",
+    "topic": "Customer Service & Retail",
+    "level": 450,
+    "collocations": [
+      "keep the original receipt",
+      "acknowledge receipt of",
+      "printed sales receipt"
+    ],
+    "example_en": "Customers must present the original receipt within thirty days for an exchange.",
+    "example_vi": "Khách hàng phải xuất trình biên lai gốc trong vòng ba mươi ngày để đổi sản phẩm.",
+    "visual_query": "printed paper store receipt cash register counter",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "discount",
+    "ipa": "/ˈdɪskaʊnt/",
+    "pos": "n",
+    "meaning_vi": "khoản giảm giá, chiết khấu mua hàng",
+    "topic": "Customer Service & Retail",
+    "level": 450,
+    "collocations": [
+      "ten percent bulk discount",
+      "employee discount",
+      "offer a seasonal discount"
+    ],
+    "example_en": "Members receive a fifteen percent discount on all hardcover business books.",
+    "example_vi": "Thành viên được giảm giá mười lăm phần trăm cho tất cả sách kinh doanh bìa cứng.",
+    "visual_query": "retail price tag sale percentage label clothing rack",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "cashier",
+    "ipa": "/kæʃˈɪr/",
+    "pos": "n",
+    "meaning_vi": "nhân viên thu ngân tại quầy",
+    "topic": "Customer Service & Retail",
+    "level": 450,
+    "collocations": [
+      "pay the cashier",
+      "head cashier",
+      "checkout cashier counter"
+    ],
+    "example_en": "Please hand your discount coupon to the cashier before scanning your items.",
+    "example_vi": "Vui lòng đưa phiếu giảm giá của bạn cho thu ngân trước khi quét mã sản phẩm.",
+    "visual_query": "retail cashier scanning item point of sale terminal",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "refund",
+    "ipa": "/ˈriːfʌnd/",
+    "pos": "v",
+    "meaning_vi": "hoàn lại tiền cho khách mua hàng",
+    "topic": "Customer Service & Retail",
+    "level": 600,
+    "collocations": [
+      "refund the full purchase price",
+      "request a full refund",
+      "promptly refunded"
+    ],
+    "example_en": "We will gladly refund the full ticket price if the concert is canceled.",
+    "example_vi": "Chúng tôi sẵn lòng hoàn lại toàn bộ tiền vé nếu buổi hòa nhạc bị hủy.",
+    "visual_query": "customer service counter returning box card terminal",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "warranty",
+    "ipa": "/ˈwɔːrənti/",
+    "pos": "n",
+    "meaning_vi": "giấy/chế độ bảo hành sản phẩm",
+    "topic": "Customer Service & Retail",
+    "level": 600,
+    "collocations": [
+      "under a two-year warranty",
+      "extended warranty coverage",
+      "void the warranty"
+    ],
+    "example_en": "Every espresso machine comes with a two-year manufacturer's warranty.",
+    "example_vi": "Mỗi máy pha cà phê espresso đều đi kèm chế độ bảo hành hai năm từ nhà sản xuất.",
+    "visual_query": "warranty certificate card stamped appliance box",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "exchange",
+    "ipa": "/ɪksˈtʃeɪndʒ/",
+    "pos": "v",
+    "meaning_vi": "đổi hàng (lấy kích cỡ hoặc mẫu khác)",
+    "topic": "Customer Service & Retail",
+    "level": 600,
+    "collocations": [
+      "exchange an item for a larger size",
+      "foreign currency exchange",
+      "exchange policy"
+    ],
+    "example_en": "Unworn jackets may be exchanged for a different size at any local outlet.",
+    "example_vi": "Áo khoác chưa qua sử dụng có thể được đổi sang kích cỡ khác tại bất kỳ cửa hàng nào.",
+    "visual_query": "retail clerk swapping folded shirt boxes store counter",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "merchandise",
+    "ipa": "/ˈmɜːr.tʃən.daɪz/",
+    "pos": "n",
+    "meaning_vi": "hàng hóa bày bán tại cửa hàng",
+    "topic": "Customer Service & Retail",
+    "level": 750,
+    "collocations": [
+      "display seasonal merchandise",
+      "damaged merchandise",
+      "wide selection of merchandise"
+    ],
+    "example_en": "Window displays are refreshed weekly to showcase newly arrived merchandise.",
+    "example_vi": "Khu vực trưng bày mặt tiền được làm mới hằng tuần để giới thiệu hàng hóa mới về.",
+    "visual_query": "neatly arranged retail shelves folded clothes handbags",
+    "source": "Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "inquiry",
+    "ipa": "/ˈɪn.kwər.i/",
+    "pos": "n",
+    "meaning_vi": "câu hỏi thắc mắc, yêu cầu thông tin từ khách",
+    "topic": "Customer Service & Retail",
+    "level": 750,
+    "collocations": [
+      "respond to customer inquiries",
+      "billing inquiry",
+      "direct an inquiry to"
+    ],
+    "example_en": "Our support desk responds to all online billing inquiries within four hours.",
+    "example_vi": "Bộ phận hỗ trợ của chúng tôi phản hồi mọi thắc mắc thanh toán trực tuyến trong bốn giờ.",
+    "visual_query": "customer support agent headset typing laptop desk",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "voucher",
+    "ipa": "/ˈvaʊ.tʃər/",
+    "pos": "n",
+    "meaning_vi": "phiếu mua hàng, phiếu quà tặng",
+    "topic": "Customer Service & Retail",
+    "level": 750,
+    "collocations": [
+      "redeem a gift voucher",
+      "complimentary meal voucher",
+      "twenty-dollar voucher"
+    ],
+    "example_en": "Survey participants received a twenty-dollar gift voucher redeemable online.",
+    "example_vi": "Người tham gia khảo sát đã nhận được phiếu quà tặng hai mươi đô la sử dụng trực tuyến.",
+    "visual_query": "printed gift voucher envelope ribbon retail counter",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "patron",
+    "ipa": "/ˈpeɪ.trən/",
+    "pos": "n",
+    "meaning_vi": "khách quen, khách hàng thường xuyên (nhà hàng, thư viện, cửa hàng)",
+    "topic": "Customer Service & Retail",
+    "level": 900,
+    "collocations": [
+      "regular café patrons",
+      "parking reserved for patrons",
+      "valued patrons"
+    ],
+    "example_en": "The parking garage behind the bistro is reserved exclusively for dining patrons.",
+    "example_vi": "Nhà để xe phía sau quán ăn được dành riêng cho thực khách đến dùng bữa.",
+    "visual_query": "customers seated cozy cafe tables drinking coffee",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "defective",
+    "ipa": "/dɪˈfɛktɪv/",
+    "pos": "adj",
+    "meaning_vi": "bị lỗi sản xuất, hỏng hóc không đạt chuẩn",
+    "topic": "Customer Service & Retail",
+    "level": 900,
+    "collocations": [
+      "replace a defective unit",
+      "recall defective batteries",
+      "return defective goods"
+    ],
+    "example_en": "Consumers were advised to return any defective charger for a free replacement.",
+    "example_vi": "Người tiêu dùng được khuyến cáo mang trả bộ sạc bị lỗi để được đổi mới miễn phí.",
+    "visual_query": "unplugged power adapter warning tag return box",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "redemption",
+    "ipa": "/rɪˈdemp.ʃən/",
+    "pos": "n",
+    "meaning_vi": "việc quy đổi điểm thưởng, phiếu ưu đãi",
+    "topic": "Customer Service & Retail",
+    "level": 900,
+    "collocations": [
+      "coupon redemption code",
+      "loyalty point redemption",
+      "valid for redemption"
+    ],
+    "example_en": "Enter your loyalty redemption code at checkout to claim free shipping.",
+    "example_vi": "Hãy nhập mã quy đổi điểm thành viên ở bước thanh toán để được miễn phí vận chuyển.",
+    "visual_query": "loyalty card barcode smartphone checkout counter",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "building",
+    "ipa": "/ˈbɪl.dɪŋ/",
+    "pos": "n",
+    "meaning_vi": "tòa nhà văn phòng hoặc thương mại",
+    "topic": "Real Estate & Facilities",
+    "level": 450,
+    "collocations": [
+      "commercial office building",
+      "building entrance",
+      "main headquarters building"
+    ],
+    "example_en": "Visitors must sign in at the security desk upon entering the main building.",
+    "example_vi": "Khách đến liên hệ phải đăng ký tại bàn bảo vệ khi bước vào tòa nhà chính.",
+    "visual_query": "modern glass office building facade city street",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "office",
+    "ipa": "/ˈɔː.fɪs/",
+    "pos": "n",
+    "meaning_vi": "văn phòng làm việc, trụ sở chi nhánh",
+    "topic": "Real Estate & Facilities",
+    "level": 450,
+    "collocations": [
+      "branch office",
+      "spacious corner office",
+      "relocate an office"
+    ],
+    "example_en": "Our regional branch office moved to a brighter floor overlooking the harbor.",
+    "example_vi": "Văn phòng chi nhánh khu vực của chúng tôi đã chuyển lên tầng sáng sủa nhìn ra bến cảng.",
+    "visual_query": "bright minimalist open plan office desks windows",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "rent",
+    "ipa": "/rɛnt/",
+    "pos": "v",
+    "meaning_vi": "thuê hoặc cho thuê mặt bằng, thiết bị",
+    "topic": "Real Estate & Facilities",
+    "level": 450,
+    "collocations": [
+      "rent commercial space",
+      "monthly rent payment",
+      "rent storage units"
+    ],
+    "example_en": "Startups often rent shared coworking desks before committing to a long lease.",
+    "example_vi": "Các công ty khởi nghiệp thường thuê bàn làm việc chung trước khi cam kết thuê dài hạn.",
+    "visual_query": "for rent sign glass storefront commercial street",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "lease",
+    "ipa": "/liːs/",
+    "pos": "n",
+    "meaning_vi": "hợp đồng thuê bất động sản dài hạn",
+    "topic": "Real Estate & Facilities",
+    "level": 600,
+    "collocations": [
+      "renew a five-year lease",
+      "terminate a lease",
+      "commercial lease agreement"
+    ],
+    "example_en": "The bakery decided to renew its five-year commercial lease on Main Street.",
+    "example_vi": "Tiệm bánh đã quyết định gia hạn hợp đồng thuê mặt bằng năm năm trên phố Main.",
+    "visual_query": "house keys commercial lease document pen wooden table",
+    "source": "ZIM Academy (600 TOEIC) + Barron's 600 Essential Words Corpus"
+  },
+  {
+    "word": "tenant",
+    "ipa": "/ˈtɛnənt/",
+    "pos": "n",
+    "meaning_vi": "khách thuê mặt bằng hoặc căn hộ",
+    "topic": "Real Estate & Facilities",
+    "level": 600,
+    "collocations": [
+      "commercial building tenants",
+      "prospective tenant",
+      "notify all tenants"
+    ],
+    "example_en": "Building management notified all tenants about Sunday's elevator inspection.",
+    "example_vi": "Ban quản lý tòa nhà đã thông báo cho toàn bộ khách thuê về việc kiểm tra thang máy Chủ nhật.",
+    "visual_query": "business owner unlocking glass office door keys",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "maintenance",
+    "ipa": "/ˈmeɪn.tən.əns/",
+    "pos": "n",
+    "meaning_vi": "công tác bảo trì, bảo dưỡng cơ sở vật chất",
+    "topic": "Real Estate & Facilities",
+    "level": 600,
+    "collocations": [
+      "routine building maintenance",
+      "scheduled maintenance",
+      "maintenance technician"
+    ],
+    "example_en": "Air-conditioning filters are cleaned monthly as part of routine maintenance.",
+    "example_vi": "Lưới lọc điều hòa được vệ sinh hằng tháng trong kế hoạch bảo trì định kỳ.",
+    "visual_query": "facility technician ladder checking ceiling air vent",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "renovate",
+    "ipa": "/ˈrɛnəveɪt/",
+    "pos": "v",
+    "meaning_vi": "cải tạo, tân trang lại công trình",
+    "topic": "Real Estate & Facilities",
+    "level": 750,
+    "collocations": [
+      "renovate the main lobby",
+      "newly renovated suite",
+      "close briefly to renovate"
+    ],
+    "example_en": "The library will close for three weeks in August to renovate the reading hall.",
+    "example_vi": "Thư viện sẽ đóng cửa ba tuần trong tháng Tám để cải tạo sảnh đọc sách.",
+    "visual_query": "architectural blueprints paint rollers wooden scaffolding room",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "utility",
+    "ipa": "/juːˈtɪl.ə.t̬i/",
+    "pos": "n",
+    "meaning_vi": "dịch vụ tiện ích công cộng (điện, nước, khí đốt)",
+    "topic": "Real Estate & Facilities",
+    "level": 750,
+    "collocations": [
+      "monthly utility bills",
+      "utilities included in rent",
+      "reduce utility costs"
+    ],
+    "example_en": "Water and heating utilities are included in the monthly commercial rent.",
+    "example_vi": "Chi phí tiện ích nước và sưởi ấm đã được bao gồm trong tiền thuê mặt bằng hằng tháng.",
+    "visual_query": "electric meter gauges water pipes building utility room",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "vacant",
+    "ipa": "/ˈveɪkənt/",
+    "pos": "adj",
+    "meaning_vi": "bỏ trống, chưa có người thuê hoặc sử dụng",
+    "topic": "Real Estate & Facilities",
+    "level": 750,
+    "collocations": [
+      "vacant retail unit",
+      "remain vacant",
+      "fill a vacant suite"
+    ],
+    "example_en": "Two ground-floor retail suites remain vacant in the newly opened plaza.",
+    "example_vi": "Hai mặt bằng bán lẻ ở tầng trệt vẫn còn trống tại khu thương mại mới khai trương.",
+    "visual_query": "empty bright office room hardwood floor large windows",
+    "source": "ZIM Academy (600 TOEIC)"
+  },
+  {
+    "word": "premises",
+    "ipa": "/ˈprem.ɪ.sɪz/",
+    "pos": "n",
+    "meaning_vi": "khuôn viên cơ sở, mặt bằng tòa nhà doanh nghiệp",
+    "topic": "Real Estate & Facilities",
+    "level": 900,
+    "collocations": [
+      "on the company premises",
+      "escorted off the premises",
+      "secure the premises"
+    ],
+    "example_en": "Smoking is strictly prohibited anywhere on the hospital premises.",
+    "example_vi": "Việc hút thuốc bị nghiêm cấm tại mọi khu vực trong khuôn viên bệnh viện.",
+    "visual_query": "corporate campus building courtyard security gate sign",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "occupancy",
+    "ipa": "/ˈɑː.kjə.pən.si/",
+    "pos": "n",
+    "meaning_vi": "tỷ lệ lấp đầy phòng/mặt bằng, sức chứa tối đa",
+    "topic": "Real Estate & Facilities",
+    "level": 900,
+    "collocations": [
+      "maximum room occupancy",
+      "high occupancy rate",
+      "certificate of occupancy"
+    ],
+    "example_en": "Downtown office towers maintained a ninety-two percent occupancy rate this year.",
+    "example_vi": "Các tòa tháp văn phòng trung tâm duy trì tỷ lệ lấp đầy chín mươi hai phần trăm năm nay.",
+    "visual_query": "illuminated office tower windows dusk city skyline",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  },
+  {
+    "word": "appraise",
+    "ipa": "/əˈpreɪz/",
+    "pos": "v",
+    "meaning_vi": "thẩm định giá trị bất động sản hoặc tài sản",
+    "topic": "Real Estate & Facilities",
+    "level": 900,
+    "collocations": [
+      "appraise commercial property",
+      "independently appraised value",
+      "hire a certified appraiser"
+    ],
+    "example_en": "The bank hired an independent surveyor to appraise the warehouse property.",
+    "example_vi": "Ngân hàng đã thuê một chuyên viên độc lập để thẩm định giá trị khu bất động sản nhà kho.",
+    "visual_query": "surveyor clipboard measuring tape commercial building exterior",
+    "source": "ETS TOEIC Core Workplace Lexicon"
+  }
+]

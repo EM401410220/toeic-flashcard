@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: 241 255 250;
+    --color-surface: 230 249 238;
+    --color-surface-alt: 204 252 203;
+    --color-text: 70 78 71;
+    --color-text-muted: 81 94 83;
+    --color-accent: 66 102 69;
+    --color-accent-ink: 241 255 250;
+    --color-accent-mid: 86 130 89;
+    --color-accent-soft: 150 230 179;
+    --color-border: 185 214 196;
+    --color-border-ui: 109 144 118;
+    --color-scrim: rgba(34, 41, 35, 0.45);
+    --color-danger: 166 58 58;
+    --color-danger-bg: 252 238 238;
+    --color-warn: 124 88 18;
+    --color-warn-bg: 253 246 228;
+    --color-success: 57 99 66;
+    --color-success-bg: 220 245 228;
+    --color-lvl-1: 166 58 58;
+    --color-lvl-2: 124 88 18;
+    --color-lvl-3: 78 110 86;
+    --color-lvl-4: 66 102 69;
+    --color-lvl-5: 45 82 51;
+    --card-shadow:
+      0 1px 2px rgba(70, 78, 71, 0.05), 0 14px 34px -14px rgba(70, 78, 71, 0.12);
+    --font-sans:
+      'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+      sans-serif;
+    --font-mono:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+      'Courier New', monospace;
+    color-scheme: light;
+  }
+
+  .dark,
+  [data-theme='dark'] {
+    --color-bg: 23 29 24;
+    --color-surface: 32 40 33;
+    --color-surface-alt: 43 53 45;
+    --color-text: 241 255 250;
+    --color-text-muted: 168 196 174;
+    --color-accent: 150 230 179;
+    --color-accent-ink: 23 29 24;
+    --color-accent-mid: 86 130 89;
+    --color-accent-soft: 204 252 203;
+    --color-border: 55 66 57;
+    --color-border-ui: 102 126 106;
+    --color-scrim: rgba(14, 19, 15, 0.72);
+    --color-danger: 240 161 161;
+    --color-danger-bg: 54 34 35;
+    --color-warn: 230 198 124;
+    --color-warn-bg: 51 44 29;
+    --color-success: 150 230 179;
+    --color-success-bg: 32 53 39;
+    --color-lvl-1: 240 161 161;
+    --color-lvl-2: 230 198 124;
+    --color-lvl-3: 143 184 152;
+    --color-lvl-4: 150 230 179;
+    --color-lvl-5: 204 252 203;
+    --card-shadow:
+      0 1px 2px rgba(10, 14, 11, 0.45), 0 18px 38px -14px rgba(10, 14, 11, 0.65);
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    background-color: rgb(var(--color-bg));
+    background-image:
+      radial-gradient(
+        ellipse 80% 55% at 12% 8%,
+        rgba(204, 252, 203, 0.55) 0%,
+        transparent 64%
+      ),
+      radial-gradient(
+        ellipse 70% 55% at 88% 92%,
+        rgba(150, 230, 179, 0.38) 0%,
+        transparent 62%
+      );
+    background-attachment: fixed;
+    color: rgb(var(--color-text));
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    margin: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .dark body,
+  [data-theme='dark'] body {
+    background-image:
+      radial-gradient(
+        ellipse 75% 50% at 16% 10%,
+        rgba(86, 130, 89, 0.16) 0%,
+        transparent 62%
+      ),
+      radial-gradient(
+        ellipse 65% 50% at 86% 90%,
+        rgba(70, 78, 71, 0.28) 0%,
+        transparent 60%
+      );
+  }
+
+  code,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  *:focus-visible {
+    outline: 2px solid rgb(var(--color-accent-mid));
+    outline-offset: 2px;
+  }
+
+  .dark *:focus-visible,
+  [data-theme='dark'] *:focus-visible {
+    outline-color: rgb(var(--color-accent));
+  }
+}
+
+@layer components {
+  .surface-card {
+    background-image: linear-gradient(
+      165deg,
+      #f7fffc 0%,
+      #eefcf4 56%,
+      #d8fadd 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 1px 2px rgba(70, 78, 71, 0.05),
+      0 18px 40px -16px rgba(86, 130, 89, 0.22);
+  }
+
+  .dark .surface-card,
+  [data-theme='dark'] .surface-card {
+    background-image: linear-gradient(
+      165deg,
+      #232c24 0%,
+      #1e2720 55%,
+      #28332a 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(150, 230, 179, 0.12),
+      0 1px 2px rgba(8, 12, 9, 0.5),
+      0 20px 44px -16px rgba(8, 12, 9, 0.72);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.font-ipa {
+  font-family: 'Noto Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
+}

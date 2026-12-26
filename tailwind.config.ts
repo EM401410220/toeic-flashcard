@@ -1,0 +1,57 @@
+import type { Config } from 'tailwindcss';
+
+export default {
+  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        bg: 'rgb(var(--color-bg) / <alpha-value>)',
+        surface: 'rgb(var(--color-surface) / <alpha-value>)',
+        'surface-alt': 'rgb(var(--color-surface-alt) / <alpha-value>)',
+        ink: 'rgb(var(--color-text) / <alpha-value>)',
+        muted: 'rgb(var(--color-text-muted) / <alpha-value>)',
+        accent: 'rgb(var(--color-accent) / <alpha-value>)',
+        'accent-ink': 'rgb(var(--color-accent-ink) / <alpha-value>)',
+        'accent-mid': 'rgb(var(--color-accent-mid) / <alpha-value>)',
+        'accent-soft': 'rgb(var(--color-accent-soft) / <alpha-value>)',
+        line: 'rgb(var(--color-border) / <alpha-value>)',
+        'border-ui': 'rgb(var(--color-border-ui) / <alpha-value>)',
+        scrim: 'var(--color-scrim)',
+        danger: 'rgb(var(--color-danger) / <alpha-value>)',
+        'danger-bg': 'rgb(var(--color-danger-bg) / <alpha-value>)',
+        warn: 'rgb(var(--color-warn) / <alpha-value>)',
+        'warn-bg': 'rgb(var(--color-warn-bg) / <alpha-value>)',
+        success: 'rgb(var(--color-success) / <alpha-value>)',
+        'success-bg': 'rgb(var(--color-success-bg) / <alpha-value>)',
+        'lvl-1': 'rgb(var(--color-lvl-1) / <alpha-value>)',
+        'lvl-2': 'rgb(var(--color-lvl-2) / <alpha-value>)',
+        'lvl-3': 'rgb(var(--color-lvl-3) / <alpha-value>)',
+        'lvl-4': 'rgb(var(--color-lvl-4) / <alpha-value>)',
+        'lvl-5': 'rgb(var(--color-lvl-5) / <alpha-value>)',
+      },
+      fontFamily: {
+        sans: [
+          'Inter',
+          'system-ui',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'Roboto',
+          'sans-serif',
+        ],
+        mono: [
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'Monaco',
+          'Consolas',
+          '"Liberation Mono"',
+          '"Courier New"',
+          'monospace',
+        ],
+      },
+    },
+  },
+  plugins: [],
+} satisfies Config;

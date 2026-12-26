@@ -1,0 +1,3620 @@
+[
+  {
+    "topic": "",
+    "word_pos": "agreement (n)",
+    "ipa": "/əˈɡriːmənt/",
+    "meaning_vi": "một thỏa thuận chung, một hợp đồng"
+  },
+  {
+    "topic": "",
+    "word_pos": "party (n)",
+    "ipa": "/ˈpɑːrti/",
+    "meaning_vi": "một người hoặc một nhóm tham gia vào một hợp đồng"
+  },
+  {
+    "topic": "",
+    "word_pos": "provision (n)",
+    "ipa": "/prəˈvɪʒn/",
+    "meaning_vi": "một điều kiện cụ thể trong hợp đồng"
+  },
+  {
+    "topic": "",
+    "word_pos": "clause (n)",
+    "ipa": "/klɔːz/",
+    "meaning_vi": "một phần trong hợp đồng"
+  },
+  {
+    "topic": "",
+    "word_pos": "agree (v)",
+    "ipa": "/əˈɡriː/",
+    "meaning_vi": "có cùng quan điểm hoặc sự hiểu biết"
+  },
+  {
+    "topic": "",
+    "word_pos": "obligate (v)",
+    "ipa": "/ˈɑːblɪɡeɪt/",
+    "meaning_vi": "ràng buộc về mặt pháp lý hoặc đạo đức"
+  },
+  {
+    "topic": "",
+    "word_pos": "sign (v)",
+    "ipa": "/saɪn/",
+    "meaning_vi": "viết tên của bạn vào một tài liệu để thể hiện sự chấp thuận"
+  },
+  {
+    "topic": "",
+    "word_pos": "resolve (v)",
+    "ipa": "/rɪˈzɑːlv/",
+    "meaning_vi": "để tìm một giải pháp"
+  },
+  {
+    "topic": "",
+    "word_pos": "binding (adj)",
+    "ipa": "/ˈbaɪndɪŋ/",
+    "meaning_vi": "yêu cầu về mặt pháp lý"
+  },
+  {
+    "topic": "",
+    "word_pos": "contractual (adj)",
+    "ipa": "/kənˈtræktʃuəl/",
+    "meaning_vi": "liên quan đến hợp đồng"
+  },
+  {
+    "topic": "",
+    "word_pos": "legal (adj)",
+    "ipa": "/ˈliːɡl/",
+    "meaning_vi": "được pháp luật cho phép"
+  },
+  {
+    "topic": "",
+    "word_pos": "legally (adv)",
+    "ipa": "/ˈliːɡəli/",
+    "meaning_vi": "theo cách được pháp luật cho phép"
+  },
+  {
+    "topic": "",
+    "word_pos": "market (n)",
+    "ipa": "/ˈmɑːrkɪt/",
+    "meaning_vi": "nhu cầu về một sản phẩm"
+  },
+  {
+    "topic": "",
+    "word_pos": "competition (n)",
+    "ipa": "/ˌkɑːmpəˈtɪʃn/",
+    "meaning_vi": "hoạt động cạnh tranh"
+  },
+  {
+    "topic": "",
+    "word_pos": "strategy (n)",
+    "ipa": "/ˈstrætədʒi/",
+    "meaning_vi": "một kế hoạch hành động"
+  },
+  {
+    "topic": "",
+    "word_pos": "customer (n)",
+    "ipa": "/ˈkʌstəmər/",
+    "meaning_vi": "ai đó mua hàng hóa hoặc dịch vụ"
+  },
+  {
+    "topic": "",
+    "word_pos": "advertise (v)",
+    "ipa": "/ˈædvərtaɪz/",
+    "meaning_vi": "để quảng bá một sản phẩm hoặc dịch vụ"
+  },
+  {
+    "topic": "",
+    "word_pos": "attract (v)",
+    "ipa": "/əˈtrækt/",
+    "meaning_vi": "để rút ra bằng cách kháng cáo"
+  },
+  {
+    "topic": "",
+    "word_pos": "consume (v)",
+    "ipa": "/kənˈsuːm/",
+    "meaning_vi": "sử dụng hoặc mua một sản phẩm"
+  },
+  {
+    "topic": "",
+    "word_pos": "market (v)",
+    "ipa": "/ˈmɑːrkɪt/",
+    "meaning_vi": "để quảng bá và bán"
+  },
+  {
+    "topic": "",
+    "word_pos": "effective (adj)",
+    "ipa": "/ɪˈfɛktɪv/",
+    "meaning_vi": "thành công trong việc tạo ra một kết quả mong muốn"
+  },
+  {
+    "topic": "",
+    "word_pos": "productive (adj)",
+    "ipa": "/prəˈdʌktɪv/",
+    "meaning_vi": "có thể sản xuất số lượng lớn"
+  },
+  {
+    "topic": "",
+    "word_pos": "persuasive (adj)",
+    "ipa": "/pərˈsweɪsɪv/",
+    "meaning_vi": "giỏi thuyết phục người khác"
+  },
+  {
+    "topic": "",
+    "word_pos": "efficiently (adv)",
+    "ipa": "/ɪˈfɪʃəntli/",
+    "meaning_vi": "theo cách đạt được năng suất tối đa"
+  },
+  {
+    "topic": "",
+    "word_pos": "warranty (n)",
+    "ipa": "/ˈwɔːrənti/",
+    "meaning_vi": "một sự đảm bảo"
+  },
+  {
+    "topic": "",
+    "word_pos": "defect (n)",
+    "ipa": "/ˈdiːfɛkt/",
+    "meaning_vi": "một lỗi hoặc sự không hoàn hảo"
+  },
+  {
+    "topic": "",
+    "word_pos": "claim (n)",
+    "ipa": "/kleɪm/",
+    "meaning_vi": "một nhu cầu cho một cái gì đó do"
+  },
+  {
+    "topic": "",
+    "word_pos": "coverage (n)",
+    "ipa": "/ˈkʌvərɪdʒ/",
+    "meaning_vi": "mức độ mà một cái gì đó được bảo hiểm"
+  },
+  {
+    "topic": "",
+    "word_pos": "guarantee (v)",
+    "ipa": "/ˌɡærənˈtiː/",
+    "meaning_vi": "cam kết về chất lượng sản phẩm"
+  },
+  {
+    "topic": "",
+    "word_pos": "replace (v)",
+    "ipa": "/rɪˈpleɪs/",
+    "meaning_vi": "thay thế"
+  },
+  {
+    "topic": "",
+    "word_pos": "refund (v)",
+    "ipa": "/ˈriːfʌnd/",
+    "meaning_vi": "trả lại tiền"
+  },
+  {
+    "topic": "",
+    "word_pos": "repair (v)",
+    "ipa": "/rɪˈpɛr/",
+    "meaning_vi": "để sửa chữa hoặc khôi phục"
+  },
+  {
+    "topic": "",
+    "word_pos": "defective (adj)",
+    "ipa": "/dɪˈfɛktɪv/",
+    "meaning_vi": "có lỗi"
+  },
+  {
+    "topic": "",
+    "word_pos": "valid (adj)",
+    "ipa": "/ˈvælɪd/",
+    "meaning_vi": "được chấp nhận về mặt pháp lý"
+  },
+  {
+    "topic": "",
+    "word_pos": "expired (adj)",
+    "ipa": "/ɪkˈspaɪərd/",
+    "meaning_vi": "không còn hiệu lực"
+  },
+  {
+    "topic": "",
+    "word_pos": "promptly (adv)",
+    "ipa": "/ˈprɑːmptli/",
+    "meaning_vi": "không chậm trễ"
+  },
+  {
+    "topic": "",
+    "word_pos": "goal (n)",
+    "ipa": "/ɡoʊl/",
+    "meaning_vi": "một mục tiêu hoặc kết quả mong muốn"
+  },
+  {
+    "topic": "",
+    "word_pos": "strategy (n)",
+    "ipa": "/ˈstrætədʒi/",
+    "meaning_vi": "một kế hoạch hành động"
+  },
+  {
+    "topic": "",
+    "word_pos": "forecast (n)",
+    "ipa": "/ˈfɔːrkæst/",
+    "meaning_vi": "một dự đoán"
+  },
+  {
+    "topic": "",
+    "word_pos": "resource (n)",
+    "ipa": "/ˈriːsɔːrs/",
+    "meaning_vi": "một cổ phiếu hoặc nguồn cung cấp"
+  },
+  {
+    "topic": "",
+    "word_pos": "forecast (v)",
+    "ipa": "/ˈfɔːrkæst/",
+    "meaning_vi": "để dự đoán tương lai"
+  },
+  {
+    "topic": "",
+    "word_pos": "plan (v)",
+    "ipa": "/plæn/",
+    "meaning_vi": "quyết định và sắp xếp"
+  },
+  {
+    "topic": "",
+    "word_pos": "analyze (v)",
+    "ipa": "/ˈænəlaɪz/",
+    "meaning_vi": "để kiểm tra chi tiết"
+  },
+  {
+    "topic": "",
+    "word_pos": "assess (v)",
+    "ipa": "/əˈsɛs/",
+    "meaning_vi": "để đánh giá hoặc ước tính"
+  },
+  {
+    "topic": "",
+    "word_pos": "strategic (adj)",
+    "ipa": "/strəˈtiːdʒɪk/",
+    "meaning_vi": "liên quan đến kế hoạch dài hạn"
+  },
+  {
+    "topic": "",
+    "word_pos": "realistic (adj)",
+    "ipa": "/ˌriːəˈlɪstɪk/",
+    "meaning_vi": "thực tế và có thể đạt được"
+  },
+  {
+    "topic": "",
+    "word_pos": "achievable (adj)",
+    "ipa": "/əˈtʃiːvəbl/",
+    "meaning_vi": "có khả năng thực hiện được"
+  },
+  {
+    "topic": "",
+    "word_pos": "effectively (adv)",
+    "ipa": "/ɪˈfɛktɪvli/",
+    "meaning_vi": "theo cách đạt được kết quả mong muốn"
+  },
+  {
+    "topic": "",
+    "word_pos": "attendee (n)",
+    "ipa": "/əˌtɛnˈdiː/",
+    "meaning_vi": "một người tham dự một cuộc họp"
+  },
+  {
+    "topic": "",
+    "word_pos": "schedule (n)",
+    "ipa": "/ˈskɛdʒuːl/",
+    "meaning_vi": "kế hoạch sự kiện"
+  },
+  {
+    "topic": "",
+    "word_pos": "location (n)",
+    "ipa": "/loʊˈkeɪʃn/",
+    "meaning_vi": "một địa điểm hoặc vị trí"
+  },
+  {
+    "topic": "",
+    "word_pos": "venue (n)",
+    "ipa": "/ˈvɛnjuː/",
+    "meaning_vi": "nơi diễn ra sự kiện"
+  },
+  {
+    "topic": "",
+    "word_pos": "arrange (v)",
+    "ipa": "/əˈreɪndʒ/",
+    "meaning_vi": "lập kế hoạch và tổ chức"
+  },
+  {
+    "topic": "",
+    "word_pos": "hold (v)",
+    "ipa": "/hoʊld/",
+    "meaning_vi": "tổ chức hoặc tiến hành"
+  },
+  {
+    "topic": "",
+    "word_pos": "participate (v)",
+    "ipa": "/pɑːrˈtɪsɪpeɪt/",
+    "meaning_vi": "tham gia"
+  },
+  {
+    "topic": "",
+    "word_pos": "register (v)",
+    "ipa": "/ˈrɛdʒɪstər/",
+    "meaning_vi": "để ghi danh hoặc đăng ký"
+  },
+  {
+    "topic": "",
+    "word_pos": "convenient (adj)",
+    "ipa": "/kənˈviːniənt/",
+    "meaning_vi": "phù hợp tốt với nhu cầu của một người"
+  },
+  {
+    "topic": "",
+    "word_pos": "scheduled (adj)",
+    "ipa": "/ˈskɛdʒuːld/",
+    "meaning_vi": "lên kế hoạch hoặc sắp xếp cho"
+  },
+  {
+    "topic": "",
+    "word_pos": "confirmed (adj)",
+    "ipa": "/kənˈfɜːrmd/",
+    "meaning_vi": "được thành lập hoặc xác minh"
+  },
+  {
+    "topic": "",
+    "word_pos": "international (adj)",
+    "ipa": "/ˌɪntəˈnæʃnəl/",
+    "meaning_vi": "quốc tế"
+  },
+  {
+    "topic": "",
+    "word_pos": "network (n)",
+    "ipa": "/ˈnɛtwɜːrk/",
+    "meaning_vi": "một nhóm các thiết bị được kết nối với nhau"
+  },
+  {
+    "topic": "",
+    "word_pos": "software (n)",
+    "ipa": "/ˈsɔːftwɛr/",
+    "meaning_vi": "các chương trình được máy tính sử dụng"
+  },
+  {
+    "topic": "",
+    "word_pos": "hardware (n)",
+    "ipa": "/ˈhɑːrdwɛr/",
+    "meaning_vi": "các thành phần vật lý của máy tính"
+  },
+  {
+    "topic": "",
+    "word_pos": "virus (n)",
+    "ipa": "/ˈvaɪrəs/",
+    "meaning_vi": "một chương trình phần mềm độc hại"
+  },
+  {
+    "topic": "",
+    "word_pos": "access (v)",
+    "ipa": "/ˈæksɛs/",
+    "meaning_vi": "để có được hoặc lấy"
+  },
+  {
+    "topic": "",
+    "word_pos": "install (v)",
+    "ipa": "/ɪnˈstɔːl/",
+    "meaning_vi": "để thiết lập phần mềm"
+  },
+  {
+    "topic": "",
+    "word_pos": "upgrade (v)",
+    "ipa": "/ˈʌpɡreɪd/",
+    "meaning_vi": "để cải thiện hoặc cập nhật"
+  },
+  {
+    "topic": "",
+    "word_pos": "delete (v)",
+    "ipa": "/dɪˈliːt/",
+    "meaning_vi": "để loại bỏ hoặc xóa"
+  },
+  {
+    "topic": "",
+    "word_pos": "digital (adj)",
+    "ipa": "/ˈdɪdʒɪtl/",
+    "meaning_vi": "liên quan đến việc sử dụng công nghệ máy tính"
+  },
+  {
+    "topic": "",
+    "word_pos": "compatible (adj)",
+    "ipa": "/kəmˈpætəbl/",
+    "meaning_vi": "có thể làm việc cùng nhau"
+  },
+  {
+    "topic": "",
+    "word_pos": "secure (adj)",
+    "ipa": "/sɪˈkjʊr/",
+    "meaning_vi": "thoát khỏi nguy hiểm hoặc đe dọa"
+  },
+  {
+    "topic": "",
+    "word_pos": "efficiently (adv)",
+    "ipa": "/ɪˈfɪʃəntli/",
+    "meaning_vi": "theo cách đạt được năng suất tối đa"
+  },
+  {
+    "topic": "",
+    "word_pos": "printer (n)",
+    "ipa": "/ˈprɪntər/",
+    "meaning_vi": "một máy in tài liệu"
+  },
+  {
+    "topic": "",
+    "word_pos": "scanner (n)",
+    "ipa": "/ˈskænər/",
+    "meaning_vi": "một thiết bị quét tài liệu"
+  },
+  {
+    "topic": "",
+    "word_pos": "photocopier (n)",
+    "ipa": "/ˈfoʊtoʊˌkɑːpiər/",
+    "meaning_vi": "một cái máy tạo ra các bản sao giấy"
+  },
+  {
+    "topic": "",
+    "word_pos": "fax (n)",
+    "ipa": "/fæks/",
+    "meaning_vi": "một máy gửi tài liệu qua đường dây điện thoại"
+  },
+  {
+    "topic": "",
+    "word_pos": "operate (v)",
+    "ipa": "/ˈɑːpəreɪt/",
+    "meaning_vi": "để điều khiển chức năng của"
+  },
+  {
+    "topic": "",
+    "word_pos": "print (v)",
+    "ipa": "/prɪnt/",
+    "meaning_vi": "để tạo ra văn bản hoặc hình ảnh bằng văn bản trên giấy"
+  },
+  {
+    "topic": "",
+    "word_pos": "copy (v)",
+    "ipa": "/ˈkɑːpi/",
+    "meaning_vi": "để tạo một bản sao"
+  },
+  {
+    "topic": "",
+    "word_pos": "scan (v)",
+    "ipa": "/skæn/",
+    "meaning_vi": "để chuyển đổi một tài liệu sang dạng kỹ thuật số"
+  },
+  {
+    "topic": "",
+    "word_pos": "functional (adj)",
+    "ipa": "/ˈfʌŋkʃənl/",
+    "meaning_vi": "thiết thực và hữu ích"
+  },
+  {
+    "topic": "",
+    "word_pos": "advanced (adj)",
+    "ipa": "/ədˈvænst/",
+    "meaning_vi": "phát triển cao hoặc phức tạp"
+  },
+  {
+    "topic": "",
+    "word_pos": "operational (adj)",
+    "ipa": "/ˌɑːpəˈreɪʃənl/",
+    "meaning_vi": "trong tình trạng làm việc"
+  },
+  {
+    "topic": "",
+    "word_pos": "automatically (adv)",
+    "ipa": "/ˌɔːtəˈmætɪkli/",
+    "meaning_vi": "thực hiện mà không có sự can thiệp của con người"
+  },
+  {
+    "topic": "",
+    "word_pos": "procedure (n)",
+    "ipa": "/prəˈsiːdʒər/",
+    "meaning_vi": "một chuỗi các hành động được thực hiện theo một trình tự nhất định"
+  },
+  {
+    "topic": "",
+    "word_pos": "policy (n)",
+    "ipa": "/ˈpɑːləsi/",
+    "meaning_vi": "một quá trình hành động được thông qua bởi một doanh nghiệp"
+  },
+  {
+    "topic": "",
+    "word_pos": "document (n)",
+    "ipa": "/ˈdɑːkjəmənt/",
+    "meaning_vi": "một mẩu văn bản, bản in hoặc điện tử"
+  },
+  {
+    "topic": "",
+    "word_pos": "file (n)",
+    "ipa": "/faɪl/",
+    "meaning_vi": "một bộ sưu tập tài liệu"
+  },
+  {
+    "topic": "",
+    "word_pos": "follow (v)",
+    "ipa": "/ˈfɑːloʊ/",
+    "meaning_vi": "theo sau hoặc theo dõi"
+  },
+  {
+    "topic": "",
+    "word_pos": "file (v)",
+    "ipa": "/faɪl/",
+    "meaning_vi": "để lưu trữ ở một nơi để dễ dàng truy cập"
+  },
+  {
+    "topic": "",
+    "word_pos": "organize (v)",
+    "ipa": "/ˈɔːrɡənaɪz/",
+    "meaning_vi": "sắp xếp một cách có cấu trúc"
+  },
+  {
+    "topic": "",
+    "word_pos": "implement (v)",
+    "ipa": "/ˈɪmplɪˌmɛnt/",
+    "meaning_vi": "đưa vào hành động"
+  },
+  {
+    "topic": "",
+    "word_pos": "systematic (adj)",
+    "ipa": "/ˌsɪstəˈmætɪk/",
+    "meaning_vi": "thực hiện theo kế hoạch"
+  },
+  {
+    "topic": "",
+    "word_pos": "efficient (adj)",
+    "ipa": "/ɪˈfɪʃənt/",
+    "meaning_vi": "đạt được năng suất tối đa với nỗ lực lãng phí tối thiểu"
+  },
+  {
+    "topic": "",
+    "word_pos": "official (adj)",
+    "ipa": "/əˈfɪʃəl/",
+    "meaning_vi": "được ủy quyền hoặc phê duyệt bởi người có thẩm quyền"
+  },
+  {
+    "topic": "",
+    "word_pos": "normally (adv)",
+    "ipa": "/ˈfɔːməli/",
+    "meaning_vi": "theo cách thông thường và trang trọng"
+  },
+  {
+    "topic": "",
+    "word_pos": "device (n)",
+    "ipa": "/dɪˈvaɪs/",
+    "meaning_vi": "một thiết bị được chế tạo cho một mục đích cụ thể"
+  },
+  {
+    "topic": "",
+    "word_pos": "component (n)",
+    "ipa": "/kəmˈpoʊnənt/",
+    "meaning_vi": "một phần hoặc thành phần của một hệ thống lớn hơn"
+  },
+  {
+    "topic": "",
+    "word_pos": "circuit (n)",
+    "ipa": "/ˈsɜːrkɪt/",
+    "meaning_vi": "một đường dẫn kín cho dòng điện"
+  },
+  {
+    "topic": "",
+    "word_pos": "voltage (n)",
+    "ipa": "/ˈvoʊltɪdʒ/",
+    "meaning_vi": "một lực điện"
+  },
+  {
+    "topic": "",
+    "word_pos": "transmit (v)",
+    "ipa": "/trænsˈmɪt/",
+    "meaning_vi": "để gửi tín hiệu điện tử"
+  },
+  {
+    "topic": "",
+    "word_pos": "convert (v)",
+    "ipa": "/kənˈvɜːrt/",
+    "meaning_vi": "để thay đổi hình thức của một cái gì đó"
+  },
+  {
+    "topic": "",
+    "word_pos": "install (v)",
+    "ipa": "/ɪnˈstɔːl/",
+    "meaning_vi": "để thiết lập thiết bị hoặc phần mềm"
+  },
+  {
+    "topic": "",
+    "word_pos": "operate (v)",
+    "ipa": "/ˈɑːpəreɪt/",
+    "meaning_vi": "để điều khiển hoạt động của một thiết bị"
+  },
+  {
+    "topic": "",
+    "word_pos": "electronic (adj)",
+    "ipa": "/ɪˌlɛkˈtrɑːnɪk/",
+    "meaning_vi": "liên quan đến các thiết bị hoặc mạch chạy bằng điện"
+  },
+  {
+    "topic": "",
+    "word_pos": "digital (adj)",
+    "ipa": "/ˈdɪdʒɪtl/",
+    "meaning_vi": "liên quan đến hoặc liên quan đến công nghệ sử dụng số nhị phân"
+  },
+  {
+    "topic": "",
+    "word_pos": "automated (adj)",
+    "ipa": "/ˈɔːtəˌmeɪtɪd/",
+    "meaning_vi": "vận hành bằng thiết bị tự động"
+  },
+  {
+    "topic": "",
+    "word_pos": "sophisticated (adj)",
+    "ipa": "/səˈfɪstɪkeɪtɪd/",
+    "meaning_vi": "theo cách phức tạp"
+  },
+  {
+    "topic": "",
+    "word_pos": "letter (n)",
+    "ipa": "/ˈlɛtər/",
+    "meaning_vi": "một giao tiếp bằng văn bản hoặc in"
+  },
+  {
+    "topic": "",
+    "word_pos": "email (n)",
+    "ipa": "/ˈiːmeɪl/",
+    "meaning_vi": "thư điện tử"
+  },
+  {
+    "topic": "",
+    "word_pos": "memo (n)",
+    "ipa": "/ˈmɛmoʊ/",
+    "meaning_vi": "một tin nhắn bằng văn bản"
+  },
+  {
+    "topic": "",
+    "word_pos": "recipient (n)",
+    "ipa": "/rɪˈsɪpiənt/",
+    "meaning_vi": "một người nhận được một cái gì đó"
+  },
+  {
+    "topic": "",
+    "word_pos": "compose (v)",
+    "ipa": "/kəmˈpoʊz/",
+    "meaning_vi": "để tạo hoặc viết"
+  },
+  {
+    "topic": "",
+    "word_pos": "send (v)",
+    "ipa": "/sɛnd/",
+    "meaning_vi": "khiến phải đi hoặc bị bắt"
+  },
+  {
+    "topic": "",
+    "word_pos": "receive (v)",
+    "ipa": "/rɪˈsiːv/",
+    "meaning_vi": "để có được hoặc được cho"
+  },
+  {
+    "topic": "",
+    "word_pos": "reply (v)",
+    "ipa": "/rɪˈplaɪ/",
+    "meaning_vi": "để trả lời bằng lời nói hoặc văn bản"
+  },
+  {
+    "topic": "",
+    "word_pos": "formal (adj)",
+    "ipa": "/ˈfɔːrml/",
+    "meaning_vi": "tuân theo các quy ước đã được thiết lập"
+  },
+  {
+    "topic": "",
+    "word_pos": "urgent (adj)",
+    "ipa": "/ˈɜːrdʒənt/",
+    "meaning_vi": "yêu cầu hành động hoặc sự chú ý ngay lập tức"
+  },
+  {
+    "topic": "",
+    "word_pos": "brief (adj)",
+    "ipa": "/briːf/",
+    "meaning_vi": "ngắn trong thời gian hoặc mức độ"
+  },
+  {
+    "topic": "",
+    "word_pos": "annually (adv)",
+    "ipa": "/ˈænjuəli/",
+    "meaning_vi": "hàng năm"
+  },
+  {
+    "topic": "",
+    "word_pos": "candidate (n)",
+    "ipa": "/ˈkændɪˌdeɪt/",
+    "meaning_vi": "một người đang xin việc"
+  },
+  {
+    "topic": "",
+    "word_pos": "resume (n)",
+    "ipa": "/ˈrɛzjumeɪ/",
+    "meaning_vi": "một tài liệu tóm tắt kinh nghiệm làm việc và trình độ của một người"
+  },
+  {
+    "topic": "",
+    "word_pos": "vacancy (n)",
+    "ipa": "/ˈveɪkənsi/",
+    "meaning_vi": "một vị trí hoặc công việc trống"
+  },
+  {
+    "topic": "",
+    "word_pos": "qualification (n)",
+    "ipa": "/ˌkwɑːlɪfɪˈkeɪʃn/",
+    "meaning_vi": "một kỹ năng hoặc kinh nghiệm cần thiết cho một công việc"
+  },
+  {
+    "topic": "",
+    "word_pos": "recruit (v)",
+    "ipa": "/rɪˈkruːt/",
+    "meaning_vi": "để tìm và tuyển dụng những ứng viên phù hợp"
+  },
+  {
+    "topic": "",
+    "word_pos": "advertise (v)",
+    "ipa": "/ˈædvərtaɪz/",
+    "meaning_vi": "để thúc đẩy việc mở việc làm"
+  },
+  {
+    "topic": "",
+    "word_pos": "apply (v)",
+    "ipa": "/əˈplaɪ/",
+    "meaning_vi": "để thực hiện một yêu cầu chính thức cho một công việc"
+  },
+  {
+    "topic": "",
+    "word_pos": "shortlist (v)",
+    "ipa": "/ˈʃɔːrt.lɪst/",
+    "meaning_vi": "để chọn một số lượng nhỏ các ứng cử viên từ tất cả các ứng viên"
+  },
+  {
+    "topic": "",
+    "word_pos": "suitable (adj)",
+    "ipa": "/ˈsuːtəbl/",
+    "meaning_vi": "thích hợp cho một công việc hoặc vai trò cụ thể"
+  },
+  {
+    "topic": "",
+    "word_pos": "experienced (adj)",
+    "ipa": "/ɪkˈspɪriənst/",
+    "meaning_vi": "có kiến ​​thức hoặc kỹ năng từ thực hành hoặc kinh nghiệm"
+  },
+  {
+    "topic": "",
+    "word_pos": "competitive (adj)",
+    "ipa": "/kəmˈpɛtətɪv/",
+    "meaning_vi": "đặc trưng bởi sự cạnh tranh"
+  },
+  {
+    "topic": "",
+    "word_pos": "successfully (adv)",
+    "ipa": "/səkˈsɛsfəli/",
+    "meaning_vi": "theo cách đạt được kết quả mong muốn"
+  },
+  {
+    "topic": "",
+    "word_pos": "application (n)",
+    "ipa": "/ˌæplɪˈkeɪʃn/",
+    "meaning_vi": "một yêu cầu chính thức cho việc làm"
+  },
+  {
+    "topic": "",
+    "word_pos": "interview (n)",
+    "ipa": "/ˈɪntərˌvjuː/",
+    "meaning_vi": "một cuộc họp để thẩm vấn người xin việc"
+  },
+  {
+    "topic": "",
+    "word_pos": "reference (n)",
+    "ipa": "/ˈrɛfrəns/",
+    "meaning_vi": "một người có thể giới thiệu một ứng cử viên"
+  },
+  {
+    "topic": "",
+    "word_pos": "portfolio (n)",
+    "ipa": "/pɔːrtˈfoʊlioʊ/",
+    "meaning_vi": "một bộ sưu tập các mẫu công việc"
+  },
+  {
+    "topic": "",
+    "word_pos": "apply (v)",
+    "ipa": "/əˈplaɪ/",
+    "meaning_vi": "để thực hiện một yêu cầu chính thức cho một công việc"
+  },
+  {
+    "topic": "",
+    "word_pos": "interview (v)",
+    "ipa": "/ˈɪntərˌvjuː/",
+    "meaning_vi": "để hỏi người xin việc"
+  },
+  {
+    "topic": "",
+    "word_pos": "evaluate (v)",
+    "ipa": "/ɪˈvæljueɪt/",
+    "meaning_vi": "để đánh giá giá trị hoặc chất lượng"
+  },
+  {
+    "topic": "",
+    "word_pos": "prepare (v)",
+    "ipa": "/prɪˈpɛr/",
+    "meaning_vi": "chuẩn bị sẵn sàng cho một mục đích cụ thể"
+  },
+  {
+    "topic": "",
+    "word_pos": "confident (adj)",
+    "ipa": "/ˈkɑːnfɪdənt/",
+    "meaning_vi": "có sự tự tin"
+  },
+  {
+    "topic": "",
+    "word_pos": "professional (adj)",
+    "ipa": "/prəˈfɛʃənl/",
+    "meaning_vi": "liên quan đến hoặc phù hợp với một nghề nghiệp"
+  },
+  {
+    "topic": "",
+    "word_pos": "suitable (adj)",
+    "ipa": "/ˈsuːtəbl/",
+    "meaning_vi": "thích hợp cho một vai trò hoặc tình huống cụ thể"
+  },
+  {
+    "topic": "",
+    "word_pos": "thoroughly (adv)",
+    "ipa": "/ˈθɜːroʊli/",
+    "meaning_vi": "một cách đầy đủ và chi tiết"
+  },
+  {
+    "topic": "",
+    "word_pos": "hire (n)",
+    "ipa": "/ˈhaɪər/",
+    "meaning_vi": "một người đã được tuyển dụng"
+  },
+  {
+    "topic": "",
+    "word_pos": "orientation (n)",
+    "ipa": "/ˌɔːriɛnˈteɪʃn/",
+    "meaning_vi": "buổi giới thiệu dành cho nhân viên mới"
+  },
+  {
+    "topic": "",
+    "word_pos": "training (n)",
+    "ipa": "/ˈtreɪnɪŋ/",
+    "meaning_vi": "quá trình học các kỹ năng mới"
+  },
+  {
+    "topic": "",
+    "word_pos": "probation (n)",
+    "ipa": "/proʊˈbeɪʃn/",
+    "meaning_vi": "thời gian thử việc cho nhân viên mới"
+  },
+  {
+    "topic": "",
+    "word_pos": "hire (v)",
+    "ipa": "/ˈhaɪər/",
+    "meaning_vi": "tuyển dụng ai đó"
+  },
+  {
+    "topic": "",
+    "word_pos": "train (v)",
+    "ipa": "/treɪn/",
+    "meaning_vi": "để dạy hoặc phát triển kỹ năng"
+  },
+  {
+    "topic": "",
+    "word_pos": "coach (v)",
+    "ipa": "/koʊtʃ/",
+    "meaning_vi": "để hướng dẫn và hướng dẫn"
+  },
+  {
+    "topic": "",
+    "word_pos": "mentor (v)",
+    "ipa": "/ˈmɛntɔːr/",
+    "meaning_vi": "để tư vấn hoặc đào tạo một ai đó"
+  },
+  {
+    "topic": "",
+    "word_pos": "skilled (adj)",
+    "ipa": "/skɪld/",
+    "meaning_vi": "có khả năng làm tốt điều gì đó"
+  },
+  {
+    "topic": "",
+    "word_pos": "experienced (adj)",
+    "ipa": "/ɪkˈspɪriənst/",
+    "meaning_vi": "đã đạt được kiến ​​thức hoặc kỹ năng"
+  },
+  {
+    "topic": "",
+    "word_pos": "knowledgeable (adj)",
+    "ipa": "/ˈnɒlɪdʒəbl/",
+    "meaning_vi": "được thông tin và giáo dục tốt"
+  },
+  {
+    "topic": "",
+    "word_pos": "adequately (adv)",
+    "ipa": "/ˈædɪkwətli/",
+    "meaning_vi": "theo cách đầy đủ"
+  },
+  {
+    "topic": "",
+    "word_pos": "salary (n)",
+    "ipa": "/ˈsæləri/",
+    "meaning_vi": "một khoản thanh toán cố định thường xuyên cho công việc"
+  },
+  {
+    "topic": "",
+    "word_pos": "benefit (n)",
+    "ipa": "/ˈbɛnɪfɪt/",
+    "meaning_vi": "một lợi thế hoặc lợi nhuận thu được từ việc làm"
+  },
+  {
+    "topic": "",
+    "word_pos": "compensation (n)",
+    "ipa": "/ˌkɒmpɛnˈseɪʃn/",
+    "meaning_vi": "cái gì đó, thường là tiền, được trao cho ai đó vì công việc"
+  },
+  {
+    "topic": "",
+    "word_pos": "deduction (n)",
+    "ipa": "/dɪˈdʌkʃn/",
+    "meaning_vi": "một số tiền được trừ vào tiền lương"
+  },
+  {
+    "topic": "",
+    "word_pos": "earn (v)",
+    "ipa": "/ɜːrn/",
+    "meaning_vi": "nhận tiền để đổi lấy công việc"
+  },
+  {
+    "topic": "",
+    "word_pos": "negotiate (v)",
+    "ipa": "/nɪˈɡoʊʃieɪt/",
+    "meaning_vi": "để thảo luận về các điều khoản và điều kiện"
+  },
+  {
+    "topic": "",
+    "word_pos": "contribute (v)",
+    "ipa": "/kənˈtrɪbjuːt/",
+    "meaning_vi": "đưa (tiền hoặc nguồn lực) cho cái gì đó"
+  },
+  {
+    "topic": "",
+    "word_pos": "increase (v)",
+    "ipa": "/ɪnˈkriːs/",
+    "meaning_vi": "để trở thành hoặc làm cho lớn hơn"
+  },
+  {
+    "topic": "",
+    "word_pos": "generous (adj)",
+    "ipa": "/ˈdʒɛnərəs/",
+    "meaning_vi": "sẵn sàng cho đi nhiều hơn"
+  },
+  {
+    "topic": "",
+    "word_pos": "competitive (adj)",
+    "ipa": "/kəmˈpɛtətɪv/",
+    "meaning_vi": "có sự cạnh tranh mạnh mẽ"
+  },
+  {
+    "topic": "",
+    "word_pos": "additional (adj)",
+    "ipa": "/əˈdɪʃənl/",
+    "meaning_vi": "thêm hoặc bổ sung"
+  },
+  {
+    "topic": "",
+    "word_pos": "significantly (adv)",
+    "ipa": "/sɪɡˈnɪfɪkəntli/",
+    "meaning_vi": "một cách đủ lớn hoặc quan trọng"
+  },
+  {
+    "topic": "",
+    "word_pos": "promotion (n)",
+    "ipa": "/prəˈmoʊʃn/",
+    "meaning_vi": "chuyển lên cấp bậc hoặc vị trí cao hơn"
+  },
+  {
+    "topic": "",
+    "word_pos": "pension (n)",
+    "ipa": "/ˈpɛnʃn/",
+    "meaning_vi": "một khoản thanh toán thường xuyên được thực hiện trong thời gian nghỉ hưu"
+  },
+  {
+    "topic": "",
+    "word_pos": "award (n)",
+    "ipa": "/əˈwɔːrd/",
+    "meaning_vi": "một giải thưởng hoặc sự công nhận cho thành tích"
+  },
+  {
+    "topic": "",
+    "word_pos": "recognition (n)",
+    "ipa": "/ˌrɛkəɡˈnɪʃn/",
+    "meaning_vi": "sự thừa nhận hoặc đánh giá cao"
+  },
+  {
+    "topic": "",
+    "word_pos": "promote (v)",
+    "ipa": "/prəˈmoʊt/",
+    "meaning_vi": "để thăng tiến trong cấp bậc hoặc vị trí"
+  },
+  {
+    "topic": "",
+    "word_pos": "award (v)",
+    "ipa": "/əˈwɔːrd/",
+    "meaning_vi": "trao giải thưởng hoặc sự công nhận"
+  },
+  {
+    "topic": "",
+    "word_pos": "retire (v)",
+    "ipa": "/rɪˈtaɪər/",
+    "meaning_vi": "rời bỏ công việc của một người và ngừng làm việc"
+  },
+  {
+    "topic": "",
+    "word_pos": "achieve (v)",
+    "ipa": "/əˈtʃiːv/",
+    "meaning_vi": "để đạt được một mục tiêu hoặc tiêu chuẩn"
+  },
+  {
+    "topic": "",
+    "word_pos": "deserving (adj)",
+    "ipa": "/dɪˈzɜːrvɪŋ/",
+    "meaning_vi": "xứng đáng với cái gì đó"
+  },
+  {
+    "topic": "",
+    "word_pos": "eligible (adj)",
+    "ipa": "/ˈɛlɪdʒəbl/",
+    "meaning_vi": "đủ điều kiện hoặc được phép"
+  },
+  {
+    "topic": "",
+    "word_pos": "outstanding (adj)",
+    "ipa": "/aʊtˈstændɪŋ/",
+    "meaning_vi": "đặc biệt tốt"
+  },
+  {
+    "topic": "",
+    "word_pos": "legally (adv)",
+    "ipa": "/ˈliːɡəli/",
+    "meaning_vi": "phù hợp với luật pháp"
+  },
+  {
+    "topic": "",
+    "word_pos": "product (n)",
+    "ipa": "/ˈprɒdʌkt/",
+    "meaning_vi": "một mặt hàng được chào bán"
+  },
+  {
+    "topic": "",
+    "word_pos": "price (n)",
+    "ipa": "/praɪs/",
+    "meaning_vi": "số tiền cần thiết cho một sản phẩm"
+  },
+  {
+    "topic": "",
+    "word_pos": "discount (n)",
+    "ipa": "/ˈdɪskaʊnt/",
+    "meaning_vi": "giảm giá"
+  },
+  {
+    "topic": "",
+    "word_pos": "customer (n)",
+    "ipa": "/ˈkʌstəmər/",
+    "meaning_vi": "một người mua hàng hóa hoặc dịch vụ"
+  },
+  {
+    "topic": "",
+    "word_pos": "purchase (v)",
+    "ipa": "/ˈpɜːrtʃəs/",
+    "meaning_vi": "mua cái gì đó"
+  },
+  {
+    "topic": "",
+    "word_pos": "browse (v)",
+    "ipa": "/braʊz/",
+    "meaning_vi": "nhìn vào các đồ vật một cách tình cờ"
+  },
+  {
+    "topic": "",
+    "word_pos": "bargain (v)",
+    "ipa": "/ˈbɑːrɡɪn/",
+    "meaning_vi": "thương lượng giá của cái gì đó"
+  },
+  {
+    "topic": "",
+    "word_pos": "return (v)",
+    "ipa": "/rɪˈtɜːrn/",
+    "meaning_vi": "trả lại thứ gì đó đã mua"
+  },
+  {
+    "topic": "",
+    "word_pos": "affordable (adj)",
+    "ipa": "/əˈfɔːrdəbl/",
+    "meaning_vi": "giá cả hợp lý"
+  },
+  {
+    "topic": "",
+    "word_pos": "available (adj)",
+    "ipa": "/əˈveɪləbl/",
+    "meaning_vi": "có thể được sử dụng hoặc thu được"
+  },
+  {
+    "topic": "",
+    "word_pos": "competitive (adj)",
+    "ipa": "/kəmˈpɛtətɪv/",
+    "meaning_vi": "được định giá hoặc được thiết kế để cạnh tranh với những người khác"
+  },
+  {
+    "topic": "",
+    "word_pos": "economically (adv)",
+    "ipa": "/ˌɛkəˈnɒmɪkli/",
+    "meaning_vi": "theo cách liên quan đến nền kinh tế"
+  },
+  {
+    "topic": "",
+    "word_pos": "supplier (n)",
+    "ipa": "/səˈplaɪər/",
+    "meaning_vi": "một công ty cung cấp hàng hóa hoặc dịch vụ"
+  },
+  {
+    "topic": "",
+    "word_pos": "inventory (n)",
+    "ipa": "/ˈɪnvənˌtɔːri/",
+    "meaning_vi": "một danh sách đầy đủ các hàng hóa trong kho"
+  },
+  {
+    "topic": "",
+    "word_pos": "order (n)",
+    "ipa": "/ˈɔːrdər/",
+    "meaning_vi": "một yêu cầu về hàng hóa hoặc dịch vụ"
+  },
+  {
+    "topic": "",
+    "word_pos": "shipment (n)",
+    "ipa": "/ˈʃɪpmənt/",
+    "meaning_vi": "hàng hóa được gửi"
+  },
+  {
+    "topic": "",
+    "word_pos": "order (v)",
+    "ipa": "/ˈɔːrdər/",
+    "meaning_vi": "để yêu cầu hàng hóa hoặc dịch vụ"
+  },
+  {
+    "topic": "",
+    "word_pos": "deliver (v)",
+    "ipa": "/dɪˈlɪvər/",
+    "meaning_vi": "đưa hàng hóa tới một địa điểm"
+  },
+  {
+    "topic": "",
+    "word_pos": "restock (v)",
+    "ipa": "/ˌriːˈstɒk/",
+    "meaning_vi": "để bổ sung nguồn cung hàng hóa"
+  },
+  {
+    "topic": "",
+    "word_pos": "fulfill (v)",
+    "ipa": "/fʊlˈfɪl/",
+    "meaning_vi": "để hoàn thành hoặc đáp ứng một đơn đặt hàng"
+  },
+  {
+    "topic": "",
+    "word_pos": "sufficient (adj)",
+    "ipa": "/səˈfɪʃnt/",
+    "meaning_vi": "đủ đáp ứng nhu cầu"
+  },
+  {
+    "topic": "",
+    "word_pos": "available (adj)",
+    "ipa": "/əˈveɪləbl/",
+    "meaning_vi": "sẵn sàng để sử dụng hoặc mua"
+  },
+  {
+    "topic": "",
+    "word_pos": "backordered (adj)",
+    "ipa": "/ˈbækˌɔːrdərd/",
+    "meaning_vi": "đã đặt hàng nhưng chưa có"
+  },
+  {
+    "topic": "",
+    "word_pos": "conveniently (adv)",
+    "ipa": "/kənˈviːniəntli/",
+    "meaning_vi": "thực hiện thuận tiện"
+  },
+  {
+    "topic": "",
+    "word_pos": "cargo (n)",
+    "ipa": "/ˈkɑːrɡoʊ/",
+    "meaning_vi": "hàng hóa vận chuyển trên tàu, máy bay hoặc xe cơ giới"
+  },
+  {
+    "topic": "",
+    "word_pos": "freight (n)",
+    "ipa": "/freɪt/",
+    "meaning_vi": "hàng hóa vận chuyển số lượng lớn"
+  },
+  {
+    "topic": "",
+    "word_pos": "shipment (n)",
+    "ipa": "/ˈʃɪpmənt/",
+    "meaning_vi": "một lô hàng được gửi bằng tàu, máy bay hoặc xe tải"
+  },
+  {
+    "topic": "",
+    "word_pos": "warehouse (n)",
+    "ipa": "/ˈwɛrhaʊs/",
+    "meaning_vi": "một tòa nhà lớn nơi lưu trữ hàng hóa"
+  },
+  {
+    "topic": "",
+    "word_pos": "ship (v)",
+    "ipa": "/ʃɪp/",
+    "meaning_vi": "gửi hàng bằng phương thức vận tải"
+  },
+  {
+    "topic": "",
+    "word_pos": "deliver (v)",
+    "ipa": "/dɪˈlɪvər/",
+    "meaning_vi": "đưa hàng hóa tới nơi đến"
+  },
+  {
+    "topic": "",
+    "word_pos": "track (v)",
+    "ipa": "/træk/",
+    "meaning_vi": "để theo dõi sự tiến bộ của một cái gì đó"
+  },
+  {
+    "topic": "",
+    "word_pos": "package (v)",
+    "ipa": "/ˈpækɪdʒ/",
+    "meaning_vi": "xếp hàng hóa vào container để vận chuyển"
+  },
+  {
+    "topic": "",
+    "word_pos": "international (adj)",
+    "ipa": "/ˌɪntərˈnæʃənl/",
+    "meaning_vi": "giữa hoặc liên quan đến các quốc gia khác nhau"
+  },
+  {
+    "topic": "",
+    "word_pos": "domestic (adj)",
+    "ipa": "/dəˈmɛstɪk/",
+    "meaning_vi": "trong một quốc gia cụ thể"
+  },
+  {
+    "topic": "",
+    "word_pos": "express (adj)",
+    "ipa": "/ɪkˈsprɛs/",
+    "meaning_vi": "nhanh chóng và trực tiếp"
+  },
+  {
+    "topic": "",
+    "word_pos": "instantly (adv)",
+    "ipa": "/ˈɪnstəntli/",
+    "meaning_vi": "thực hiện ngay lập tức"
+  },
+  {
+    "topic": "",
+    "word_pos": "invoice (n)",
+    "ipa": "/ˈɪnvɔɪs/",
+    "meaning_vi": "một tài liệu liệt kê hàng hóa hoặc dịch vụ được cung cấp và chi phí của chúng"
+  },
+  {
+    "topic": "",
+    "word_pos": "bill (n)",
+    "ipa": "/bɪl/",
+    "meaning_vi": "một báo cáo về số tiền nợ hàng hóa hoặc dịch vụ"
+  },
+  {
+    "topic": "",
+    "word_pos": "payment (n)",
+    "ipa": "/ˈpeɪmənt/",
+    "meaning_vi": "hành động trả tiền"
+  },
+  {
+    "topic": "",
+    "word_pos": "receipt (n)",
+    "ipa": "/rɪˈsiːt/",
+    "meaning_vi": "một tài liệu xác nhận thanh toán"
+  },
+  {
+    "topic": "",
+    "word_pos": "issue (v)",
+    "ipa": "/ˈɪʃuː/",
+    "meaning_vi": "để cung cấp hoặc phân phối một cái gì đó chính thức"
+  },
+  {
+    "topic": "",
+    "word_pos": "charge (v)",
+    "ipa": "/tʃɑːrdʒ/",
+    "meaning_vi": "để yêu cầu tiền như một mức giá cho hàng hóa hoặc dịch vụ"
+  },
+  {
+    "topic": "",
+    "word_pos": "pay (v)",
+    "ipa": "/peɪ/",
+    "meaning_vi": "để đưa tiền cho hàng hóa hoặc dịch vụ"
+  },
+  {
+    "topic": "",
+    "word_pos": "settle (v)",
+    "ipa": "/ˈsɛtl/",
+    "meaning_vi": "để trả những gì còn nợ"
+  },
+  {
+    "topic": "",
+    "word_pos": "outstanding (adj)",
+    "ipa": "/aʊtˈstændɪŋ/",
+    "meaning_vi": "chưa được thanh toán, giải quyết"
+  },
+  {
+    "topic": "",
+    "word_pos": "overdue (adj)",
+    "ipa": "/ˌoʊvərˈduː/",
+    "meaning_vi": "không được thanh toán đúng thời gian dự kiến"
+  },
+  {
+    "topic": "",
+    "word_pos": "accurate (adj)",
+    "ipa": "/ˈækjərət/",
+    "meaning_vi": "đúng và không có lỗi"
+  },
+  {
+    "topic": "",
+    "word_pos": "certified (adj)",
+    "ipa": "/ˌsɜːtɪfaɪd/",
+    "meaning_vi": "được chứng nhận"
+  },
+  {
+    "topic": "",
+    "word_pos": "inventory (n)",
+    "ipa": "/ˈɪnvənˌtɔːri/",
+    "meaning_vi": "một danh sách đầy đủ các hàng hóa trong kho"
+  },
+  {
+    "topic": "",
+    "word_pos": "stock (n)",
+    "ipa": "/stɒk/",
+    "meaning_vi": "hàng hóa có sẵn để bán hoặc sử dụng"
+  },
+  {
+    "topic": "",
+    "word_pos": "warehouse (n)",
+    "ipa": "/ˈwɛrhaʊs/",
+    "meaning_vi": "một tòa nhà nơi hàng hóa được lưu trữ"
+  },
+  {
+    "topic": "",
+    "word_pos": "supply (n)",
+    "ipa": "/səˈplaɪ/",
+    "meaning_vi": "một số lượng của một cái gì đó có sẵn để sử dụng"
+  },
+  {
+    "topic": "",
+    "word_pos": "count (v)",
+    "ipa": "/kaʊnt/",
+    "meaning_vi": "để xác định tổng số mặt hàng"
+  },
+  {
+    "topic": "",
+    "word_pos": "check (v)",
+    "ipa": "/tʃɛk/",
+    "meaning_vi": "để kiểm tra hoặc kiểm tra"
+  },
+  {
+    "topic": "",
+    "word_pos": "update (v)",
+    "ipa": "/ˌʌpˈdeɪt/",
+    "meaning_vi": "để mang lại một cái gì đó cập nhật"
+  },
+  {
+    "topic": "",
+    "word_pos": "track (v)",
+    "ipa": "/træk/",
+    "meaning_vi": "để theo dõi sự chuyển động hoặc tiến bộ của một cái gì đó"
+  },
+  {
+    "topic": "",
+    "word_pos": "dispose (v)",
+    "ipa": "/dɪˈspəʊz/",
+    "meaning_vi": "loại bỏ"
+  },
+  {
+    "topic": "",
+    "word_pos": "remain (v)",
+    "ipa": "/rɪˈmeɪn/",
+    "meaning_vi": "còn lại"
+  },
+  {
+    "topic": "",
+    "word_pos": "temporarily (adv)",
+    "ipa": "/ˈtemprərəli/",
+    "meaning_vi": "một cách tạm thời"
+  },
+  {
+    "topic": "",
+    "word_pos": "consistently (adv)",
+    "ipa": "/kənˈsɪstəntli/",
+    "meaning_vi": "một cách đáng tin cậy và ổn định"
+  },
+  {
+    "topic": "",
+    "word_pos": "account (n)",
+    "ipa": "/əˈkaʊnt/",
+    "meaning_vi": "hồ sơ giao dịch tài chính"
+  },
+  {
+    "topic": "",
+    "word_pos": "deposit (n)",
+    "ipa": "/dɪˈpɒzɪt/",
+    "meaning_vi": "tiền được gửi vào ngân hàng"
+  },
+  {
+    "topic": "",
+    "word_pos": "balance (n)",
+    "ipa": "/ˈbæləns/",
+    "meaning_vi": "số tiền trong tài khoản"
+  },
+  {
+    "topic": "",
+    "word_pos": "transaction (n)",
+    "ipa": "/trænˈzækʃn/",
+    "meaning_vi": "một ví dụ về mua hoặc bán"
+  },
+  {
+    "topic": "",
+    "word_pos": "withdraw (v)",
+    "ipa": "/wɪðˈdrɔː/",
+    "meaning_vi": "rút tiền ra khỏi tài khoản"
+  },
+  {
+    "topic": "",
+    "word_pos": "deposit (v)",
+    "ipa": "/dɪˈpɒzɪt/",
+    "meaning_vi": "để gửi tiền vào tài khoản"
+  },
+  {
+    "topic": "",
+    "word_pos": "transfer (v)",
+    "ipa": "/ˈtrænsfər/",
+    "meaning_vi": "chuyển tiền từ tài khoản này sang tài khoản khác"
+  },
+  {
+    "topic": "",
+    "word_pos": "lend (v)",
+    "ipa": "/lɛnd/",
+    "meaning_vi": "đưa tiền cho ai đó với mong muốn được trả nợ"
+  },
+  {
+    "topic": "",
+    "word_pos": "sufficient (adj)",
+    "ipa": "/səˈfɪʃnt/",
+    "meaning_vi": "đủ đáp ứng nhu cầu"
+  },
+  {
+    "topic": "",
+    "word_pos": "secure (adj)",
+    "ipa": "/sɪˈkjʊr/",
+    "meaning_vi": "được bảo vệ khỏi rủi ro hoặc nguy hiểm"
+  },
+  {
+    "topic": "",
+    "word_pos": "financial (adj)",
+    "ipa": "/faɪˈnænʃl/",
+    "meaning_vi": "liên quan đến tiền bạc hoặc tài chính"
+  },
+  {
+    "topic": "",
+    "word_pos": "online (adj)",
+    "ipa": "/ˌɒnˈlaɪn/",
+    "meaning_vi": "trực tuyến"
+  },
+  {
+    "topic": "",
+    "word_pos": "ledger (n)",
+    "ipa": "/ˈlɛdʒər/",
+    "meaning_vi": "một cuốn sách hoặc bộ sưu tập tài khoản tài chính khác"
+  },
+  {
+    "topic": "",
+    "word_pos": "budget (n)",
+    "ipa": "/ˈbʌdʒɪt/",
+    "meaning_vi": "ước tính thu nhập và chi tiêu"
+  },
+  {
+    "topic": "",
+    "word_pos": "expense (n)",
+    "ipa": "/ɪkˈspɛns/",
+    "meaning_vi": "tiền chi cho cái gì đó"
+  },
+  {
+    "topic": "",
+    "word_pos": "audit (n)",
+    "ipa": "/ˈɔːdɪt/",
+    "meaning_vi": "kiểm tra chính thức các tài khoản"
+  },
+  {
+    "topic": "",
+    "word_pos": "audit (v)",
+    "ipa": "/ˈɔːdɪt/",
+    "meaning_vi": "tiến hành kiểm tra tài chính chính thức"
+  },
+  {
+    "topic": "",
+    "word_pos": "calculate (v)",
+    "ipa": "/ˈkælkjuleɪt/",
+    "meaning_vi": "để xác định số lượng hoặc số lượng"
+  },
+  {
+    "topic": "",
+    "word_pos": "record (v)",
+    "ipa": "/ˈrɛkɔːrd/",
+    "meaning_vi": "để ghi lại các giao dịch tài chính"
+  },
+  {
+    "topic": "",
+    "word_pos": "reconcile (v)",
+    "ipa": "/ˈrɛkənsaɪl/",
+    "meaning_vi": "để làm cho các tài khoản tài chính nhất quán"
+  },
+  {
+    "topic": "",
+    "word_pos": "accurate (adj)",
+    "ipa": "/ˈækjərət/",
+    "meaning_vi": "đúng và không có lỗi"
+  },
+  {
+    "topic": "",
+    "word_pos": "consistent (adj)",
+    "ipa": "/kənˈsɪstənt/",
+    "meaning_vi": "luôn hành động hoặc cư xử theo cùng một cách"
+  },
+  {
+    "topic": "",
+    "word_pos": "fiscal (adj)",
+    "ipa": "/ˈfɪskəl/",
+    "meaning_vi": "liên quan đến vấn đề tài chính"
+  },
+  {
+    "topic": "",
+    "word_pos": "meticulously (adv)",
+    "ipa": "/məˈtɪkjʊləsli/",
+    "meaning_vi": "một cách rất cẩn thận và chính xác"
+  },
+  {
+    "topic": "",
+    "word_pos": "asset (n)",
+    "ipa": "/ˈæsɛt/",
+    "meaning_vi": "một tài nguyên thuộc sở hữu của một người hoặc công ty"
+  },
+  {
+    "topic": "",
+    "word_pos": "portfolio (n)",
+    "ipa": "/pɔːrtˈfoʊlioʊ/",
+    "meaning_vi": "một loạt các khoản đầu tư được nắm giữ bởi một cá nhân hoặc tổ chức"
+  },
+  {
+    "topic": "",
+    "word_pos": "bond (n)",
+    "ipa": "/bɒnd/",
+    "meaning_vi": "một công cụ thu nhập cố định đại diện cho một khoản vay"
+  },
+  {
+    "topic": "",
+    "word_pos": "stock (n)",
+    "ipa": "/stɒk/",
+    "meaning_vi": "một phần quyền sở hữu trong một công ty"
+  },
+  {
+    "topic": "",
+    "word_pos": "invest (v)",
+    "ipa": "/ɪnˈvɛst/",
+    "meaning_vi": "phân bổ tiền với kỳ vọng thu được lợi nhuận trong tương lai"
+  },
+  {
+    "topic": "",
+    "word_pos": "diversify (v)",
+    "ipa": "/daɪˈvɜːrsɪfaɪ/",
+    "meaning_vi": "để dàn trải đầu tư vào các tài sản khác nhau"
+  },
+  {
+    "topic": "",
+    "word_pos": "risk (v)",
+    "ipa": "/rɪsk/",
+    "meaning_vi": "để gặp nguy hiểm hoặc mất mát"
+  },
+  {
+    "topic": "",
+    "word_pos": "allocate (v)",
+    "ipa": "/ˈæləkeɪt/",
+    "meaning_vi": "để phân phối nguồn lực hoặc nhiệm vụ"
+  },
+  {
+    "topic": "",
+    "word_pos": "profitable (adj)",
+    "ipa": "/ˈprɒfɪtəbl/",
+    "meaning_vi": "mang lại lợi ích tài chính"
+  },
+  {
+    "topic": "",
+    "word_pos": "secure (adj)",
+    "ipa": "/sɪˈkjʊr/",
+    "meaning_vi": "không có rủi ro hoặc nguy hiểm"
+  },
+  {
+    "topic": "",
+    "word_pos": "speculative (adj)",
+    "ipa": "/ˈspɛkjʊlətɪv/",
+    "meaning_vi": "có nguy cơ mất mát cao"
+  },
+  {
+    "topic": "",
+    "word_pos": "strategically (adv)",
+    "ipa": "/strəˈtiːdʒɪkli/",
+    "meaning_vi": "theo cách liên quan đến kế hoạch dài hạn"
+  },
+  {
+    "topic": "",
+    "word_pos": "tax (n)",
+    "ipa": "/tæks/",
+    "meaning_vi": "đóng góp bắt buộc vào nguồn thu ngân sách nhà nước"
+  },
+  {
+    "topic": "",
+    "word_pos": "deduction (n)",
+    "ipa": "/dɪˈdʌkʃn/",
+    "meaning_vi": "một khoản được trừ vào thu nhập để giảm thu nhập chịu thuế, sự khấu trừ"
+  },
+  {
+    "topic": "",
+    "word_pos": "refund (n)",
+    "ipa": "/ˈriːfʌnd/",
+    "meaning_vi": "tiền bị trả lại do thanh toán quá mức"
+  },
+  {
+    "topic": "",
+    "word_pos": "liability (n)",
+    "ipa": "/ˌlaɪəˈbɪlɪti/",
+    "meaning_vi": "trách nhiệm pháp lý về việc nộp thuế"
+  },
+  {
+    "topic": "",
+    "word_pos": "file (v)",
+    "ipa": "/faɪl/",
+    "meaning_vi": "nộp tờ khai thuế"
+  },
+  {
+    "topic": "",
+    "word_pos": "deduct (v)",
+    "ipa": "/dɪˈdʌkt/",
+    "meaning_vi": "trừ đi tổng số"
+  },
+  {
+    "topic": "",
+    "word_pos": "withhold (v)",
+    "ipa": "/wɪðˈhoʊld/",
+    "meaning_vi": "giữ lại một phần thu nhập để đóng thuế"
+  },
+  {
+    "topic": "",
+    "word_pos": "calculate (v)",
+    "ipa": "/ˈkælkjuleɪt/",
+    "meaning_vi": "để xác định số thuế phải nộp"
+  },
+  {
+    "topic": "",
+    "word_pos": "taxable (adj)",
+    "ipa": "/ˈtæksəbl/",
+    "meaning_vi": "phải chịu thuế"
+  },
+  {
+    "topic": "",
+    "word_pos": "deductible (adj)",
+    "ipa": "/dɪˈdʌktəbl/",
+    "meaning_vi": "có thể được khấu trừ khỏi thu nhập chịu thuế"
+  },
+  {
+    "topic": "",
+    "word_pos": "exempt (adj)",
+    "ipa": "/ɪɡˈzɛmpt/",
+    "meaning_vi": "không có nghĩa vụ hoặc trách nhiệm pháp lý"
+  },
+  {
+    "topic": "",
+    "word_pos": "accurately (adv)",
+    "ipa": "/ˈækjərətli/",
+    "meaning_vi": "một cách chính xác hoặc chính xác"
+  },
+  {
+    "topic": "",
+    "word_pos": "statement (n)",
+    "ipa": "/ˈsteɪtmənt/",
+    "meaning_vi": "một tài liệu hiển thị chi tiết tài chính"
+  },
+  {
+    "topic": "",
+    "word_pos": "balance sheet (n)",
+    "ipa": "/ˈbæləns ʃiːt/",
+    "meaning_vi": "báo cáo về tài sản, nợ phải trả và vốn"
+  },
+  {
+    "topic": "",
+    "word_pos": "income statement (n)",
+    "ipa": "/ˈɪnkʌm ˈsteɪtmənt/",
+    "meaning_vi": "một tài liệu cho thấy thu nhập và chi phí"
+  },
+  {
+    "topic": "",
+    "word_pos": "revenue (n)",
+    "ipa": "/ˈrɛvəˌnjuː/",
+    "meaning_vi": "thu nhập từ hoạt động kinh doanh thông thường"
+  },
+  {
+    "topic": "",
+    "word_pos": "report (v)",
+    "ipa": "/rɪˈpɔːrt/",
+    "meaning_vi": "để đưa ra một tài khoản nói hoặc viết về một cái gì đó"
+  },
+  {
+    "topic": "",
+    "word_pos": "audit (v)",
+    "ipa": "/ˈɔːdɪt/",
+    "meaning_vi": "để kiểm tra báo cáo tài chính"
+  },
+  {
+    "topic": "",
+    "word_pos": "analyze (v)",
+    "ipa": "/ˈænəˌlaɪz/",
+    "meaning_vi": "để kiểm tra dữ liệu để ra quyết định"
+  },
+  {
+    "topic": "",
+    "word_pos": "compile (v)",
+    "ipa": "/kəmˈpaɪl/",
+    "meaning_vi": "để thu thập và tổ chức thông tin"
+  },
+  {
+    "topic": "",
+    "word_pos": "financial (adj)",
+    "ipa": "/faɪˈnænʃl/",
+    "meaning_vi": "liên quan đến tiền bạc hoặc tài chính"
+  },
+  {
+    "topic": "",
+    "word_pos": "accurate (adj)",
+    "ipa": "/ˈækjərət/",
+    "meaning_vi": "đúng và không có lỗi"
+  },
+  {
+    "topic": "",
+    "word_pos": "detailed (adj)",
+    "ipa": "/ˈdiːteɪld/",
+    "meaning_vi": "có nhiều phần nhỏ hoặc sự kiện"
+  },
+  {
+    "topic": "",
+    "word_pos": "regularly (adv)",
+    "ipa": "/ˈrɛɡjʊlərli/",
+    "meaning_vi": "theo những khoảng thời gian nhất quán"
+  },
+  {
+    "topic": "",
+    "word_pos": "property (n)",
+    "ipa": "/ˈprɒpəti/",
+    "meaning_vi": "bất động sản hoặc đất đai và các tòa nhà"
+  },
+  {
+    "topic": "",
+    "word_pos": "lease (n)",
+    "ipa": "/liːs/",
+    "meaning_vi": "hợp đồng cho thuê tài sản"
+  },
+  {
+    "topic": "",
+    "word_pos": "tenant (n)",
+    "ipa": "/ˈtɛnənt/",
+    "meaning_vi": "một người thuê tài sản"
+  },
+  {
+    "topic": "",
+    "word_pos": "landlord (n)",
+    "ipa": "/ˈlændlɔːrd/",
+    "meaning_vi": "một người sở hữu tài sản cho thuê"
+  },
+  {
+    "topic": "",
+    "word_pos": "rent (n)",
+    "ipa": "/rɛnt/",
+    "meaning_vi": "số tiền phải trả khi sử dụng tài sản"
+  },
+  {
+    "topic": "",
+    "word_pos": "manage (v)",
+    "ipa": "/ˈmænɪdʒ/",
+    "meaning_vi": "để giám sát hoạt động của một tài sản"
+  },
+  {
+    "topic": "",
+    "word_pos": "occupy (v)",
+    "ipa": "/ˈɒkjʊpaɪ/",
+    "meaning_vi": "sử dụng hoặc sống trong một tài sản"
+  },
+  {
+    "topic": "",
+    "word_pos": "renovate (v)",
+    "ipa": "/ˈrɛnəveɪt/",
+    "meaning_vi": "để cải thiện hoặc cập nhật một tài sản"
+  },
+  {
+    "topic": "",
+    "word_pos": "commercial (adj)",
+    "ipa": "/kəˈmɜːrʃəl/",
+    "meaning_vi": "liên quan đến kinh doanh hoặc thương mại"
+  },
+  {
+    "topic": "",
+    "word_pos": "residential (adj)",
+    "ipa": "/ˌrɛzɪˈdɛnʃəl/",
+    "meaning_vi": "liên quan đến không gian sống hoặc nhà cửa"
+  },
+  {
+    "topic": "",
+    "word_pos": "spacious (adj)",
+    "ipa": "/ˈspeɪʃəs/",
+    "meaning_vi": "có không gian rộng rãi"
+  },
+  {
+    "topic": "",
+    "word_pos": "functional (adj)",
+    "ipa": "/ˈfʌŋkʃənl/",
+    "meaning_vi": "phục vụ mục đích thực tế"
+  },
+  {
+    "topic": "",
+    "word_pos": "properly (adv)",
+    "ipa": "/ˈprɒpəli/",
+    "meaning_vi": "theo cách đúng đắn và/hoặc phù hợp"
+  },
+  {
+    "topic": "",
+    "word_pos": "agenda (n)",
+    "ipa": "/əˈdʒɛndə/",
+    "meaning_vi": "danh sách các vấn đề sẽ được thảo luận tại cuộc họp"
+  },
+  {
+    "topic": "",
+    "word_pos": "minutes (n)",
+    "ipa": "/ˈmɪnɪts/",
+    "meaning_vi": "một bản ghi chép về những gì đã được thảo luận"
+  },
+  {
+    "topic": "",
+    "word_pos": "committee (n)",
+    "ipa": "/kəˈmɪti/",
+    "meaning_vi": "một nhóm người được bổ nhiệm cho một chức năng cụ thể"
+  },
+  {
+    "topic": "",
+    "word_pos": "quorum (n)",
+    "ipa": "/ˈkwɔːrəm/",
+    "meaning_vi": "số lượng thành viên tối thiểu cần thiết để tổ chức một cuộc họp"
+  },
+  {
+    "topic": "",
+    "word_pos": "convene (v)",
+    "ipa": "/kənˈviːn/",
+    "meaning_vi": "để tập hợp lại cho một cuộc họp"
+  },
+  {
+    "topic": "",
+    "word_pos": "vote (v)",
+    "ipa": "/voʊt/",
+    "meaning_vi": "để bày tỏ một sự lựa chọn hoặc ý kiến"
+  },
+  {
+    "topic": "",
+    "word_pos": "discuss (v)",
+    "ipa": "/dɪˈskʌs/",
+    "meaning_vi": "để nói về một chủ đề một cách chi tiết"
+  },
+  {
+    "topic": "",
+    "word_pos": "adjourn (v)",
+    "ipa": "/əˈdʒɜːrn/",
+    "meaning_vi": "kết thúc một cuộc họp"
+  },
+  {
+    "topic": "",
+    "word_pos": "formal (adj)",
+    "ipa": "/ˈfɔːrməl/",
+    "meaning_vi": "thực hiện theo các quy tắc hoặc nghi lễ"
+  },
+  {
+    "topic": "",
+    "word_pos": "unanimous (adj)",
+    "ipa": "/juˈnænɪməs/",
+    "meaning_vi": "hoàn toàn đồng ý"
+  },
+  {
+    "topic": "",
+    "word_pos": "productive (adj)",
+    "ipa": "/prəˈdʌktɪv/",
+    "meaning_vi": "đạt được một số lượng hoặc kết quả đáng kể"
+  },
+  {
+    "topic": "",
+    "word_pos": "executive (adj)",
+    "ipa": "/ɪɡˈzekjətɪv/",
+    "meaning_vi": "liên quan đến việc quản lý một doanh nghiệp hoặc một tổ chức, và với việc lập kế hoạch và ra quyết định"
+  },
+  {
+    "topic": "",
+    "word_pos": "quality (n)",
+    "ipa": "/ˈkwɒlɪti/",
+    "meaning_vi": "tiêu chuẩn của một cái gì đó được đo so với những thứ khác"
+  },
+  {
+    "topic": "",
+    "word_pos": "standard (n)",
+    "ipa": "/ˈstændərd/",
+    "meaning_vi": "một mức độ chất lượng hoặc đạt được"
+  },
+  {
+    "topic": "",
+    "word_pos": "inspection (n)",
+    "ipa": "/ɪnˈspɛkʃn/",
+    "meaning_vi": "kiểm tra hoặc xem xét cẩn thận"
+  },
+  {
+    "topic": "",
+    "word_pos": "defect (n)",
+    "ipa": "/ˈdiːfɛkt/",
+    "meaning_vi": "một thiếu sót, sự không hoàn hảo, hoặc thiếu"
+  },
+  {
+    "topic": "",
+    "word_pos": "inspect (v)",
+    "ipa": "/ɪnˈspɛkt/",
+    "meaning_vi": "quan sát kỹ để kiểm tra chất lượng"
+  },
+  {
+    "topic": "",
+    "word_pos": "test (v)",
+    "ipa": "/tɛst/",
+    "meaning_vi": "thực hiện các biện pháp để kiểm tra chất lượng, hiệu suất hoặc độ tin cậy"
+  },
+  {
+    "topic": "",
+    "word_pos": "comply (v)",
+    "ipa": "/kəmˈplaɪ/",
+    "meaning_vi": "hành động theo quy tắc"
+  },
+  {
+    "topic": "",
+    "word_pos": "correct (v)",
+    "ipa": "/kəˈrɛkt/",
+    "meaning_vi": "để loại bỏ lỗi hoặc khiếm khuyết"
+  },
+  {
+    "topic": "",
+    "word_pos": "consistent (adj)",
+    "ipa": "/kənˈsɪstənt/",
+    "meaning_vi": "hành động hoặc thực hiện theo cùng một cách theo thời gian"
+  },
+  {
+    "topic": "",
+    "word_pos": "defective (adj)",
+    "ipa": "/dɪˈfɛktɪv/",
+    "meaning_vi": "không hoàn hảo hoặc bị lỗi"
+  },
+  {
+    "topic": "",
+    "word_pos": "high-quality (adj)",
+    "ipa": "/haɪ ˈkwɒlɪti/",
+    "meaning_vi": "đạt tiêu chuẩn rất tốt"
+  },
+  {
+    "topic": "",
+    "word_pos": "approved (adj)",
+    "ipa": "/əˈpruːvd/",
+    "meaning_vi": "được chấp thuận"
+  },
+  {
+    "topic": "",
+    "word_pos": "prototype (n)",
+    "ipa": "/ˈproʊtəˌtaɪp/",
+    "meaning_vi": "mô hình đầu tiên của một cái gì đó mà từ đó những cái khác được phát triển"
+  },
+  {
+    "topic": "",
+    "word_pos": "feature (n)",
+    "ipa": "/ˈfiːtʃər/",
+    "meaning_vi": "một thuộc tính hoặc khía cạnh đặc biệt"
+  },
+  {
+    "topic": "",
+    "word_pos": "innovation (n)",
+    "ipa": "/ˌɪnəˈveɪʃn/",
+    "meaning_vi": "một phương pháp, ý tưởng hoặc sản phẩm mới"
+  },
+  {
+    "topic": "",
+    "word_pos": "specification (n)",
+    "ipa": "/ˌspɛsɪfɪˈkeɪʃn/",
+    "meaning_vi": "mô tả chi tiết về thiết kế và vật liệu"
+  },
+  {
+    "topic": "",
+    "word_pos": "develop (v)",
+    "ipa": "/dɪˈvɛləp/",
+    "meaning_vi": "để phát triển hoặc gây ra để phát triển"
+  },
+  {
+    "topic": "",
+    "word_pos": "design (v)",
+    "ipa": "/dɪˈzaɪn/",
+    "meaning_vi": "để tạo ra kế hoạch hoặc bản vẽ"
+  },
+  {
+    "topic": "",
+    "word_pos": "enhance (v)",
+    "ipa": "/ɪnˈhæns/",
+    "meaning_vi": "để cải thiện chất lượng hoặc giá trị"
+  },
+  {
+    "topic": "",
+    "word_pos": "launch (v)",
+    "ipa": "/lɔːntʃ/",
+    "meaning_vi": "để giới thiệu một sản phẩm hoặc dịch vụ mới"
+  },
+  {
+    "topic": "",
+    "word_pos": "innovative (adj)",
+    "ipa": "/ˈɪnəˌveɪtɪv/",
+    "meaning_vi": "giới thiệu các phương pháp hoặc ý tưởng mới"
+  },
+  {
+    "topic": "",
+    "word_pos": "marketable (adj)",
+    "ipa": "/ˈmɑːrkɪtəbl/",
+    "meaning_vi": "có thể được bán"
+  },
+  {
+    "topic": "",
+    "word_pos": "competitive (adj)",
+    "ipa": "/kəmˈpɛtətɪv/",
+    "meaning_vi": "có khả năng cạnh tranh với người khác"
+  },
+  {
+    "topic": "",
+    "word_pos": "enhanced (adj)",
+    "ipa": "/ɪnˈhɑːnst/",
+    "meaning_vi": "tăng lên, cải thiện"
+  },
+  {
+    "topic": "",
+    "word_pos": "lease (n)",
+    "ipa": "/liːs/",
+    "meaning_vi": "hợp đồng cho thuê tài sản"
+  },
+  {
+    "topic": "",
+    "word_pos": "tenant (n)",
+    "ipa": "/ˈtɛnənt/",
+    "meaning_vi": "một người thuê tài sản từ chủ nhà"
+  },
+  {
+    "topic": "",
+    "word_pos": "landlord (n)",
+    "ipa": "/ˈlændˌlɔːrd/",
+    "meaning_vi": "chủ sở hữu tài sản cho người thuê nhà thuê"
+  },
+  {
+    "topic": "",
+    "word_pos": "property (n)",
+    "ipa": "/ˈprɒpərti/",
+    "meaning_vi": "một cái gì đó thuộc sở hữu, thường là đất đai hoặc các tòa nhà"
+  },
+  {
+    "topic": "",
+    "word_pos": "lease (v)",
+    "ipa": "/liːs/",
+    "meaning_vi": "cho thuê tài sản"
+  },
+  {
+    "topic": "",
+    "word_pos": "rent (v)",
+    "ipa": "/rɛnt/",
+    "meaning_vi": "trả tiền để sử dụng tài sản"
+  },
+  {
+    "topic": "",
+    "word_pos": "occupy (v)",
+    "ipa": "/ˈɒkjʊˌpaɪ/",
+    "meaning_vi": "cư trú hoặc chiếm không gian"
+  },
+  {
+    "topic": "",
+    "word_pos": "terminate (v)",
+    "ipa": "/ˈtɜːrmɪneɪt/",
+    "meaning_vi": "để chấm dứt hợp đồng thuê hoặc hợp đồng"
+  },
+  {
+    "topic": "",
+    "word_pos": "residential (adj)",
+    "ipa": "/ˌrɛzɪˈdɛnʃəl/",
+    "meaning_vi": "liên quan đến một khu vực nơi mọi người sinh sống"
+  },
+  {
+    "topic": "",
+    "word_pos": "commercial (adj)",
+    "ipa": "/kəˈmɜːrʃl/",
+    "meaning_vi": "liên quan đến hoạt động kinh doanh"
+  },
+  {
+    "topic": "",
+    "word_pos": "vacant (adj)",
+    "ipa": "/ˈveɪkənt/",
+    "meaning_vi": "không bị chiếm đóng hoặc đang được sử dụng"
+  },
+  {
+    "topic": "",
+    "word_pos": "rent-free (adv)",
+    "ipa": "/ˌrent ˈfriː/",
+    "meaning_vi": "miễn tiền thuê nhà"
+  },
+  {
+    "topic": "",
+    "word_pos": "reservation (n)",
+    "ipa": "/ˌrɛzərˈveɪʃn/",
+    "meaning_vi": "một sự sắp xếp để đảm bảo một cái bàn"
+  },
+  {
+    "topic": "",
+    "word_pos": "cuisine (n)",
+    "ipa": "/kwɪˈziːn/",
+    "meaning_vi": "một phong cách nấu ăn"
+  },
+  {
+    "topic": "",
+    "word_pos": "ambiance (n)",
+    "ipa": "/ˈæmbiəns/",
+    "meaning_vi": "bầu không khí của một nơi"
+  },
+  {
+    "topic": "",
+    "word_pos": "service (n)",
+    "ipa": "/ˈsɜːrvɪs/",
+    "meaning_vi": "sự hỗ trợ và tư vấn được cung cấp bởi một doanh nghiệp"
+  },
+  {
+    "topic": "",
+    "word_pos": "recommend (v)",
+    "ipa": "/ˌrɛkəˈmɛnd/",
+    "meaning_vi": "gợi ý là tốt"
+  },
+  {
+    "topic": "",
+    "word_pos": "dine (v)",
+    "ipa": "/daɪn/",
+    "meaning_vi": "ăn tối"
+  },
+  {
+    "topic": "",
+    "word_pos": "book (v)",
+    "ipa": "/bʊk/",
+    "meaning_vi": "đặt chỗ trước"
+  },
+  {
+    "topic": "",
+    "word_pos": "order (v)",
+    "ipa": "/ˈɔːrdər/",
+    "meaning_vi": "yêu cầu một cái gì đó được thực hiện hoặc giao"
+  },
+  {
+    "topic": "",
+    "word_pos": "request (v)",
+    "ipa": "/rɪˈkwest/",
+    "meaning_vi": "yêu cầu"
+  },
+  {
+    "topic": "",
+    "word_pos": "delicious (adj)",
+    "ipa": "/dɪˈlɪʃəs/",
+    "meaning_vi": "rất ngon"
+  },
+  {
+    "topic": "",
+    "word_pos": "high-class (adj)",
+    "ipa": "/əˈfɔːrdəbl/",
+    "meaning_vi": "chất lượng tốt"
+  },
+  {
+    "topic": "",
+    "word_pos": "locally (adv)",
+    "ipa": "/ˈləʊkəli/",
+    "meaning_vi": "địa phương"
+  },
+  {
+    "topic": "",
+    "word_pos": "appetizer (n)",
+    "ipa": "/ˈæpɪˌtaɪzər/",
+    "meaning_vi": "một món ăn nhỏ phục vụ trước món chính"
+  },
+  {
+    "topic": "",
+    "word_pos": "entrée (n)",
+    "ipa": "/ˈɑːntreɪ/",
+    "meaning_vi": "món chính của bữa ăn"
+  },
+  {
+    "topic": "",
+    "word_pos": "menu (n)",
+    "ipa": "/ˈmɛnjuː/",
+    "meaning_vi": "danh sách các lựa chọn thực phẩm và đồ uống"
+  },
+  {
+    "topic": "",
+    "word_pos": "check (n)",
+    "ipa": "/tʃɛk/",
+    "meaning_vi": "hóa đơn ở nhà hàng"
+  },
+  {
+    "topic": "",
+    "word_pos": "complain (v)",
+    "ipa": "/kəmˈpleɪn/",
+    "meaning_vi": "phàn nàn"
+  },
+  {
+    "topic": "",
+    "word_pos": "serve (v)",
+    "ipa": "/sɜːrv/",
+    "meaning_vi": "mang thức ăn hoặc đồ uống đến bàn"
+  },
+  {
+    "topic": "",
+    "word_pos": "tip (v)",
+    "ipa": "/tɪp/",
+    "meaning_vi": "để cung cấp thêm tiền cho dịch vụ"
+  },
+  {
+    "topic": "",
+    "word_pos": "reserve (v)",
+    "ipa": "/rɪˈzɜːrv/",
+    "meaning_vi": "sắp xếp để có sẵn một cái bàn"
+  },
+  {
+    "topic": "",
+    "word_pos": "savory (adj)",
+    "ipa": "/ˈseɪvəri/",
+    "meaning_vi": "có vị mặn hoặc cay"
+  },
+  {
+    "topic": "",
+    "word_pos": "crowded (adj)",
+    "ipa": "/ˈkraʊdɪd/",
+    "meaning_vi": "đầy người"
+  },
+  {
+    "topic": "",
+    "word_pos": "courteous (adj)",
+    "ipa": "/ˈkɜːrtiəs/",
+    "meaning_vi": "lịch sự và tôn trọng"
+  },
+  {
+    "topic": "",
+    "word_pos": "efficiently (adv)",
+    "ipa": "/ɪˈfɪʃəntli/",
+    "meaning_vi": "theo cách đạt được năng suất tối đa với nỗ lực lãng phí tối thiểu"
+  },
+  {
+    "topic": "",
+    "word_pos": "delivery (n)",
+    "ipa": "/dɪˈlɪvəri/",
+    "meaning_vi": "hành động đưa hàng hóa đến một địa điểm"
+  },
+  {
+    "topic": "",
+    "word_pos": "beverage (n)",
+    "ipa": "/ˈbɛvərɪdʒ/",
+    "meaning_vi": "đồ uống"
+  },
+  {
+    "topic": "",
+    "word_pos": "portion (n)",
+    "ipa": "/ˈpɔːrʃn/",
+    "meaning_vi": "lượng thức ăn phục vụ cho một người"
+  },
+  {
+    "topic": "",
+    "word_pos": "tray (n)",
+    "ipa": "/treɪ/",
+    "meaning_vi": "một thùng phẳng, nông để đựng thức ăn và đồ uống"
+  },
+  {
+    "topic": "",
+    "word_pos": "pack (v)",
+    "ipa": "/pæk/",
+    "meaning_vi": "để thực phẩm trong một thùng chứa để vận chuyển"
+  },
+  {
+    "topic": "",
+    "word_pos": "prepare (v)",
+    "ipa": "/prɪˈpɛr/",
+    "meaning_vi": "chuẩn bị sẵn thức ăn để ăn"
+  },
+  {
+    "topic": "",
+    "word_pos": "pick up (v)",
+    "ipa": "/pɪk ʌp/",
+    "meaning_vi": "lấy mang về"
+  },
+  {
+    "topic": "",
+    "word_pos": "queue (v)",
+    "ipa": "/kjuː/",
+    "meaning_vi": "xếp hàng"
+  },
+  {
+    "topic": "",
+    "word_pos": "separate (adj)",
+    "ipa": "/ˈseprət/",
+    "meaning_vi": "riêng lẻ"
+  },
+  {
+    "topic": "",
+    "word_pos": "convenient (adj)",
+    "ipa": "/kənˈviːniənt/",
+    "meaning_vi": "dễ dàng tiếp cận, truy cập hoặc sử dụng"
+  },
+  {
+    "topic": "",
+    "word_pos": "quick (adj)",
+    "ipa": "/kwɪk/",
+    "meaning_vi": "xảy ra hoặc thực hiện với tốc độ"
+  },
+  {
+    "topic": "",
+    "word_pos": "freshly (adv)",
+    "ipa": "/ˈfrɛʃli/",
+    "meaning_vi": "được thực hiện hoặc sản xuất gần đây"
+  },
+  {
+    "topic": "",
+    "word_pos": "chef (n)",
+    "ipa": "/ʃɛf/",
+    "meaning_vi": "một đầu bếp chuyên nghiệp"
+  },
+  {
+    "topic": "",
+    "word_pos": "recipe (n)",
+    "ipa": "/ˈrɛsɪpi/",
+    "meaning_vi": "một bộ hướng dẫn nấu ăn"
+  },
+  {
+    "topic": "",
+    "word_pos": "cuisine (n)",
+    "ipa": "/kwɪˈziːn/",
+    "meaning_vi": "một phong cách nấu ăn"
+  },
+  {
+    "topic": "",
+    "word_pos": "kitchen (n)",
+    "ipa": "/ˈkɪtʃɪn/",
+    "meaning_vi": "một căn phòng nơi thức ăn được chuẩn bị"
+  },
+  {
+    "topic": "",
+    "word_pos": "prepare (v)",
+    "ipa": "/prɪˈpɛr/",
+    "meaning_vi": "chuẩn bị sẵn sàng để nấu ăn"
+  },
+  {
+    "topic": "",
+    "word_pos": "cook (v)",
+    "ipa": "/kʊk/",
+    "meaning_vi": "chuẩn bị thức ăn bằng cách hâm nóng nó"
+  },
+  {
+    "topic": "",
+    "word_pos": "bake (v)",
+    "ipa": "/beɪk/",
+    "meaning_vi": "nấu thức ăn bằng nhiệt khô trong lò"
+  },
+  {
+    "topic": "",
+    "word_pos": "specialize (v)",
+    "ipa": "/ˈspɛʃəˌlaɪz/",
+    "meaning_vi": "để tập trung vào một lĩnh vực cụ thể của nấu ăn"
+  },
+  {
+    "topic": "",
+    "word_pos": "creative (adj)",
+    "ipa": "/kriˈeɪtɪv/",
+    "meaning_vi": "có khả năng tạo ra những ý tưởng hoặc những điều mới"
+  },
+  {
+    "topic": "",
+    "word_pos": "skilled (adj)",
+    "ipa": "/skɪld/",
+    "meaning_vi": "có khả năng làm tốt điều gì đó"
+  },
+  {
+    "topic": "",
+    "word_pos": "passionate (adj)",
+    "ipa": "/ˈpæʃənɪt/",
+    "meaning_vi": "có cảm xúc hoặc niềm tin mạnh mẽ"
+  },
+  {
+    "topic": "",
+    "word_pos": "professionally (adv)",
+    "ipa": "/prəˈfɛʃənəli/",
+    "meaning_vi": "theo cách liên quan đến một nghề nghiệp"
+  },
+  {
+    "topic": "",
+    "word_pos": "event (n)",
+    "ipa": "/ɪˈvɛnt/",
+    "meaning_vi": "một dịp công cộng hoặc xã hội theo kế hoạch"
+  },
+  {
+    "topic": "",
+    "word_pos": "venue (n)",
+    "ipa": "/ˈvɛnjuː/",
+    "meaning_vi": "nơi diễn ra sự kiện"
+  },
+  {
+    "topic": "",
+    "word_pos": "organizer (n)",
+    "ipa": "/ˈɔːrɡəˌnaɪzər/",
+    "meaning_vi": "người lập kế hoạch và điều phối các sự kiện"
+  },
+  {
+    "topic": "",
+    "word_pos": "attendee (n)",
+    "ipa": "/əˈtɛndiː/",
+    "meaning_vi": "một người có mặt tại một sự kiện"
+  },
+  {
+    "topic": "",
+    "word_pos": "organize (v)",
+    "ipa": "/ˈɔːrɡəˌnaɪz/",
+    "meaning_vi": "sắp xếp hoặc lên kế hoạch cho một sự kiện"
+  },
+  {
+    "topic": "",
+    "word_pos": "schedule (v)",
+    "ipa": "/ˈskɛdʒuːl/",
+    "meaning_vi": "sắp xếp hoặc lập kế hoạch thời gian cho một sự kiện"
+  },
+  {
+    "topic": "",
+    "word_pos": "host (v)",
+    "ipa": "/hoʊst/",
+    "meaning_vi": "để cung cấp địa điểm cho một sự kiện"
+  },
+  {
+    "topic": "",
+    "word_pos": "attend (v)",
+    "ipa": "/əˈtɛnd/",
+    "meaning_vi": "có mặt tại một sự kiện"
+  },
+  {
+    "topic": "",
+    "word_pos": "successful (adj)",
+    "ipa": "/səkˈsɛsfl/",
+    "meaning_vi": "đã đạt được một mục tiêu hoặc mục tiêu"
+  },
+  {
+    "topic": "",
+    "word_pos": "organized (adj)",
+    "ipa": "/ˈɔːrɡənaɪzd/",
+    "meaning_vi": "được sắp xếp một cách có hệ thống"
+  },
+  {
+    "topic": "",
+    "word_pos": "memorable (adj)",
+    "ipa": "/ˈmɛmərəbl/",
+    "meaning_vi": "đáng ghi nhớ"
+  },
+  {
+    "topic": "",
+    "word_pos": "smoothly (adv)",
+    "ipa": "/ˈsmuːðli/",
+    "meaning_vi": "không có vấn đề hoặc khó khăn"
+  },
+  {
+    "topic": "",
+    "word_pos": "itinerary (n)",
+    "ipa": "/aɪˈtɪnəˌrɛri/",
+    "meaning_vi": "một tuyến đường hoặc lịch trình du lịch theo kế hoạch"
+  },
+  {
+    "topic": "",
+    "word_pos": "passport (n)",
+    "ipa": "/ˈpæspɔːrt/",
+    "meaning_vi": "một tài liệu chính thức cho du lịch quốc tế"
+  },
+  {
+    "topic": "",
+    "word_pos": "reservation (n)",
+    "ipa": "/ˌrɛzərˈveɪʃn/",
+    "meaning_vi": "đặt chỗ cho chuyến đi hoặc chỗ ở"
+  },
+  {
+    "topic": "",
+    "word_pos": "fare (n)",
+    "ipa": "/fɛər/",
+    "meaning_vi": "giá vé du lịch"
+  },
+  {
+    "topic": "",
+    "word_pos": "depart (v)",
+    "ipa": "/dɪˈpɑːrt/",
+    "meaning_vi": "rời đi, thường là trên một cuộc hành trình"
+  },
+  {
+    "topic": "",
+    "word_pos": "arrive (v)",
+    "ipa": "/əˈraɪv/",
+    "meaning_vi": "để đến đích"
+  },
+  {
+    "topic": "",
+    "word_pos": "book (v)",
+    "ipa": "/bʊk/",
+    "meaning_vi": "để đặt chỗ hoặc cuộc hẹn"
+  },
+  {
+    "topic": "",
+    "word_pos": "check-in (v)",
+    "ipa": "/ˈtʃɛk ɪn/",
+    "meaning_vi": "đăng ký khi đến sân bay hoặc khách sạn"
+  },
+  {
+    "topic": "",
+    "word_pos": "convenient (adj)",
+    "ipa": "/kənˈviːniənt/",
+    "meaning_vi": "dễ sử dụng hoặc truy cập"
+  },
+  {
+    "topic": "",
+    "word_pos": "scenic (adj)",
+    "ipa": "/ˈsiːnɪk/",
+    "meaning_vi": "cung cấp cảnh quan đẹp"
+  },
+  {
+    "topic": "",
+    "word_pos": "comfortable (adj)",
+    "ipa": "/ˈkʌmfərtəbl/",
+    "meaning_vi": "mang lại sự thoải mái và thư giãn về thể chất"
+  },
+  {
+    "topic": "",
+    "word_pos": "experienced (adj)",
+    "ipa": "/ɪkˈspɪəriənst/",
+    "meaning_vi": "trải nghiệm"
+  },
+  {
+    "topic": "",
+    "word_pos": "flight (n)",
+    "ipa": "/flaɪt/",
+    "meaning_vi": "một cuộc hành trình được thực hiện bằng đường hàng không"
+  },
+  {
+    "topic": "",
+    "word_pos": "boarding pass (n)",
+    "ipa": "/ˈbɔːrdɪŋ pæs/",
+    "meaning_vi": "một tài liệu cho phép một hành khách lên máy bay"
+  },
+  {
+    "topic": "",
+    "word_pos": "gate (n)",
+    "ipa": "/ɡeɪt/",
+    "meaning_vi": "khu vực nơi hành khách lên máy bay"
+  },
+  {
+    "topic": "",
+    "word_pos": "cabin (n)",
+    "ipa": "/ˈkæbɪn/",
+    "meaning_vi": "nội thất của máy bay"
+  },
+  {
+    "topic": "",
+    "word_pos": "baggage (n)",
+    "ipa": "/ˈbæɡɪdʒ/",
+    "meaning_vi": "hành lý du lịch"
+  },
+  {
+    "topic": "",
+    "word_pos": "depart (v)",
+    "ipa": "/dɪˈpɑːrt/",
+    "meaning_vi": "rời đi, thường là từ sân bay"
+  },
+  {
+    "topic": "",
+    "word_pos": "land (v)",
+    "ipa": "/lænd/",
+    "meaning_vi": "đến mặt đất từ ​​trên không"
+  },
+  {
+    "topic": "",
+    "word_pos": "check-in (v)",
+    "ipa": "/ˈtʃɛk ɪn/",
+    "meaning_vi": "đăng ký tại sân bay trước khi lên máy bay"
+  },
+  {
+    "topic": "",
+    "word_pos": "board (v)",
+    "ipa": "/bɔːrd/",
+    "meaning_vi": "lên máy bay"
+  },
+  {
+    "topic": "",
+    "word_pos": "take off (v)",
+    "ipa": "/ˈteɪk ɒf/",
+    "meaning_vi": "cất cánh"
+  },
+  {
+    "topic": "",
+    "word_pos": "domestic (adj)",
+    "ipa": "/dəˈmestɪk/",
+    "meaning_vi": "nội địa"
+  },
+  {
+    "topic": "",
+    "word_pos": "complimentary",
+    "ipa": "/ˌkɒmplɪˈmentri/",
+    "meaning_vi": "miễn phí"
+  },
+  {
+    "topic": "",
+    "word_pos": "on-time (adj)",
+    "ipa": "/ˈɒn taɪm/",
+    "meaning_vi": "đến hoặc đi đúng giờ đã định"
+  },
+  {
+    "topic": "",
+    "word_pos": "vehicle (n)",
+    "ipa": "/ˈviːəkl/",
+    "meaning_vi": "một phương tiện giao thông"
+  },
+  {
+    "topic": "",
+    "word_pos": "route (n)",
+    "ipa": "/ruːt/",
+    "meaning_vi": "một con đường hoặc khóa học được thực hiện để đạt đến đích"
+  },
+  {
+    "topic": "",
+    "word_pos": "fare (n)",
+    "ipa": "/fɛər/",
+    "meaning_vi": "giá vé đi du lịch"
+  },
+  {
+    "topic": "",
+    "word_pos": "passenger (n)",
+    "ipa": "/ˈpæsɪndʒə(r)/",
+    "meaning_vi": "hành khách"
+  },
+  {
+    "topic": "",
+    "word_pos": "safety (n)",
+    "ipa": "/ˈseɪfti/",
+    "meaning_vi": "sự an toàn"
+  },
+  {
+    "topic": "",
+    "word_pos": "railway  (n)",
+    "ipa": "/ˈreɪlweɪ/",
+    "meaning_vi": "đường sắt"
+  },
+  {
+    "topic": "",
+    "word_pos": "station (n)",
+    "ipa": "/ˈsteɪʃn/",
+    "meaning_vi": "nhà ga"
+  },
+  {
+    "topic": "",
+    "word_pos": "transport (v)",
+    "ipa": "/ˈtrænspɔːrt/",
+    "meaning_vi": "mang theo hoặc di chuyển từ nơi này đến nơi khác"
+  },
+  {
+    "topic": "",
+    "word_pos": "transfer (v)",
+    "ipa": "/ˈtrænsfɜːr/",
+    "meaning_vi": "di chuyển từ nơi này đến nơi khác"
+  },
+  {
+    "topic": "",
+    "word_pos": "commute (v)",
+    "ipa": "/kəˈmjuːt/",
+    "meaning_vi": "đi du lịch thường xuyên đến và đi làm"
+  },
+  {
+    "topic": "",
+    "word_pos": "high-speed",
+    "ipa": "/ˌhaɪ ˈspiːd/",
+    "meaning_vi": "tốc độ cao"
+  },
+  {
+    "topic": "",
+    "word_pos": "costly (adj)",
+    "ipa": "/ˈkɒstli/",
+    "meaning_vi": "nhiều tiền"
+  },
+  {
+    "topic": "",
+    "word_pos": "reservation (n)",
+    "ipa": "/ˌrɛzərˈveɪʃn/",
+    "meaning_vi": "đặt phòng hoặc dịch vụ"
+  },
+  {
+    "topic": "",
+    "word_pos": "confirmation (n)",
+    "ipa": "/ˌkɒnfərˈmeɪʃn/",
+    "meaning_vi": "xác minh rằng việc đặt chỗ đã được đảm bảo"
+  },
+  {
+    "topic": "",
+    "word_pos": "suite (n)",
+    "ipa": "/swiːt/",
+    "meaning_vi": "một tập hợp các phòng để ở"
+  },
+  {
+    "topic": "",
+    "word_pos": "amenities (n)",
+    "ipa": "/əˈmiːnɪtiz/",
+    "meaning_vi": "các tính năng hoặc dịch vụ được cung cấp để mang lại sự thoải mái"
+  },
+  {
+    "topic": "",
+    "word_pos": "rate (n)",
+    "ipa": "/reɪt/",
+    "meaning_vi": "giá chỗ ở"
+  },
+  {
+    "topic": "",
+    "word_pos": "accommodation (n)",
+    "ipa": "/əˌkɒməˈdeɪʃn/",
+    "meaning_vi": "một nơi để ở"
+  },
+  {
+    "topic": "",
+    "word_pos": "upgrade (v)",
+    "ipa": "/ˌʌpˈɡreɪd/",
+    "meaning_vi": "để cải thiện phòng hoặc dịch vụ tốt hơn"
+  },
+  {
+    "topic": "",
+    "word_pos": "modify (v)",
+    "ipa": "/ˈmɒdɪfaɪ/",
+    "meaning_vi": "để thay đổi hoặc điều chỉnh việc đặt chỗ"
+  },
+  {
+    "topic": "",
+    "word_pos": "inquire (v)",
+    "ipa": "/ɪnˈkwaɪər/",
+    "meaning_vi": "để hỏi về tình trạng sẵn có hoặc mức giá"
+  },
+  {
+    "topic": "",
+    "word_pos": "check-in (v)",
+    "ipa": "/ˈtʃɛk ɪn/",
+    "meaning_vi": "đăng ký khi đến nơi"
+  },
+  {
+    "topic": "",
+    "word_pos": "check-out (v)",
+    "ipa": "/ˈtʃɛk aʊt/",
+    "meaning_vi": "rời đi và thanh toán hóa đơn"
+  },
+  {
+    "topic": "",
+    "word_pos": "deluxe (adj)",
+    "ipa": "/dɪˈlʌks/",
+    "meaning_vi": "chất lượng cao và sang trọng"
+  },
+  {
+    "topic": "",
+    "word_pos": "beforehand (adv)",
+    "ipa": "/bɪˈfɔːhænd/",
+    "meaning_vi": "trước đó"
+  },
+  {
+    "topic": "",
+    "word_pos": "rental (n)",
+    "ipa": "/ˈrɛntəl/",
+    "meaning_vi": "một thỏa thuận để thuê một chiếc xe hơi"
+  },
+  {
+    "topic": "",
+    "word_pos": "damage (n)",
+    "ipa": "/ˈdæmɪdʒ/",
+    "meaning_vi": "thiệt hại"
+  },
+  {
+    "topic": "",
+    "word_pos": "insurance (n)",
+    "ipa": "/ɪnˈʃʊərəns/",
+    "meaning_vi": "bảo hiểm cho những thiệt hại hoặc tai nạn"
+  },
+  {
+    "topic": "",
+    "word_pos": "deposit (n)",
+    "ipa": "/dɪˈpɒzɪt/",
+    "meaning_vi": "một khoản thanh toán trả trước để đảm bảo tiền thuê"
+  },
+  {
+    "topic": "",
+    "word_pos": "rent (v)",
+    "ipa": "/rɛnt/",
+    "meaning_vi": "để trả tiền cho việc sử dụng một chiếc xe hơi"
+  },
+  {
+    "topic": "",
+    "word_pos": "return (v)",
+    "ipa": "/rɪˈtɜːrn/",
+    "meaning_vi": "mang chiếc xe đã thuê về"
+  },
+  {
+    "topic": "",
+    "word_pos": "pick up (v)",
+    "ipa": "/pɪk ʌp/",
+    "meaning_vi": "để lấy xe thuê từ một địa điểm cụ thể"
+  },
+  {
+    "topic": "",
+    "word_pos": "drop off (v)",
+    "ipa": "/drɑp ɒf/",
+    "meaning_vi": "để trả xe thuê tại một địa điểm cụ thể"
+  },
+  {
+    "topic": "",
+    "word_pos": "compact (adj)",
+    "ipa": "/ˈkɑmpækt/",
+    "meaning_vi": "nhỏ và tiện lợi khi lái xe trong thành phố"
+  },
+  {
+    "topic": "",
+    "word_pos": "additional (adj)",
+    "ipa": "/əˈdɪʃənl/",
+    "meaning_vi": "thêm"
+  },
+  {
+    "topic": "",
+    "word_pos": "standard (adj)",
+    "ipa": "/ˈstændəd/",
+    "meaning_vi": "tiêu chuẩn"
+  },
+  {
+    "topic": "",
+    "word_pos": "luxury (adj)",
+    "ipa": "/ˈlʌkʃəri/",
+    "meaning_vi": "xa xỉ, đắt tiền"
+  },
+  {
+    "topic": "",
+    "word_pos": "screening (n)",
+    "ipa": "/ˈskriːnɪŋ/",
+    "meaning_vi": "buổi chiếu một bộ phim"
+  },
+  {
+    "topic": "",
+    "word_pos": "genre (n)",
+    "ipa": "/ˈʒɒnrə/",
+    "meaning_vi": "một thể loại phim"
+  },
+  {
+    "topic": "",
+    "word_pos": "ticket (n)",
+    "ipa": "/ˈtɪkɪt/",
+    "meaning_vi": "một tấm vé cho phép vào xem phim"
+  },
+  {
+    "topic": "",
+    "word_pos": "plot (n)",
+    "ipa": "/plɒt/",
+    "meaning_vi": "cốt truyện của một bộ phim"
+  },
+  {
+    "topic": "",
+    "word_pos": "watch (v)",
+    "ipa": "/wɒtʃ/",
+    "meaning_vi": "để xem một bộ phim"
+  },
+  {
+    "topic": "",
+    "word_pos": "direct (v)",
+    "ipa": "/dɪˈrɛkt/",
+    "meaning_vi": "để giám sát việc sản xuất một bộ phim"
+  },
+  {
+    "topic": "",
+    "word_pos": "star (v)",
+    "ipa": "/stɑːr/",
+    "meaning_vi": "để đảm nhận vai chính trong một bộ phim"
+  },
+  {
+    "topic": "",
+    "word_pos": "premiere (v)",
+    "ipa": "/prɪˈmɪər/",
+    "meaning_vi": "để hiển thị lần đầu tiên"
+  },
+  {
+    "topic": "",
+    "word_pos": "entertaining (adj)",
+    "ipa": "/ˌɪntəˈteɪnɪŋ/",
+    "meaning_vi": "cung cấp sự thích thú hoặc giải trí"
+  },
+  {
+    "topic": "",
+    "word_pos": "captivating (adj)",
+    "ipa": "/ˈkæptɪveɪtɪŋ/",
+    "meaning_vi": "thu hút và nắm giữ sự quan tâm"
+  },
+  {
+    "topic": "",
+    "word_pos": "thrilling (adj)",
+    "ipa": "/ˈθrɪlɪŋ/",
+    "meaning_vi": "gây ra sự phấn khích hoặc niềm vui"
+  },
+  {
+    "topic": "",
+    "word_pos": "enjoyably (adv)",
+    "ipa": "/ɪnˈdʒɔɪəbli/",
+    "meaning_vi": "theo cách mang lại sự thích thú"
+  },
+  {
+    "topic": "",
+    "word_pos": "performance (n)",
+    "ipa": "/pərˈfɔːrməns/",
+    "meaning_vi": "một chương trình trực tiếp hoặc vở kịch"
+  },
+  {
+    "topic": "",
+    "word_pos": "stage (n)",
+    "ipa": "/steɪdʒ/",
+    "meaning_vi": "khu vực diễn viên biểu diễn"
+  },
+  {
+    "topic": "",
+    "word_pos": "script (n)",
+    "ipa": "/skrɪpt/",
+    "meaning_vi": "văn bản của một vở kịch"
+  },
+  {
+    "topic": "",
+    "word_pos": "audience (n)",
+    "ipa": "/ˈɔːdiəns/",
+    "meaning_vi": "mọi người đang xem buổi biểu diễn"
+  },
+  {
+    "topic": "",
+    "word_pos": "act (v)",
+    "ipa": "/ækt/",
+    "meaning_vi": "biểu diễn trong một vở kịch"
+  },
+  {
+    "topic": "",
+    "word_pos": "rehearse (v)",
+    "ipa": "/rɪˈhɜːrs/",
+    "meaning_vi": "để luyện tập biểu diễn"
+  },
+  {
+    "topic": "",
+    "word_pos": "direct (v)",
+    "ipa": "/dɪˈrɛkt/",
+    "meaning_vi": "để giám sát việc sản xuất một vở kịch"
+  },
+  {
+    "topic": "",
+    "word_pos": "perform (v)",
+    "ipa": "/pərˈfɔːrm/",
+    "meaning_vi": "để trình bày một vở kịch hoặc chương trình"
+  },
+  {
+    "topic": "",
+    "word_pos": "dramatic (adj)",
+    "ipa": "/drəˈmætɪk/",
+    "meaning_vi": "liên quan đến kịch hoặc sân khấu"
+  },
+  {
+    "topic": "",
+    "word_pos": "engaging (adj)",
+    "ipa": "/ɪnˈɡeɪdʒɪŋ/",
+    "meaning_vi": "thú vị và hấp dẫn"
+  },
+  {
+    "topic": "",
+    "word_pos": "skilled (adj)",
+    "ipa": "/skɪld/",
+    "meaning_vi": "có chuyên môn hoặc khả năng"
+  },
+  {
+    "topic": "",
+    "word_pos": "passionately (adv)",
+    "ipa": "/ˈpæʃənətli/",
+    "meaning_vi": "với cảm xúc mạnh mẽ hoặc sự nhiệt tình"
+  },
+  {
+    "topic": "",
+    "word_pos": "concert (n)",
+    "ipa": "/ˈkɒnsərt/",
+    "meaning_vi": "một buổi biểu diễn âm nhạc trực tiếp"
+  },
+  {
+    "topic": "",
+    "word_pos": "melody (n)",
+    "ipa": "/ˈmɛlədi/",
+    "meaning_vi": "một chuỗi các nốt nhạc"
+  },
+  {
+    "topic": "",
+    "word_pos": "rhythm (n)",
+    "ipa": "/ˈrɪðəm/",
+    "meaning_vi": "kiểu nhịp trong âm nhạc"
+  },
+  {
+    "topic": "",
+    "word_pos": "genre (n)",
+    "ipa": "/ˈʒɒnrə/",
+    "meaning_vi": "một thể loại âm nhạc"
+  },
+  {
+    "topic": "",
+    "word_pos": "perform (v)",
+    "ipa": "/pərˈfɔːrm/",
+    "meaning_vi": "chơi hoặc hát nhạc"
+  },
+  {
+    "topic": "",
+    "word_pos": "compose (v)",
+    "ipa": "/kəmˈpoʊz/",
+    "meaning_vi": "để tạo ra âm nhạc"
+  },
+  {
+    "topic": "",
+    "word_pos": "play (v)",
+    "ipa": "/pleɪ/",
+    "meaning_vi": "tạo ra âm nhạc bằng một nhạc cụ"
+  },
+  {
+    "topic": "",
+    "word_pos": "rehearse (v)",
+    "ipa": "/rɪˈhɜːrs/",
+    "meaning_vi": "luyện tập âm nhạc"
+  },
+  {
+    "topic": "",
+    "word_pos": "harmonious (adj)",
+    "ipa": "/hɑːrˈmoʊniəs/",
+    "meaning_vi": "làm vui tai"
+  },
+  {
+    "topic": "",
+    "word_pos": "lively (adj)",
+    "ipa": "/ˈlaɪvli/",
+    "meaning_vi": "tràn đầy năng lượng hoặc hứng thú"
+  },
+  {
+    "topic": "",
+    "word_pos": "melodic (adj)",
+    "ipa": "/məˈlɒdɪk/",
+    "meaning_vi": "có một âm thanh dễ chịu"
+  },
+  {
+    "topic": "",
+    "word_pos": "musically (adv)",
+    "ipa": "/ˈmjuːzɪkli/",
+    "meaning_vi": "theo cách liên quan đến âm nhạc"
+  },
+  {
+    "topic": "",
+    "word_pos": "exhibit (n)",
+    "ipa": "/ɪɡˈzɪbɪt/",
+    "meaning_vi": "trưng bày nghệ thuật hoặc hiện vật"
+  },
+  {
+    "topic": "",
+    "word_pos": "collection (n)",
+    "ipa": "/kəˈlɛkʃən/",
+    "meaning_vi": "một nhóm đối tượng quan tâm"
+  },
+  {
+    "topic": "",
+    "word_pos": "artifact (n)",
+    "ipa": "/ˈɑːrtɪfækt/",
+    "meaning_vi": "một đối tượng quan tâm lịch sử"
+  },
+  {
+    "topic": "",
+    "word_pos": "curator (n)",
+    "ipa": "/kjʊˈreɪtə(r)/",
+    "meaning_vi": "một người quản lý một bảo tàng"
+  },
+  {
+    "topic": "",
+    "word_pos": "display (v)",
+    "ipa": "/dɪˈspleɪ/",
+    "meaning_vi": "để hiển thị các mục để xem"
+  },
+  {
+    "topic": "",
+    "word_pos": "organize (v)",
+    "ipa": "/ˈɔːrɡənaɪz/",
+    "meaning_vi": "sắp xếp hoặc thiết lập"
+  },
+  {
+    "topic": "",
+    "word_pos": "guide (v)",
+    "ipa": "/ɡaɪd/",
+    "meaning_vi": "để dẫn dắt hoặc hướng dẫn du khách"
+  },
+  {
+    "topic": "",
+    "word_pos": "present (v)",
+    "ipa": "/prɪˈzɛnt/",
+    "meaning_vi": "để hiển thị hoặc triển lãm"
+  },
+  {
+    "topic": "",
+    "word_pos": "educational (adj)",
+    "ipa": "/ˌɛdʒʊˈkeɪʃənl/",
+    "meaning_vi": "cung cấp kiến ​​thức hoặc học tập"
+  },
+  {
+    "topic": "",
+    "word_pos": "interactive (adj)",
+    "ipa": "/ˌɪntərˈæktɪv/",
+    "meaning_vi": "liên quan đến sự tham gia tích cực"
+  },
+  {
+    "topic": "",
+    "word_pos": "historic (adj)",
+    "ipa": "/hɪˈstɒrɪk/",
+    "meaning_vi": "liên quan đến lịch sử"
+  },
+  {
+    "topic": "",
+    "word_pos": "culturally (adv)",
+    "ipa": "/ˈkʌltʃərəli/",
+    "meaning_vi": "theo cách liên quan đến văn hóa"
+  },
+  {
+    "topic": "",
+    "word_pos": "journalism (n)",
+    "ipa": "/ˈdʒɜːrnəlɪzəm/",
+    "meaning_vi": "hoạt động đưa tin"
+  },
+  {
+    "topic": "",
+    "word_pos": "broadcast (n)",
+    "ipa": "/ˈbrɔːdkæst/",
+    "meaning_vi": "truyền tải thông tin hoặc giải trí"
+  },
+  {
+    "topic": "",
+    "word_pos": "press (n)",
+    "ipa": "/prɛs/",
+    "meaning_vi": "báo chí và các phương tiện truyền thông khác"
+  },
+  {
+    "topic": "",
+    "word_pos": "publication (n)",
+    "ipa": "/ˌpʌblɪˈkeɪʃn/",
+    "meaning_vi": "một tài liệu in hoặc trực tuyến"
+  },
+  {
+    "topic": "",
+    "word_pos": "report (v)",
+    "ipa": "/rɪˈpɔːrt/",
+    "meaning_vi": "để cung cấp thông tin"
+  },
+  {
+    "topic": "",
+    "word_pos": "interview (v)",
+    "ipa": "/ˈɪntərvjuː/",
+    "meaning_vi": "hỏi ai đó để biết thông tin"
+  },
+  {
+    "topic": "",
+    "word_pos": "edit (v)",
+    "ipa": "/ˈɛdɪt/",
+    "meaning_vi": "chuẩn bị tài liệu để xuất bản"
+  },
+  {
+    "topic": "",
+    "word_pos": "cover (v)",
+    "ipa": "/ˈkʌvər/",
+    "meaning_vi": "để báo cáo về một câu chuyện tin tức"
+  },
+  {
+    "topic": "",
+    "word_pos": "overload (v)",
+    "ipa": "/ˌəʊvəˈləʊd/",
+    "meaning_vi": "quá tải"
+  },
+  {
+    "topic": "",
+    "word_pos": "in-depth (adj)",
+    "ipa": "/ˌɪn ˈdepθ/",
+    "meaning_vi": "sâu sắc"
+  },
+  {
+    "topic": "",
+    "word_pos": "informative (adj)",
+    "ipa": "/ɪnˈfɔːrmətɪv/",
+    "meaning_vi": "cung cấp thông tin hữu ích hoặc thú vị"
+  },
+  {
+    "topic": "",
+    "word_pos": "unbiased (adj)",
+    "ipa": "/ʌnˈbaɪəst/",
+    "meaning_vi": "vô tư và không bị ảnh hưởng bởi cảm xúc cá nhân"
+  },
+  {
+    "topic": "",
+    "word_pos": "appointment (n)",
+    "ipa": "/əˈpɔɪntmənt/",
+    "meaning_vi": "một cuộc hẹn đã được lên lịch với bác sĩ"
+  },
+  {
+    "topic": "",
+    "word_pos": "examination (n)",
+    "ipa": "/ɪɡˌzæmɪˈneɪʃn/",
+    "meaning_vi": "kiểm tra y tế"
+  },
+  {
+    "topic": "",
+    "word_pos": "prescription (n)",
+    "ipa": "/prɪˈskrɪpʃn/",
+    "meaning_vi": "giấy yêu cầu dùng thuốc của bác sĩ"
+  },
+  {
+    "topic": "",
+    "word_pos": "diagnosis (n)",
+    "ipa": "/ˌdaɪəɡˈnoʊsɪs/",
+    "meaning_vi": "xác định một căn bệnh"
+  },
+  {
+    "topic": "",
+    "word_pos": "consult (v)",
+    "ipa": "/kənˈsʌlt/",
+    "meaning_vi": "để tìm kiếm lời khuyên hoặc điều trị"
+  },
+  {
+    "topic": "",
+    "word_pos": "treat (v)",
+    "ipa": "/triːt/",
+    "meaning_vi": "để cung cấp dịch vụ chăm sóc y tế"
+  },
+  {
+    "topic": "",
+    "word_pos": "examine (v)",
+    "ipa": "/ɪɡˈzæmɪn/",
+    "meaning_vi": "để kiểm tra hoặc điều tra"
+  },
+  {
+    "topic": "",
+    "word_pos": "prescribe (v)",
+    "ipa": "/prɪˈskraɪb/",
+    "meaning_vi": "giới thiệu thuốc"
+  },
+  {
+    "topic": "",
+    "word_pos": "professional (adj)",
+    "ipa": "/prəˈfɛʃənl/",
+    "meaning_vi": "liên quan đến một nghề nghiệp hoặc chuyên môn"
+  },
+  {
+    "topic": "",
+    "word_pos": "thorough (adj)",
+    "ipa": "/ˈθɜːroʊ/",
+    "meaning_vi": "chi tiết và đầy đủ"
+  },
+  {
+    "topic": "",
+    "word_pos": "attentive (adj)",
+    "ipa": "/əˈtɛntɪv/",
+    "meaning_vi": "chú ý kỹ"
+  },
+  {
+    "topic": "",
+    "word_pos": "infected (adj)",
+    "ipa": "/ɪnˈfektɪd/",
+    "meaning_vi": "bị lây nhiễm"
+  },
+  {
+    "topic": "",
+    "word_pos": "appointment (n)",
+    "ipa": "/əˈpɔɪntmənt/",
+    "meaning_vi": "một chuyến thăm theo lịch trình với một nha sĩ"
+  },
+  {
+    "topic": "",
+    "word_pos": "cavity (n)",
+    "ipa": "/ˈkævɪti/",
+    "meaning_vi": "một khu vực bị hư hỏng trong răng"
+  },
+  {
+    "topic": "",
+    "word_pos": "cleaning (n)",
+    "ipa": "/ˈkliːnɪŋ/",
+    "meaning_vi": "loại bỏ mảng bám và cao răng"
+  },
+  {
+    "topic": "",
+    "word_pos": "extraction (n)",
+    "ipa": "/ɪkˈstrækʃən/",
+    "meaning_vi": "loại bỏ một chiếc răng"
+  },
+  {
+    "topic": "",
+    "word_pos": "examine (v)",
+    "ipa": "/ɪɡˈzæmɪn/",
+    "meaning_vi": "để kiểm tra tình trạng răng"
+  },
+  {
+    "topic": "",
+    "word_pos": "fill (v)",
+    "ipa": "/fɪl/",
+    "meaning_vi": "phục hồi răng bằng vật liệu"
+  },
+  {
+    "topic": "",
+    "word_pos": "extract (v)",
+    "ipa": "/ˈekstrækt/",
+    "meaning_vi": "lấy ra, nhổ ra"
+  },
+  {
+    "topic": "",
+    "word_pos": "clean (v)",
+    "ipa": "/kliːn/",
+    "meaning_vi": "làm sạch, vệ sinh y tế"
+  },
+  {
+    "topic": "",
+    "word_pos": "implant (v)",
+    "ipa": "/ɪmˈplɑːnt/",
+    "meaning_vi": "cấy ghép"
+  },
+  {
+    "topic": "",
+    "word_pos": "anesthesia",
+    "ipa": "/ˌænəsˈθiːziə/",
+    "meaning_vi": "thuốc gây tê hoặc gây mê"
+  },
+  {
+    "topic": "",
+    "word_pos": "brace",
+    "ipa": "/breɪs/",
+    "meaning_vi": "niềng răng"
+  },
+  {
+    "topic": "",
+    "word_pos": "gum",
+    "ipa": "/ɡʌm/",
+    "meaning_vi": "lợi (một phần của miệng nơi răng mọc)"
+  },
+  {
+    "topic": "",
+    "word_pos": "policy (n)",
+    "ipa": "/ˈpɒlɪsi/",
+    "meaning_vi": "hợp đồng bảo hiểm bằng văn bản"
+  },
+  {
+    "topic": "",
+    "word_pos": "coverage (n)",
+    "ipa": "/ˈkʌvərɪdʒ/",
+    "meaning_vi": "sự bảo vệ được cung cấp bởi bảo hiểm"
+  },
+  {
+    "topic": "",
+    "word_pos": "premium (n)",
+    "ipa": "/ˈpriːmiəm/",
+    "meaning_vi": "số tiền đã trả cho bảo hiểm"
+  },
+  {
+    "topic": "",
+    "word_pos": "claim (n)",
+    "ipa": "/kleɪm/",
+    "meaning_vi": "yêu cầu thanh toán từ bảo hiểm"
+  },
+  {
+    "topic": "",
+    "word_pos": "deductible (n)",
+    "ipa": "/dɪˈdʌktəbl/",
+    "meaning_vi": "​phần yêu cầu bồi thường bảo hiểm mà một người phải trả trong khi công ty bảo hiểm trả phần còn lại"
+  },
+  {
+    "topic": "",
+    "word_pos": "insure (v)",
+    "ipa": "/ɪnˈʃʊər/",
+    "meaning_vi": "để cung cấp sự bảo vệ tài chính"
+  },
+  {
+    "topic": "",
+    "word_pos": "reimburse (v)",
+    "ipa": "/ˌriːɪmˈbɜːrs/",
+    "meaning_vi": "để trả lại số tiền đã bỏ ra"
+  },
+  {
+    "topic": "",
+    "word_pos": "cover (v)",
+    "ipa": "/ˈkʌvər/",
+    "meaning_vi": "đưa vào bảo hiểm"
+  },
+  {
+    "topic": "",
+    "word_pos": "enroll (v)",
+    "ipa": "/ɪnˈroʊl/",
+    "meaning_vi": "để đăng ký bảo hiểm"
+  },
+  {
+    "topic": "",
+    "word_pos": "comprehensive (adj)",
+    "ipa": "/ˌkɒmprɪˈhɛnsɪv/",
+    "meaning_vi": "đáp ứng nhiều nhu cầu"
+  },
+  {
+    "topic": "",
+    "word_pos": "qualified (adj)",
+    "ipa": "/ˈkwɒlɪfaɪd/",
+    "meaning_vi": "đủ điều kiện"
+  },
+  {
+    "topic": "",
+    "word_pos": "allowable (adj)",
+    "ipa": "/əˈlaʊəbl/",
+    "meaning_vi": "được cho phép bởi luật, quy định, …"
+  },
+  {
+    "topic": "",
+    "word_pos": "emergency (n)",
+    "ipa": "/ɪˈmɜːrdʒənsi/",
+    "meaning_vi": "một tình huống nghiêm trọng cần được chăm sóc ngay lập tức"
+  },
+  {
+    "topic": "",
+    "word_pos": "ward (n)",
+    "ipa": "/wɔːrd/",
+    "meaning_vi": "một bộ phận của bệnh viện dành cho bệnh nhân"
+  },
+  {
+    "topic": "",
+    "word_pos": "admission (n)",
+    "ipa": "/ədˈmɪʃən/",
+    "meaning_vi": "quá trình được chấp nhận vào bệnh viện"
+  },
+  {
+    "topic": "",
+    "word_pos": "treatment (n)",
+    "ipa": "/ˈtriːtmənt/",
+    "meaning_vi": "chăm sóc y tế được cung cấp cho bệnh nhân"
+  },
+  {
+    "topic": "",
+    "word_pos": "admit (v)",
+    "ipa": "/ədˈmɪt/",
+    "meaning_vi": "tiếp nhận một bệnh nhân vào bệnh viện"
+  },
+  {
+    "topic": "",
+    "word_pos": "discharge (v)",
+    "ipa": "/dɪsˈtʃɑːrdʒ/",
+    "meaning_vi": "đưa một bệnh nhân ra khỏi bệnh viện"
+  },
+  {
+    "topic": "",
+    "word_pos": "diagnose (v)",
+    "ipa": "/ˌdaɪəɡˈnoʊz/",
+    "meaning_vi": "để xác định tình trạng bệnh lý"
+  },
+  {
+    "topic": "",
+    "word_pos": "immunize (v)",
+    "ipa": "/ˈɪmjunaɪz/",
+    "meaning_vi": "để bảo vệ một người hoặc một con vật khỏi bệnh tật, đặc biệt là bằng cách tiêm vắc-xin cho họ"
+  },
+  {
+    "topic": "",
+    "word_pos": "allergic (adj)",
+    "ipa": "/əˈlɜːdʒɪk/",
+    "meaning_vi": "dị ứng"
+  },
+  {
+    "topic": "",
+    "word_pos": "abnormal (adj)",
+    "ipa": "/æbˈnɔːml/",
+    "meaning_vi": "bất thường"
+  },
+  {
+    "topic": "",
+    "word_pos": "clinical (adj)",
+    "ipa": "/ˈklɪnɪkl/",
+    "meaning_vi": "liên quan đến chăm sóc và điều trị bệnh nhân"
+  },
+  {
+    "topic": "",
+    "word_pos": "specialized (adj)",
+    "ipa": "/ˈspeʃəlaɪzd/",
+    "meaning_vi": "tập trung vào một lĩnh vực y học cụ thể"
+  },
+  {
+    "topic": "",
+    "word_pos": "prescription (n)",
+    "ipa": "/prɪˈskrɪpʃn/",
+    "meaning_vi": "văn bản yêu cầu dùng thuốc"
+  },
+  {
+    "topic": "",
+    "word_pos": "medication (n)",
+    "ipa": "/ˌmɛdɪˈkeɪʃən/",
+    "meaning_vi": "thuốc dùng để điều trị bệnh"
+  },
+  {
+    "topic": "",
+    "word_pos": "pharmacist (n)",
+    "ipa": "/ˈfɑːrməsɪst/",
+    "meaning_vi": "một chuyên gia phân phát thuốc"
+  },
+  {
+    "topic": "",
+    "word_pos": "dosage (n)",
+    "ipa": "/ˈdoʊsɪdʒ/",
+    "meaning_vi": "số lượng thuốc cần dùng"
+  },
+  {
+    "topic": "",
+    "word_pos": "dispense (v)",
+    "ipa": "/dɪsˈpɛns/",
+    "meaning_vi": "đưa thuốc"
+  },
+  {
+    "topic": "",
+    "word_pos": "administer (v)",
+    "ipa": "/ədˈmɪnɪstər/",
+    "meaning_vi": "đưa thuốc cho bệnh nhân"
+  },
+  {
+    "topic": "",
+    "word_pos": "refill (v)",
+    "ipa": "/rɪˈfɪl/",
+    "meaning_vi": "để bổ sung một đơn thuốc"
+  },
+  {
+    "topic": "",
+    "word_pos": "discontinue (v)",
+    "ipa": "/ˌdɪskənˈtɪnjuː/",
+    "meaning_vi": "ngừng lại nếu có gì bất thường"
+  },
+  {
+    "topic": "",
+    "word_pos": "accurate (adj)",
+    "ipa": "/ˈækjʊrət/",
+    "meaning_vi": "chính xác và đúng đắn"
+  },
+  {
+    "topic": "",
+    "word_pos": "over-the-counter (adj)",
+    "ipa": "/ˌoʊvərðəˈkaʊntər/",
+    "meaning_vi": "có sẵn mà không cần toa"
+  },
+  {
+    "topic": "",
+    "word_pos": "essential (adj)",
+    "ipa": "/ɪˈsɛnʃəl/",
+    "meaning_vi": "cần thiết và quan trọng"
+  },
+  {
+    "topic": "",
+    "word_pos": "safely (adv)",
+    "ipa": "/ˈseɪfli/",
+    "meaning_vi": "theo cách tránh gây hại"
+  }
+]

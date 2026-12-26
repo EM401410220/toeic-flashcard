@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F1FFFA" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>TOEIC Flashcard — Minimalist Active Recall</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('toeic_theme');
+          if (!saved) {
+            try {
+              var rawSettings = localStorage.getItem('toeic_settings_v1');
+              if (rawSettings) {
+                var parsed = JSON.parse(rawSettings);
+                if (
+                  parsed &&
+                  (parsed.theme === 'dark' || parsed.theme === 'light')
+                ) {
+                  saved = parsed.theme;
+                }
+              }
+            } catch (_parseErr) {}
+          }
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved === 'dark' || (!saved && prefersDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          }
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', isDark ? '#171D18' : '#F1FFFA');
+          }
+        } catch (_e) {}
+      })();
+    </script>
+  </head>
+  <body
+    class="bg-bg text-ink font-sans antialiased selection:bg-accent selection:text-accent-ink"
+  >
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

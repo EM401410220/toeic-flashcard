@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-ssr
+*.local
+.venv
+__pycache__
+.pytest_cache
+.ruff_cache
+.planning
+.playwright-mcp
+.env
+scripts/.visual_embeddings.npz
+scripts/.photo_search_cache.sqlite*
+
+.vite_dev_out.log
+.vite_dev_err.log
+*.log
