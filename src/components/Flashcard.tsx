@@ -188,9 +188,9 @@ export function Flashcard({
         transition={
           prefersReducedMotion
             ? { duration: 0.01 }
-            : { type: 'spring', stiffness: 240, damping: 24, mass: 0.88 }
+            : { type: 'spring', stiffness: 300, damping: 28, mass: 0.72 }
         }
-        style={{ transformStyle: 'preserve-3d' }}
+        style={{ transformStyle: 'preserve-3d', willChange: 'transform' }}
         className="relative grid min-h-[380px] w-full cursor-pointer grid-cols-1 sm:min-h-[430px]"
       >
         {/* FRONT FACE */}

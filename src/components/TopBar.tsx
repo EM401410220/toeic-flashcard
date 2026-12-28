@@ -236,7 +236,7 @@ export function TopBar({
         onMouseLeave={() => scheduleHideBar(650)}
         onFocus={revealBar}
         onBlur={() => scheduleHideBar(300)}
-        className={`fixed inset-x-0 top-0 z-40 w-full border-b border-line bg-bg/95 backdrop-blur-md transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`fixed inset-x-0 top-0 z-40 w-full border-b border-line bg-bg/98 will-change-transform transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] sm:bg-bg/95 sm:backdrop-blur-md ${
           isVisible
             ? 'translate-y-0 opacity-100 shadow-sm'
             : '-translate-y-full pointer-events-none opacity-0'

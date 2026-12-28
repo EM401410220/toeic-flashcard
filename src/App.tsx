@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import rawRecognitionLexicon from './data/recognition_lexicon.json';
+import { MotionConfig } from 'framer-motion';
 import rawVocabData from './data/vocab.json';
 import { AiPracticeModal } from './components/AiPracticeModal';
 import { BacklogTriageBanner } from './components/BacklogTriageBanner';
@@ -136,7 +136,7 @@ import {
 } from './utils/storage';
 
 const BASE_VOCAB = rawVocabData as VocabItem[];
-const RECOGNITION_LEXICON = rawRecognitionLexicon as RecognitionLexiconItem[];
+let cachedRecognitionLexicon: RecognitionLexiconItem[] | null = null;
 
 function readFileAsText(file: File): Promise<string> {
   if (typeof file.text === 'function') {
@@ -258,6 +258,9 @@ export default function App() {
   });
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [dirtyRevision, setDirtyRevision] = useState<number>(0);
+  const [recognitionLexicon, setRecognitionLexicon] = useState<
+    RecognitionLexiconItem[]
+  >(() => cachedRecognitionLexicon ?? []);
 
   const hasInitialPulledRef = useRef<boolean>(false);
   const cardShownAtRef = useRef<number>(Date.now());
@@ -268,13 +271,36 @@ export default function App() {
     applyThemeToDocument(settings.theme);
   }, [settings.theme]);
 
-  // Live 1-second clock tick for Golden Time countdown
+  // Live 1-second clock tick ONLY on Dashboard (where HH:MM:SS countdown is visible);
+  // 1-minute tick on Study tab prevents 60x/min idle re-renders during card flips/swipes.
   useEffect(() => {
+    const intervalMs = activeTab === 'dashboard' ? 1000 : 60_000;
+    if (activeTab === 'dashboard') {
+      setNow(Date.now());
+    }
     const timer = window.setInterval(() => {
       setNow(Date.now());
-    }, 1000);
+    }, intervalMs);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [activeTab]);
+
+  // Lazy-load 6,067-word recognition lexicon (~1.5MB) only when LiteReader opens
+  useEffect(() => {
+    if (!isLiteReaderOpen || cachedRecognitionLexicon !== null) {
+      return;
+    }
+    let cancelled = false;
+    void import('./data/recognition_lexicon.json').then((mod) => {
+      const list = (mod.default ?? []) as RecognitionLexiconItem[];
+      cachedRecognitionLexicon = list;
+      if (!cancelled) {
+        setRecognitionLexicon(list);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isLiteReaderOpen]);
 
   const allVocab = useMemo(
     () => [...BASE_VOCAB, ...customVocab],
@@ -354,18 +380,30 @@ export default function App() {
     [fsrsMap, now],
   );
   const leechCards = useMemo(
-    () => getLeechCards(allVocab, fsrsMap),
-    [allVocab, fsrsMap],
+    () =>
+      activeTab === 'dashboard' || isLeechModalOpen
+        ? getLeechCards(allVocab, fsrsMap)
+        : [],
+    [activeTab, isLeechModalOpen, allVocab, fsrsMap],
   );
   const fluencyQueue = useMemo(
-    () => buildFluencySprintQueue(allVocab, fsrsMap, reviewLogs),
-    [allVocab, fsrsMap, reviewLogs],
+    () =>
+      activeTab === 'dashboard'
+        ? buildFluencySprintQueue(allVocab, fsrsMap, reviewLogs)
+        : [],
+    [activeTab, allVocab, fsrsMap, reviewLogs],
   );
   const contrastPairs = useMemo(
-    () => buildContrastDrillPairs(allVocab, fsrsMap),
-    [allVocab, fsrsMap],
+    () =>
+      activeTab === 'dashboard'
+        ? buildContrastDrillPairs(allVocab, fsrsMap)
+        : [],
+    [activeTab, allVocab, fsrsMap],
   );
   const aiTargetWords = useMemo(() => {
+    if (!isAiPracticeOpen) {
+      return [];
+    }
     const byId = new Map(allVocab.map((item) => [item.id, item]));
     const picked: VocabItem[] = [];
     const seen = new Set<string>();
@@ -393,7 +431,7 @@ export default function App() {
     }
 
     return picked;
-  }, [allVocab, fsrsMap, reviewLogs]);
+  }, [isAiPracticeOpen, allVocab, fsrsMap, reviewLogs]);
 
   const safeIndex =
     sessionQueue.length > 0
@@ -1943,398 +1981,402 @@ export default function App() {
   ]);
 
   return (
-    <div className="flex min-h-dvh flex-col overflow-x-hidden bg-bg text-ink">
-      <TopBar
-        activeTab={activeTab}
-        goldenDueCount={goldenSummary.dueCardIds.length}
-        selectedTopic={selectedTopic}
-        selectedLevel={selectedLevel}
-        studyMode={studyMode}
-        currentPosition={sessionQueue.length > 0 ? safeIndex + 1 : 0}
-        totalCount={sessionQueue.length}
-        theme={settings.theme}
-        gmailConnected={isValidGmailAddress(gmailConfig.email)}
-        isSyncing={isSyncing}
-        accent={settings.accent}
-        autoSpeak={settings.autoSpeak}
-        audioFirst={Boolean(studyPrefs.audioFirst)}
-        playbackRate={studyPrefs.playbackRate ?? 1}
-        commuteActive={commuteState.active}
-        canSpeak={Boolean(activeCard)}
-        onTabChange={setActiveTab}
-        onTopicChange={handleTopicChange}
-        onLevelChange={handleLevelChange}
-        onStudyModeChange={handleStudyModeChange}
-        onToggleTheme={() =>
-          updateSettings({
-            theme: settings.theme === 'dark' ? 'light' : 'dark',
-          })
-        }
-        onExportBackup={handleExportBackup}
-        onImportFile={handleImportFile}
-        onOpenGmailSync={() => setIsGmailModalOpen(true)}
-        onSpeakCurrent={() => {
-          if (activeCard) {
-            handleSpeakText(activeCard.word);
+    <MotionConfig reducedMotion="user">
+      <div className="flex min-h-dvh flex-col overflow-x-hidden bg-bg text-ink">
+        <TopBar
+          activeTab={activeTab}
+          goldenDueCount={goldenSummary.dueCardIds.length}
+          selectedTopic={selectedTopic}
+          selectedLevel={selectedLevel}
+          studyMode={studyMode}
+          currentPosition={sessionQueue.length > 0 ? safeIndex + 1 : 0}
+          totalCount={sessionQueue.length}
+          theme={settings.theme}
+          gmailConnected={isValidGmailAddress(gmailConfig.email)}
+          isSyncing={isSyncing}
+          accent={settings.accent}
+          autoSpeak={settings.autoSpeak}
+          audioFirst={Boolean(studyPrefs.audioFirst)}
+          playbackRate={studyPrefs.playbackRate ?? 1}
+          commuteActive={commuteState.active}
+          canSpeak={Boolean(activeCard)}
+          onTabChange={setActiveTab}
+          onTopicChange={handleTopicChange}
+          onLevelChange={handleLevelChange}
+          onStudyModeChange={handleStudyModeChange}
+          onToggleTheme={() =>
+            updateSettings({
+              theme: settings.theme === 'dark' ? 'light' : 'dark',
+            })
           }
-        }}
-        onToggleAccent={() =>
-          updateSettings({
-            accent: settings.accent === 'en-US' ? 'en-GB' : 'en-US',
-          })
-        }
-        onToggleAutoSpeak={() =>
-          updateSettings({ autoSpeak: !settings.autoSpeak })
-        }
-        onToggleAudioFirst={() =>
-          updateStudyPrefs((prev) => ({
-            ...prev,
-            audioFirst: !prev.audioFirst,
-          }))
-        }
-        onCyclePlaybackRate={handleCyclePlaybackRate}
-        onToggleCommute={handleToggleCommute}
-      />
+          onExportBackup={handleExportBackup}
+          onImportFile={handleImportFile}
+          onOpenGmailSync={() => setIsGmailModalOpen(true)}
+          onSpeakCurrent={() => {
+            if (activeCard) {
+              handleSpeakText(activeCard.word);
+            }
+          }}
+          onToggleAccent={() =>
+            updateSettings({
+              accent: settings.accent === 'en-US' ? 'en-GB' : 'en-US',
+            })
+          }
+          onToggleAutoSpeak={() =>
+            updateSettings({ autoSpeak: !settings.autoSpeak })
+          }
+          onToggleAudioFirst={() =>
+            updateStudyPrefs((prev) => ({
+              ...prev,
+              audioFirst: !prev.audioFirst,
+            }))
+          }
+          onCyclePlaybackRate={handleCyclePlaybackRate}
+          onToggleCommute={handleToggleCommute}
+        />
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 pb-5 pt-8 sm:px-6 sm:pb-8 sm:pt-10">
-        {statusNotice ? (
-          <div
-            role="status"
-            className="animate-soft-reveal mb-4 flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-2.5 text-xs text-ink"
-          >
-            <span>{statusNotice}</span>
-            <button
-              type="button"
-              onClick={() => setStatusNotice(null)}
-              className="ml-3 cursor-pointer rounded-md px-2 py-1 font-mono text-xs font-medium text-ink transition-colors duration-150 hover:bg-surface-alt"
+        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 pb-5 pt-8 sm:px-6 sm:pb-8 sm:pt-10">
+          {statusNotice ? (
+            <div
+              role="status"
+              className="animate-soft-reveal mb-4 flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-2.5 text-xs text-ink"
             >
-              Đóng
-            </button>
-          </div>
-        ) : null}
+              <span>{statusNotice}</span>
+              <button
+                type="button"
+                onClick={() => setStatusNotice(null)}
+                className="ml-3 cursor-pointer rounded-md px-2 py-1 font-mono text-xs font-medium text-ink transition-colors duration-150 hover:bg-surface-alt"
+              >
+                Đóng
+              </button>
+            </div>
+          ) : null}
 
-        {activeTab === 'study' &&
-        (backlogStatus.isBacklog || fsrsSettings.backlogRescueActive) ? (
-          <div className="mb-4">
-            <BacklogTriageBanner
-              overdueCount={backlogStatus.overdueCount}
-              backlogRescueActive={fsrsSettings.backlogRescueActive}
-              backlogDailyLimit={fsrsSettings.backlogDailyLimit}
-              onToggleBacklogRescue={handleToggleBacklogRescue}
-              onStartBacklogRescue={handleStartBacklogRescue}
+          {activeTab === 'study' &&
+          (backlogStatus.isBacklog || fsrsSettings.backlogRescueActive) ? (
+            <div className="mb-4">
+              <BacklogTriageBanner
+                overdueCount={backlogStatus.overdueCount}
+                backlogRescueActive={fsrsSettings.backlogRescueActive}
+                backlogDailyLimit={fsrsSettings.backlogDailyLimit}
+                onToggleBacklogRescue={handleToggleBacklogRescue}
+                onStartBacklogRescue={handleStartBacklogRescue}
+              />
+            </div>
+          ) : null}
+
+          {activeTab === 'study' && fluencySprint.active ? (
+            <FluencySprintBar
+              secondsRemaining={fluencySprint.secondsLeft}
+              fastRecallCount={fluencySprint.fastCount}
+              reviewedCount={fluencySprint.reviewedCount}
+              totalCards={fluencySprint.totalCount}
+              onStop={() => {
+                setFluencySprint((prev) => ({ ...prev, active: false }));
+                setStatusNotice(
+                  `Đã dừng Fluency Sprint (${fluencySprint.fastCount}/${fluencySprint.reviewedCount} từ phản xạ < 2 giây).`,
+                );
+              }}
             />
-          </div>
-        ) : null}
+          ) : null}
 
-        {activeTab === 'study' && fluencySprint.active ? (
-          <FluencySprintBar
-            secondsRemaining={fluencySprint.secondsLeft}
-            fastRecallCount={fluencySprint.fastCount}
-            reviewedCount={fluencySprint.reviewedCount}
-            totalCards={fluencySprint.totalCount}
-            onStop={() => {
-              setFluencySprint((prev) => ({ ...prev, active: false }));
-              setStatusNotice(
-                `Đã dừng Fluency Sprint (${fluencySprint.fastCount}/${fluencySprint.reviewedCount} từ phản xạ < 2 giây).`,
-              );
-            }}
-          />
-        ) : null}
-
-        {activeTab === 'study' && commuteState.active ? (
-          <div
-            data-testid="commute-mode-bar"
-            className="animate-soft-reveal mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-4 py-2.5 text-xs"
-          >
-            <span className="font-mono font-medium text-ink tabular-nums">
-              {commuteState.phase === 'countdown'
-                ? `Rảnh tay · Đọc đáp án sau ${commuteState.countdownSeconds}s`
-                : commuteState.phase === 'answer'
-                  ? 'Rảnh tay · Đang đọc nghĩa & ví dụ...'
-                  : 'Rảnh tay · Đã tạm dừng'}
-            </span>
-            <div className="flex items-center gap-1.5">
-              {commuteState.phase === 'paused' ? (
+          {activeTab === 'study' && commuteState.active ? (
+            <div
+              data-testid="commute-mode-bar"
+              className="animate-soft-reveal mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-4 py-2.5 text-xs"
+            >
+              <span className="font-mono font-medium text-ink tabular-nums">
+                {commuteState.phase === 'countdown'
+                  ? `Rảnh tay · Đọc đáp án sau ${commuteState.countdownSeconds}s`
+                  : commuteState.phase === 'answer'
+                    ? 'Rảnh tay · Đang đọc nghĩa & ví dụ...'
+                    : 'Rảnh tay · Đã tạm dừng'}
+              </span>
+              <div className="flex items-center gap-1.5">
+                {commuteState.phase === 'paused' ? (
+                  <button
+                    type="button"
+                    onClick={() => commuteControllerRef.current?.resume()}
+                    className="h-8 cursor-pointer rounded-lg border border-accent bg-accent px-3 font-medium text-accent-ink transition-opacity duration-150 hover:opacity-95"
+                  >
+                    Tiếp tục
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => commuteControllerRef.current?.pause()}
+                    className="h-8 cursor-pointer rounded-lg border border-border-ui bg-bg px-3 font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
+                  >
+                    Tạm dừng
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={() => commuteControllerRef.current?.resume()}
-                  className="h-8 cursor-pointer rounded-lg border border-accent bg-accent px-3 font-medium text-accent-ink transition-opacity duration-150 hover:opacity-95"
-                >
-                  Tiếp tục
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => commuteControllerRef.current?.pause()}
+                  onClick={() => commuteControllerRef.current?.next()}
                   className="h-8 cursor-pointer rounded-lg border border-border-ui bg-bg px-3 font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
                 >
-                  Tạm dừng
+                  Thẻ tiếp
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={() => commuteControllerRef.current?.next()}
-                className="h-8 cursor-pointer rounded-lg border border-border-ui bg-bg px-3 font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
+                <button
+                  type="button"
+                  onClick={() => commuteControllerRef.current?.stop()}
+                  className="h-8 cursor-pointer rounded-lg border border-border-ui bg-bg px-3 font-medium text-muted transition-colors duration-150 hover:border-accent hover:bg-surface-alt hover:text-ink"
+                >
+                  Dừng
+                </button>
+              </div>
+            </div>
+          ) : null}
+
+          {activeTab === 'dashboard' ? (
+            <div key="tab-dashboard" className="animate-soft-reveal w-full">
+              <GoldenTimeDashboard
+                srsMap={srsMap}
+                now={now}
+                gmailConfig={gmailConfig}
+                isSyncing={isSyncing}
+                fsrsMap={fsrsMap}
+                fsrsSettings={fsrsSettings}
+                allVocab={allVocab}
+                reviewLogs={reviewLogs}
+                tier2Open={Boolean(studyPrefs.tier2Open)}
+                dailyMicroFloorTarget={studyPrefs.dailyMicroFloorTarget ?? 5}
+                bedtimeReminderEnabled={Boolean(
+                  studyPrefs.bedtimeReminderEnabled,
+                )}
+                bedtimeReminderTime={studyPrefs.bedtimeReminderTime ?? '22:00'}
+                deckGoal={studyPrefs.deckGoal}
+                fluencyEligibleCount={fluencyQueue.length}
+                contrastPairCount={contrastPairs.length}
+                leechCount={leechCards.length}
+                onStartGoldenReview={handleStartGoldenReview}
+                onStartDailySession={handleStartDailySession}
+                onStartFreePractice={handleStartFreePractice}
+                onTriggerDemoFastForward={handleTriggerDemoFastForward}
+                onOpenGmailModal={() => setIsGmailModalOpen(true)}
+                onQuickSyncNow={() => {
+                  void handlePushToCloud(gmailConfig).catch((err) => {
+                    setStatusNotice(
+                      err instanceof Error
+                        ? err.message
+                        : 'Đồng bộ Gmail thất bại.',
+                    );
+                  });
+                }}
+                onOpenDataSovereignty={() => setIsDataModalOpen(true)}
+                onOpenLiteReader={() => setIsLiteReaderOpen(true)}
+                onOpenAiPractice={() => setIsAiPracticeOpen(true)}
+                onOpenFsrsSettings={() => setIsFsrsModalOpen(true)}
+                onToggleBacklogRescue={handleToggleBacklogRescue}
+                onStartBacklogRescue={handleStartBacklogRescue}
+                onChangeDeckGoal={handleChangeDeckGoal}
+                onStartFluencySprint={handleStartFluencySprint}
+                onStartContrastDrill={handleStartContrastDrill}
+                onOpenLeechClinic={() => setIsLeechModalOpen(true)}
+                onToggleTier2={() =>
+                  updateStudyPrefs((prev) => ({
+                    ...prev,
+                    tier2Open: !prev.tier2Open,
+                  }))
+                }
+                onChangeMicroFloorTarget={(target) =>
+                  updateStudyPrefs((prev) => ({
+                    ...prev,
+                    dailyMicroFloorTarget: Math.min(10, Math.max(5, target)),
+                  }))
+                }
+                onToggleBedtimeReminder={(enabled) =>
+                  updateStudyPrefs((prev) => ({
+                    ...prev,
+                    bedtimeReminderEnabled: enabled,
+                  }))
+                }
+                onChangeBedtimeReminderTime={(time) =>
+                  updateStudyPrefs((prev) => ({
+                    ...prev,
+                    bedtimeReminderTime: time,
+                  }))
+                }
+                onQuickAddWord={handleQuickAddWord}
+                onBulkAddTag={handleBulkAddTag}
+                onBulkSuspend={handleBulkSuspend}
+                onBulkResetFsrs={handleBulkResetFsrs}
+              />
+            </div>
+          ) : activeCard ? (
+            <div key="tab-study" className="animate-soft-reveal w-full">
+              <FlashcardDeck
+                cards={sessionQueue}
+                currentIndex={safeIndex}
+                isFlipped={isFlipped}
+                settings={settings}
+                ratingMode={fsrsSettings.ratingMode}
+                studyPrefs={studyPrefs}
+                fsrsMap={fsrsMap}
+                contextPool={contextPool}
+                onSaveStage4Sentence={handleSaveStage4Sentence}
+                onFlip={handleFlipCard}
+                onSwipeResult={handleSwipeResult}
+                onRateFsrs={handleRateFsrs}
+                onSpeakText={handleSpeakText}
+                onToggleAccent={() =>
+                  updateSettings({
+                    accent: settings.accent === 'en-US' ? 'en-GB' : 'en-US',
+                  })
+                }
+                onToggleAutoSpeak={() =>
+                  updateSettings({ autoSpeak: !settings.autoSpeak })
+                }
+              />
+            </div>
+          ) : (
+            <section className="animate-soft-reveal surface-card rounded-2xl border border-line bg-surface p-7 text-center sm:p-8">
+              <p className="text-base font-semibold text-ink">
+                Bạn đã hoàn thành phiên học hiện tại!
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                Xem biểu đồ 5 cấp độ trí nhớ và đếm ngược Thời điểm vàng trong
+                Sổ tay, hoặc tiếp tục luyện tập tự do.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('dashboard')}
+                  className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl border border-accent bg-accent px-5 py-2.5 text-xs font-medium text-accent-ink transition-opacity duration-150 hover:opacity-95"
+                >
+                  Mở Sổ tay & Thời điểm vàng
+                </button>
+                <button
+                  type="button"
+                  onClick={handleStartFreePractice}
+                  className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl border border-border-ui bg-bg px-5 py-2.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
+                >
+                  Luyện tập tự do
+                </button>
+              </div>
+            </section>
+          )}
+        </main>
+
+        <GmailSyncModal
+          isOpen={isGmailModalOpen}
+          config={gmailConfig}
+          isSyncing={isSyncing}
+          dueCount={goldenSummary.dueCardIds.length}
+          learnedCount={goldenSummary.learnedCount}
+          onClose={() => setIsGmailModalOpen(false)}
+          onSaveConfig={handleSaveGmailConfig}
+          onPushNow={handlePushToCloud}
+          onPullNow={handlePullFromCloud}
+          onSendTestEmail={handleSendTestEmail}
+        />
+
+        <FsrsSettingsModal
+          isOpen={isFsrsModalOpen}
+          settings={fsrsSettings}
+          onClose={() => setIsFsrsModalOpen(false)}
+          onUpdateSettings={updateFsrsSettings}
+        />
+
+        <LeechClinicModal
+          isOpen={isLeechModalOpen}
+          leechCards={leechCards}
+          allVocab={allVocab}
+          fsrsMap={fsrsMap}
+          studyPrefs={studyPrefs}
+          onClose={() => setIsLeechModalOpen(false)}
+          onSplitCard={handleSplitLeechCard}
+          onSetStageOverride={handleSetStageOverride}
+          onSaveMnemonicNote={handleSaveMnemonicNote}
+        />
+
+        <DataSovereigntyModal
+          isOpen={isDataModalOpen}
+          totalCards={allVocab.length}
+          learnedCount={goldenSummary.learnedCount}
+          pendingOutboxCount={pendingOutboxCount}
+          onClose={() => setIsDataModalOpen(false)}
+          onExportJson={handleExportBackup}
+          onExportCsv={handleExportCsv}
+          onExportMarkdown={handleExportMarkdown}
+          onImportFile={handleImportSovereignFile}
+        />
+
+        <LiteReader
+          isOpen={isLiteReaderOpen}
+          allVocab={allVocab}
+          fsrsMap={fsrsMap}
+          recognitionLexicon={recognitionLexicon}
+          onClose={() => setIsLiteReaderOpen(false)}
+          onSaveMinedWord={handleSaveMinedWord}
+        />
+
+        <AiPracticeModal
+          isOpen={isAiPracticeOpen}
+          targetWords={aiTargetWords}
+          contextPool={contextPool}
+          onClose={() => setIsAiPracticeOpen(false)}
+        />
+
+        {isNoteModalOpen && activeCard ? (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Ghi chú cho từ ${activeCard.word}`}
+            className="animate-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4 backdrop-blur-sm"
+            onClick={() => setIsNoteModalOpen(false)}
+          >
+            <div
+              data-testid="quick-note-modal"
+              onClick={(e) => e.stopPropagation()}
+              className="animate-modal-panel surface-card w-full max-w-md rounded-2xl border border-line bg-surface p-5 text-ink sm:p-6"
+            >
+              <h2 className="text-sm font-semibold text-ink">
+                Ghi chú nhanh ·{' '}
+                <span className="font-mono">{activeCard.word}</span>
+              </h2>
+              <p className="mt-0.5 text-xs text-muted">
+                {activeCard.meaning_vi}
+              </p>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleSaveMnemonicNote(activeCard.id, noteDraft.trim());
+                  setIsNoteModalOpen(false);
+                }}
+                className="mt-3 space-y-3"
               >
-                Thẻ tiếp
-              </button>
-              <button
-                type="button"
-                onClick={() => commuteControllerRef.current?.stop()}
-                className="h-8 cursor-pointer rounded-lg border border-border-ui bg-bg px-3 font-medium text-muted transition-colors duration-150 hover:border-accent hover:bg-surface-alt hover:text-ink"
-              >
-                Dừng
-              </button>
+                <textarea
+                  aria-label="Nội dung ghi chú thẻ"
+                  rows={3}
+                  autoFocus
+                  placeholder="Nhập mẹo nhớ, ngữ cảnh hoặc lưu ý cá nhân..."
+                  value={noteDraft}
+                  onChange={(e) => setNoteDraft(e.target.value)}
+                  className="w-full rounded-xl border border-border-ui bg-bg p-3 text-xs text-ink placeholder:text-muted transition-colors focus:border-accent"
+                />
+                <div className="flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsNoteModalOpen(false)}
+                    className="inline-flex h-9 cursor-pointer items-center rounded-xl border border-border-ui bg-bg px-3.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
+                  >
+                    Hủy (Esc)
+                  </button>
+                  <button
+                    type="submit"
+                    className="inline-flex h-9 cursor-pointer items-center rounded-xl border border-accent bg-accent px-4 text-xs font-semibold text-accent-ink transition-opacity duration-150 hover:opacity-95"
+                  >
+                    Lưu ghi chú
+                  </button>
+                </div>
+              </form>
             </div>
           </div>
         ) : null}
 
-        {activeTab === 'dashboard' ? (
-          <div key="tab-dashboard" className="animate-soft-reveal w-full">
-            <GoldenTimeDashboard
-              srsMap={srsMap}
-              now={now}
-              gmailConfig={gmailConfig}
-              isSyncing={isSyncing}
-              fsrsMap={fsrsMap}
-              fsrsSettings={fsrsSettings}
-              allVocab={allVocab}
-              reviewLogs={reviewLogs}
-              tier2Open={Boolean(studyPrefs.tier2Open)}
-              dailyMicroFloorTarget={studyPrefs.dailyMicroFloorTarget ?? 5}
-              bedtimeReminderEnabled={Boolean(
-                studyPrefs.bedtimeReminderEnabled,
-              )}
-              bedtimeReminderTime={studyPrefs.bedtimeReminderTime ?? '22:00'}
-              deckGoal={studyPrefs.deckGoal}
-              fluencyEligibleCount={fluencyQueue.length}
-              contrastPairCount={contrastPairs.length}
-              leechCount={leechCards.length}
-              onStartGoldenReview={handleStartGoldenReview}
-              onStartDailySession={handleStartDailySession}
-              onStartFreePractice={handleStartFreePractice}
-              onTriggerDemoFastForward={handleTriggerDemoFastForward}
-              onOpenGmailModal={() => setIsGmailModalOpen(true)}
-              onQuickSyncNow={() => {
-                void handlePushToCloud(gmailConfig).catch((err) => {
-                  setStatusNotice(
-                    err instanceof Error
-                      ? err.message
-                      : 'Đồng bộ Gmail thất bại.',
-                  );
-                });
-              }}
-              onOpenDataSovereignty={() => setIsDataModalOpen(true)}
-              onOpenLiteReader={() => setIsLiteReaderOpen(true)}
-              onOpenAiPractice={() => setIsAiPracticeOpen(true)}
-              onOpenFsrsSettings={() => setIsFsrsModalOpen(true)}
-              onToggleBacklogRescue={handleToggleBacklogRescue}
-              onStartBacklogRescue={handleStartBacklogRescue}
-              onChangeDeckGoal={handleChangeDeckGoal}
-              onStartFluencySprint={handleStartFluencySprint}
-              onStartContrastDrill={handleStartContrastDrill}
-              onOpenLeechClinic={() => setIsLeechModalOpen(true)}
-              onToggleTier2={() =>
-                updateStudyPrefs((prev) => ({
-                  ...prev,
-                  tier2Open: !prev.tier2Open,
-                }))
-              }
-              onChangeMicroFloorTarget={(target) =>
-                updateStudyPrefs((prev) => ({
-                  ...prev,
-                  dailyMicroFloorTarget: Math.min(10, Math.max(5, target)),
-                }))
-              }
-              onToggleBedtimeReminder={(enabled) =>
-                updateStudyPrefs((prev) => ({
-                  ...prev,
-                  bedtimeReminderEnabled: enabled,
-                }))
-              }
-              onChangeBedtimeReminderTime={(time) =>
-                updateStudyPrefs((prev) => ({
-                  ...prev,
-                  bedtimeReminderTime: time,
-                }))
-              }
-              onQuickAddWord={handleQuickAddWord}
-              onBulkAddTag={handleBulkAddTag}
-              onBulkSuspend={handleBulkSuspend}
-              onBulkResetFsrs={handleBulkResetFsrs}
-            />
-          </div>
-        ) : activeCard ? (
-          <div key="tab-study" className="animate-soft-reveal w-full">
-            <FlashcardDeck
-              cards={sessionQueue}
-              currentIndex={safeIndex}
-              isFlipped={isFlipped}
-              settings={settings}
-              ratingMode={fsrsSettings.ratingMode}
-              studyPrefs={studyPrefs}
-              fsrsMap={fsrsMap}
-              contextPool={contextPool}
-              onSaveStage4Sentence={handleSaveStage4Sentence}
-              onFlip={handleFlipCard}
-              onSwipeResult={handleSwipeResult}
-              onRateFsrs={handleRateFsrs}
-              onSpeakText={handleSpeakText}
-              onToggleAccent={() =>
-                updateSettings({
-                  accent: settings.accent === 'en-US' ? 'en-GB' : 'en-US',
-                })
-              }
-              onToggleAutoSpeak={() =>
-                updateSettings({ autoSpeak: !settings.autoSpeak })
-              }
-            />
-          </div>
-        ) : (
-          <section className="animate-soft-reveal surface-card rounded-2xl border border-line bg-surface p-7 text-center sm:p-8">
-            <p className="text-base font-semibold text-ink">
-              Bạn đã hoàn thành phiên học hiện tại!
-            </p>
-            <p className="mt-1.5 text-xs leading-relaxed text-muted">
-              Xem biểu đồ 5 cấp độ trí nhớ và đếm ngược Thời điểm vàng trong Sổ
-              tay, hoặc tiếp tục luyện tập tự do.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => setActiveTab('dashboard')}
-                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl border border-accent bg-accent px-5 py-2.5 text-xs font-medium text-accent-ink transition-opacity duration-150 hover:opacity-95"
-              >
-                Mở Sổ tay & Thời điểm vàng
-              </button>
-              <button
-                type="button"
-                onClick={handleStartFreePractice}
-                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl border border-border-ui bg-bg px-5 py-2.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
-              >
-                Luyện tập tự do
-              </button>
-            </div>
-          </section>
-        )}
-      </main>
-
-      <GmailSyncModal
-        isOpen={isGmailModalOpen}
-        config={gmailConfig}
-        isSyncing={isSyncing}
-        dueCount={goldenSummary.dueCardIds.length}
-        learnedCount={goldenSummary.learnedCount}
-        onClose={() => setIsGmailModalOpen(false)}
-        onSaveConfig={handleSaveGmailConfig}
-        onPushNow={handlePushToCloud}
-        onPullNow={handlePullFromCloud}
-        onSendTestEmail={handleSendTestEmail}
-      />
-
-      <FsrsSettingsModal
-        isOpen={isFsrsModalOpen}
-        settings={fsrsSettings}
-        onClose={() => setIsFsrsModalOpen(false)}
-        onUpdateSettings={updateFsrsSettings}
-      />
-
-      <LeechClinicModal
-        isOpen={isLeechModalOpen}
-        leechCards={leechCards}
-        allVocab={allVocab}
-        fsrsMap={fsrsMap}
-        studyPrefs={studyPrefs}
-        onClose={() => setIsLeechModalOpen(false)}
-        onSplitCard={handleSplitLeechCard}
-        onSetStageOverride={handleSetStageOverride}
-        onSaveMnemonicNote={handleSaveMnemonicNote}
-      />
-
-      <DataSovereigntyModal
-        isOpen={isDataModalOpen}
-        totalCards={allVocab.length}
-        learnedCount={goldenSummary.learnedCount}
-        pendingOutboxCount={pendingOutboxCount}
-        onClose={() => setIsDataModalOpen(false)}
-        onExportJson={handleExportBackup}
-        onExportCsv={handleExportCsv}
-        onExportMarkdown={handleExportMarkdown}
-        onImportFile={handleImportSovereignFile}
-      />
-
-      <LiteReader
-        isOpen={isLiteReaderOpen}
-        allVocab={allVocab}
-        fsrsMap={fsrsMap}
-        recognitionLexicon={RECOGNITION_LEXICON}
-        onClose={() => setIsLiteReaderOpen(false)}
-        onSaveMinedWord={handleSaveMinedWord}
-      />
-
-      <AiPracticeModal
-        isOpen={isAiPracticeOpen}
-        targetWords={aiTargetWords}
-        contextPool={contextPool}
-        onClose={() => setIsAiPracticeOpen(false)}
-      />
-
-      {isNoteModalOpen && activeCard ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Ghi chú cho từ ${activeCard.word}`}
-          className="animate-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4 backdrop-blur-sm"
-          onClick={() => setIsNoteModalOpen(false)}
-        >
-          <div
-            data-testid="quick-note-modal"
-            onClick={(e) => e.stopPropagation()}
-            className="animate-modal-panel surface-card w-full max-w-md rounded-2xl border border-line bg-surface p-5 text-ink sm:p-6"
-          >
-            <h2 className="text-sm font-semibold text-ink">
-              Ghi chú nhanh ·{' '}
-              <span className="font-mono">{activeCard.word}</span>
-            </h2>
-            <p className="mt-0.5 text-xs text-muted">{activeCard.meaning_vi}</p>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                handleSaveMnemonicNote(activeCard.id, noteDraft.trim());
-                setIsNoteModalOpen(false);
-              }}
-              className="mt-3 space-y-3"
-            >
-              <textarea
-                aria-label="Nội dung ghi chú thẻ"
-                rows={3}
-                autoFocus
-                placeholder="Nhập mẹo nhớ, ngữ cảnh hoặc lưu ý cá nhân..."
-                value={noteDraft}
-                onChange={(e) => setNoteDraft(e.target.value)}
-                className="w-full rounded-xl border border-border-ui bg-bg p-3 text-xs text-ink placeholder:text-muted transition-colors focus:border-accent"
-              />
-              <div className="flex items-center justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsNoteModalOpen(false)}
-                  className="inline-flex h-9 cursor-pointer items-center rounded-xl border border-border-ui bg-bg px-3.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
-                >
-                  Hủy (Esc)
-                </button>
-                <button
-                  type="submit"
-                  className="inline-flex h-9 cursor-pointer items-center rounded-xl border border-accent bg-accent px-4 text-xs font-semibold text-accent-ink transition-opacity duration-150 hover:opacity-95"
-                >
-                  Lưu ghi chú
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      ) : null}
-
-      {activeTab === 'study' && activeCard ? <ShortcutFooter /> : null}
-    </div>
+        {activeTab === 'study' && activeCard ? <ShortcutFooter /> : null}
+      </div>
+    </MotionConfig>
   );
 }

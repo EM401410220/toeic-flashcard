@@ -137,7 +137,7 @@ function DraggableTopCard({
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
       whileDrag={prefersReducedMotion ? undefined : { scale: 1.015 }}
-      style={{ x, rotate }}
+      style={{ x, rotate, willChange: 'transform' }}
       initial={
         prefersReducedMotion
           ? { opacity: 1 }
@@ -151,10 +151,10 @@ function DraggableTopCard({
               x: exitX,
               rotate: exitRotate,
               opacity: 0,
-              transition: { duration: 0.24, ease: 'easeOut' },
+              transition: { duration: 0.2, ease: 'easeOut' },
             }
       }
-      transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
       className="relative z-20 w-full touch-pan-y"
     >
       {/* Swipe Right Stamp: ĐÃ THUỘC */}
