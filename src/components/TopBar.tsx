@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   BarChart3,
   ChevronDown,
@@ -92,7 +93,31 @@ export function TopBar({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const hideTimerRef = useRef<number | null>(null);
+  const speakPulseTimerRef = useRef<number | null>(null);
   const [isVisible, setIsVisible] = useState<boolean>(false);
+  const [speakPulse, setSpeakPulse] = useState<boolean>(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  const pillSpring = prefersReducedMotion
+    ? { duration: 0.01 }
+    : { type: 'spring' as const, stiffness: 420, damping: 34 };
+
+  const triggerSpeak = () => {
+    if (!onSpeakCurrent) {
+      return;
+    }
+    onSpeakCurrent();
+    setSpeakPulse(false);
+    if (speakPulseTimerRef.current !== null) {
+      window.clearTimeout(speakPulseTimerRef.current);
+    }
+    window.requestAnimationFrame(() => {
+      setSpeakPulse(true);
+      speakPulseTimerRef.current = window.setTimeout(() => {
+        setSpeakPulse(false);
+      }, 420);
+    });
+  };
 
   const clearHideTimer = useCallback(() => {
     if (hideTimerRef.current !== null) {
@@ -131,6 +156,9 @@ export function TopBar({
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
       clearHideTimer();
+      if (speakPulseTimerRef.current !== null) {
+        window.clearTimeout(speakPulseTimerRef.current);
+      }
     };
   }, [revealBar, clearHideTimer]);
 
@@ -156,7 +184,7 @@ export function TopBar({
         >
           <span
             aria-hidden="true"
-            className="h-2 w-16 rounded-full bg-accent-mid/65 transition-colors hover:bg-accent-mid/90"
+            className="h-2 w-16 rounded-full bg-accent-mid/65 transition-all duration-200 hover:w-20 hover:bg-accent-mid/90"
           />
         </button>
       </div>
@@ -169,7 +197,7 @@ export function TopBar({
         onMouseLeave={() => scheduleHideBar(650)}
         onFocus={revealBar}
         onBlur={() => scheduleHideBar(300)}
-        className={`fixed inset-x-0 top-0 z-40 w-full border-b border-line bg-bg/95 backdrop-blur-md transition-all duration-200 ease-out ${
+        className={`fixed inset-x-0 top-0 z-40 w-full border-b border-line bg-bg/95 backdrop-blur-md transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isVisible
             ? 'translate-y-0 opacity-100 shadow-sm'
             : '-translate-y-full pointer-events-none opacity-0'
@@ -188,18 +216,26 @@ export function TopBar({
                 role="tab"
                 aria-selected={activeTab === 'study'}
                 onClick={() => onTabChange('study')}
-                className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-2 font-medium transition-colors duration-150 sm:h-8 sm:px-3 ${
+                className={`relative inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-2 font-medium transition-colors duration-150 sm:h-8 sm:px-3 ${
                   activeTab === 'study'
-                    ? 'bg-accent text-accent-ink shadow-sm'
+                    ? 'text-accent-ink'
                     : 'text-muted hover:bg-surface-alt/60 hover:text-ink'
                 }`}
               >
+                {activeTab === 'study' ? (
+                  <motion.span
+                    layoutId="topbar-active-tab"
+                    transition={pillSpring}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-lg bg-accent shadow-sm"
+                  />
+                ) : null}
                 <Layers
-                  className="hidden h-3.5 w-3.5 sm:inline-block"
+                  className="relative z-10 hidden h-3.5 w-3.5 sm:inline-block"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
-                <span>Học thẻ</span>
+                <span className="relative z-10">Học thẻ</span>
               </button>
 
               <button
@@ -207,22 +243,30 @@ export function TopBar({
                 role="tab"
                 aria-selected={activeTab === 'dashboard'}
                 onClick={() => onTabChange('dashboard')}
-                className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-lg px-2 font-medium transition-colors duration-150 sm:h-8 sm:gap-1.5 sm:px-3 ${
+                className={`relative inline-flex h-7 cursor-pointer items-center gap-1 rounded-lg px-2 font-medium transition-colors duration-150 sm:h-8 sm:gap-1.5 sm:px-3 ${
                   activeTab === 'dashboard'
-                    ? 'bg-accent text-accent-ink shadow-sm'
+                    ? 'text-accent-ink'
                     : 'text-muted hover:bg-surface-alt/60 hover:text-ink'
                 }`}
               >
+                {activeTab === 'dashboard' ? (
+                  <motion.span
+                    layoutId="topbar-active-tab"
+                    transition={pillSpring}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-lg bg-accent shadow-sm"
+                  />
+                ) : null}
                 <BarChart3
-                  className="hidden h-3.5 w-3.5 sm:inline-block"
+                  className="relative z-10 hidden h-3.5 w-3.5 sm:inline-block"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
-                <span>Sổ tay</span>
+                <span className="relative z-10">Sổ tay</span>
                 {goldenDueCount > 0 ? (
                   <span
                     data-testid="nav-due-badge"
-                    className="rounded-full border border-warn/35 bg-warn-bg px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-warn tabular-nums"
+                    className="relative z-10 rounded-full border border-warn/35 bg-warn-bg px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none text-warn tabular-nums"
                   >
                     {goldenDueCount > 999 ? '999+' : goldenDueCount}
                   </span>
@@ -266,13 +310,15 @@ export function TopBar({
               >
                 {theme === 'dark' ? (
                   <Sun
-                    className="h-4 w-4"
+                    key="sun"
+                    className="animate-icon-spin-in h-4 w-4"
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
                 ) : (
                   <Moon
-                    className="h-4 w-4"
+                    key="moon"
+                    className="animate-icon-spin-in h-4 w-4"
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
@@ -388,30 +434,46 @@ export function TopBar({
                     type="button"
                     aria-pressed={studyMode === 'due'}
                     onClick={() => onStudyModeChange('due')}
-                    className={`h-8 cursor-pointer rounded-lg px-3 font-medium transition-colors duration-150 ${
+                    className={`relative h-8 cursor-pointer rounded-lg px-3 font-medium transition-colors duration-150 ${
                       studyMode === 'due'
-                        ? 'bg-accent text-accent-ink shadow-sm'
+                        ? 'text-accent-ink'
                         : 'text-muted hover:bg-surface-alt/60 hover:text-ink'
                     }`}
                   >
-                    Đến hạn
+                    {studyMode === 'due' ? (
+                      <motion.span
+                        layoutId="topbar-study-mode"
+                        transition={pillSpring}
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-lg bg-accent shadow-sm"
+                      />
+                    ) : null}
+                    <span className="relative z-10">Đến hạn</span>
                   </button>
                   <button
                     type="button"
                     aria-pressed={studyMode === 'shuffle'}
                     onClick={() => onStudyModeChange('shuffle')}
-                    className={`inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg px-3 font-medium transition-colors duration-150 ${
+                    className={`relative inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg px-3 font-medium transition-colors duration-150 ${
                       studyMode === 'shuffle'
-                        ? 'bg-accent text-accent-ink shadow-sm'
+                        ? 'text-accent-ink'
                         : 'text-muted hover:bg-surface-alt/60 hover:text-ink'
                     }`}
                   >
+                    {studyMode === 'shuffle' ? (
+                      <motion.span
+                        layoutId="topbar-study-mode"
+                        transition={pillSpring}
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-lg bg-accent shadow-sm"
+                      />
+                    ) : null}
                     <Shuffle
-                      className="h-3 w-3"
+                      className="relative z-10 h-3 w-3"
                       strokeWidth={1.75}
                       aria-hidden="true"
                     />
-                    <span>Lộn xộn</span>
+                    <span className="relative z-10">Lộn xộn</span>
                   </button>
                 </div>
 
@@ -433,11 +495,11 @@ export function TopBar({
                 disabled={!canSpeak}
                 aria-label="Phát âm từ vựng"
                 title="Đọc phát âm (R)"
-                onClick={onSpeakCurrent}
+                onClick={triggerSpeak}
                 className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-border-ui bg-surface px-3.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Volume2
-                  className="h-3.5 w-3.5"
+                  className={`h-3.5 w-3.5 ${speakPulse ? 'animate-speak-wave text-accent' : ''}`}
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />

@@ -76,7 +76,7 @@ export function DataSovereigntyModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-scrim p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
+      className="animate-modal-backdrop fixed inset-0 z-50 flex items-end justify-center bg-scrim p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           onClose();
@@ -88,7 +88,7 @@ export function DataSovereigntyModal({
         aria-modal="true"
         aria-label="Chủ quyền dữ liệu — Xuất và Nhập"
         data-testid="data-sovereignty-modal"
-        className="surface-card max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-line bg-surface p-5 text-ink sm:rounded-2xl sm:p-6"
+        className="animate-modal-panel surface-card max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-line bg-surface p-5 text-ink sm:rounded-2xl sm:p-6"
       >
         <div className="flex items-start justify-between gap-3 border-b border-line pb-4">
           <div className="space-y-1">

@@ -65,6 +65,8 @@ export function Flashcard({
   const [stage4Input, setStage4Input] = useState<string>('');
   const [stage4Skipped, setStage4Skipped] = useState<boolean>(false);
   const [stage4Saved, setStage4Saved] = useState<boolean>(false);
+  const [exampleSpeakPulse, setExampleSpeakPulse] = useState<boolean>(false);
+  const speakTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     setShowExampleVi(false);
@@ -75,7 +77,16 @@ export function Flashcard({
     setStage4Input('');
     setStage4Skipped(false);
     setStage4Saved(false);
+    setExampleSpeakPulse(false);
   }, [card.id, activeStage, deckGoal]);
+
+  useEffect(() => {
+    return () => {
+      if (speakTimerRef.current !== null) {
+        window.clearTimeout(speakTimerRef.current);
+      }
+    };
+  }, []);
 
   const activeExample = contextSentence?.trim() || card.example_en;
   const modelSegments = splitTextByHighlightPhrase(
@@ -173,10 +184,11 @@ export function Flashcard({
         onPointerUp={handlePointerUp}
         onClick={handleCardClick}
         animate={{ rotateY: isFlipped ? 180 : 0 }}
+        whileTap={prefersReducedMotion ? undefined : { scale: 0.992 }}
         transition={
           prefersReducedMotion
             ? { duration: 0.01 }
-            : { type: 'spring', stiffness: 260, damping: 24, mass: 0.9 }
+            : { type: 'spring', stiffness: 240, damping: 24, mass: 0.88 }
         }
         style={{ transformStyle: 'preserve-3d' }}
         className="relative grid min-h-[380px] w-full cursor-pointer grid-cols-1 sm:min-h-[430px]"
@@ -313,8 +325,13 @@ export function Flashcard({
 
             {typingEval ? (
               <div
+                key={`${card.id}-${typingEval.distance}-${answerInput}`}
                 data-testid="typing-eval-result"
-                className="space-y-1 text-xs"
+                className={`space-y-1 text-xs ${
+                  typingEval.accepted
+                    ? 'animate-soft-reveal'
+                    : 'animate-gentle-shake'
+                }`}
               >
                 <p
                   className={`font-medium ${
@@ -492,7 +509,7 @@ export function Flashcard({
               {showExampleVi ? (
                 <p
                   data-testid="card-example-vi"
-                  className="max-w-lg text-balance text-xs leading-relaxed text-muted sm:text-sm"
+                  className="animate-soft-reveal max-w-lg text-balance text-xs leading-relaxed text-muted sm:text-sm"
                 >
                   {card.example_vi}
                 </p>
@@ -507,11 +524,21 @@ export function Flashcard({
                   onClick={(e) => {
                     e.stopPropagation();
                     onSpeakText(activeExample);
+                    setExampleSpeakPulse(false);
+                    if (speakTimerRef.current !== null) {
+                      window.clearTimeout(speakTimerRef.current);
+                    }
+                    window.requestAnimationFrame(() => {
+                      setExampleSpeakPulse(true);
+                      speakTimerRef.current = window.setTimeout(() => {
+                        setExampleSpeakPulse(false);
+                      }, 420);
+                    });
                   }}
                   className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-muted transition-colors duration-150 hover:bg-surface-alt hover:text-ink"
                 >
                   <Volume2
-                    className="h-3.5 w-3.5"
+                    className={`h-3.5 w-3.5 ${exampleSpeakPulse ? 'animate-speak-wave text-accent' : ''}`}
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
@@ -577,7 +604,7 @@ export function Flashcard({
                   data-testid="lexical-profile-drawer"
                   onPointerDown={stopBubble}
                   onClick={stopBubble}
-                  className="mt-1.5 w-full max-w-lg space-y-1 border-t border-line/70 pt-2.5 text-left text-xs text-muted"
+                  className="animate-soft-reveal mt-1.5 w-full max-w-lg space-y-1 border-t border-line/70 pt-2.5 text-left text-xs text-muted"
                 >
                   {card.word_forms?.length ? (
                     <p>

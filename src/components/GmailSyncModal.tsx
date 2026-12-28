@@ -211,13 +211,13 @@ export function GmailSyncModal({
           onClose();
         }
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-3 backdrop-blur-[2px] sm:p-4"
+      className="animate-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-scrim p-3 backdrop-blur-[2px] sm:p-4"
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="gmail-sync-modal-title"
-        className="surface-card max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-line bg-bg p-5 text-ink shadow-xl sm:p-6"
+        className="animate-modal-panel surface-card max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-line bg-bg p-5 text-ink shadow-xl sm:p-6"
       >
         {/* Modal Header */}
         <div className="flex items-start justify-between gap-3">

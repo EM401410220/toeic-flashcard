@@ -427,7 +427,12 @@ export function GoldenTimeDashboard({
                     transition={
                       prefersReducedMotion
                         ? { duration: 0 }
-                        : { type: 'spring', stiffness: 260, damping: 24 }
+                        : {
+                            type: 'spring',
+                            stiffness: 260,
+                            damping: 24,
+                            delay: (lvl - 1) * 0.045,
+                          }
                     }
                     className={`w-full rounded-lg ${meta.barClass}`}
                   />
@@ -538,7 +543,10 @@ export function GoldenTimeDashboard({
 
       {/* Tier 2 Power Workspace (Progressive Disclosure, persisted via tier2Open) */}
       {isTier2Open ? (
-        <div data-testid="tier2-workspace" className="space-y-4">
+        <div
+          data-testid="tier2-workspace"
+          className="animate-soft-reveal space-y-4"
+        >
           {onOpenFsrsSettings ||
           onChangeDeckGoal ||
           onStartFluencySprint ||

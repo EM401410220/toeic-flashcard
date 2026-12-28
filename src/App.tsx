@@ -2000,7 +2000,7 @@ export default function App() {
         {statusNotice ? (
           <div
             role="status"
-            className="mb-4 flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-2.5 text-xs text-ink"
+            className="animate-soft-reveal mb-4 flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-2.5 text-xs text-ink"
           >
             <span>{statusNotice}</span>
             <button
@@ -2044,7 +2044,7 @@ export default function App() {
         {activeTab === 'study' && commuteState.active ? (
           <div
             data-testid="commute-mode-bar"
-            className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-4 py-2.5 text-xs"
+            className="animate-soft-reveal mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-4 py-2.5 text-xs"
           >
             <span className="font-mono font-medium text-ink tabular-nums">
               {commuteState.phase === 'countdown'
@@ -2090,102 +2090,108 @@ export default function App() {
         ) : null}
 
         {activeTab === 'dashboard' ? (
-          <GoldenTimeDashboard
-            srsMap={srsMap}
-            now={now}
-            gmailConfig={gmailConfig}
-            isSyncing={isSyncing}
-            fsrsMap={fsrsMap}
-            fsrsSettings={fsrsSettings}
-            allVocab={allVocab}
-            reviewLogs={reviewLogs}
-            tier2Open={Boolean(studyPrefs.tier2Open)}
-            dailyMicroFloorTarget={studyPrefs.dailyMicroFloorTarget ?? 5}
-            bedtimeReminderEnabled={Boolean(studyPrefs.bedtimeReminderEnabled)}
-            bedtimeReminderTime={studyPrefs.bedtimeReminderTime ?? '22:00'}
-            deckGoal={studyPrefs.deckGoal}
-            fluencyEligibleCount={fluencyQueue.length}
-            contrastPairCount={contrastPairs.length}
-            leechCount={leechCards.length}
-            onStartGoldenReview={handleStartGoldenReview}
-            onStartDailySession={handleStartDailySession}
-            onStartFreePractice={handleStartFreePractice}
-            onTriggerDemoFastForward={handleTriggerDemoFastForward}
-            onOpenGmailModal={() => setIsGmailModalOpen(true)}
-            onQuickSyncNow={() => {
-              void handlePushToCloud(gmailConfig).catch((err) => {
-                setStatusNotice(
-                  err instanceof Error
-                    ? err.message
-                    : 'Đồng bộ Gmail thất bại.',
-                );
-              });
-            }}
-            onOpenDataSovereignty={() => setIsDataModalOpen(true)}
-            onOpenLiteReader={() => setIsLiteReaderOpen(true)}
-            onOpenAiPractice={() => setIsAiPracticeOpen(true)}
-            onOpenFsrsSettings={() => setIsFsrsModalOpen(true)}
-            onToggleBacklogRescue={handleToggleBacklogRescue}
-            onStartBacklogRescue={handleStartBacklogRescue}
-            onChangeDeckGoal={handleChangeDeckGoal}
-            onStartFluencySprint={handleStartFluencySprint}
-            onStartContrastDrill={handleStartContrastDrill}
-            onOpenLeechClinic={() => setIsLeechModalOpen(true)}
-            onToggleTier2={() =>
-              updateStudyPrefs((prev) => ({
-                ...prev,
-                tier2Open: !prev.tier2Open,
-              }))
-            }
-            onChangeMicroFloorTarget={(target) =>
-              updateStudyPrefs((prev) => ({
-                ...prev,
-                dailyMicroFloorTarget: Math.min(10, Math.max(5, target)),
-              }))
-            }
-            onToggleBedtimeReminder={(enabled) =>
-              updateStudyPrefs((prev) => ({
-                ...prev,
-                bedtimeReminderEnabled: enabled,
-              }))
-            }
-            onChangeBedtimeReminderTime={(time) =>
-              updateStudyPrefs((prev) => ({
-                ...prev,
-                bedtimeReminderTime: time,
-              }))
-            }
-            onQuickAddWord={handleQuickAddWord}
-            onBulkAddTag={handleBulkAddTag}
-            onBulkSuspend={handleBulkSuspend}
-            onBulkResetFsrs={handleBulkResetFsrs}
-          />
+          <div key="tab-dashboard" className="animate-soft-reveal w-full">
+            <GoldenTimeDashboard
+              srsMap={srsMap}
+              now={now}
+              gmailConfig={gmailConfig}
+              isSyncing={isSyncing}
+              fsrsMap={fsrsMap}
+              fsrsSettings={fsrsSettings}
+              allVocab={allVocab}
+              reviewLogs={reviewLogs}
+              tier2Open={Boolean(studyPrefs.tier2Open)}
+              dailyMicroFloorTarget={studyPrefs.dailyMicroFloorTarget ?? 5}
+              bedtimeReminderEnabled={Boolean(
+                studyPrefs.bedtimeReminderEnabled,
+              )}
+              bedtimeReminderTime={studyPrefs.bedtimeReminderTime ?? '22:00'}
+              deckGoal={studyPrefs.deckGoal}
+              fluencyEligibleCount={fluencyQueue.length}
+              contrastPairCount={contrastPairs.length}
+              leechCount={leechCards.length}
+              onStartGoldenReview={handleStartGoldenReview}
+              onStartDailySession={handleStartDailySession}
+              onStartFreePractice={handleStartFreePractice}
+              onTriggerDemoFastForward={handleTriggerDemoFastForward}
+              onOpenGmailModal={() => setIsGmailModalOpen(true)}
+              onQuickSyncNow={() => {
+                void handlePushToCloud(gmailConfig).catch((err) => {
+                  setStatusNotice(
+                    err instanceof Error
+                      ? err.message
+                      : 'Đồng bộ Gmail thất bại.',
+                  );
+                });
+              }}
+              onOpenDataSovereignty={() => setIsDataModalOpen(true)}
+              onOpenLiteReader={() => setIsLiteReaderOpen(true)}
+              onOpenAiPractice={() => setIsAiPracticeOpen(true)}
+              onOpenFsrsSettings={() => setIsFsrsModalOpen(true)}
+              onToggleBacklogRescue={handleToggleBacklogRescue}
+              onStartBacklogRescue={handleStartBacklogRescue}
+              onChangeDeckGoal={handleChangeDeckGoal}
+              onStartFluencySprint={handleStartFluencySprint}
+              onStartContrastDrill={handleStartContrastDrill}
+              onOpenLeechClinic={() => setIsLeechModalOpen(true)}
+              onToggleTier2={() =>
+                updateStudyPrefs((prev) => ({
+                  ...prev,
+                  tier2Open: !prev.tier2Open,
+                }))
+              }
+              onChangeMicroFloorTarget={(target) =>
+                updateStudyPrefs((prev) => ({
+                  ...prev,
+                  dailyMicroFloorTarget: Math.min(10, Math.max(5, target)),
+                }))
+              }
+              onToggleBedtimeReminder={(enabled) =>
+                updateStudyPrefs((prev) => ({
+                  ...prev,
+                  bedtimeReminderEnabled: enabled,
+                }))
+              }
+              onChangeBedtimeReminderTime={(time) =>
+                updateStudyPrefs((prev) => ({
+                  ...prev,
+                  bedtimeReminderTime: time,
+                }))
+              }
+              onQuickAddWord={handleQuickAddWord}
+              onBulkAddTag={handleBulkAddTag}
+              onBulkSuspend={handleBulkSuspend}
+              onBulkResetFsrs={handleBulkResetFsrs}
+            />
+          </div>
         ) : activeCard ? (
-          <FlashcardDeck
-            cards={sessionQueue}
-            currentIndex={safeIndex}
-            isFlipped={isFlipped}
-            settings={settings}
-            ratingMode={fsrsSettings.ratingMode}
-            studyPrefs={studyPrefs}
-            fsrsMap={fsrsMap}
-            contextPool={contextPool}
-            onSaveStage4Sentence={handleSaveStage4Sentence}
-            onFlip={handleFlipCard}
-            onSwipeResult={handleSwipeResult}
-            onRateFsrs={handleRateFsrs}
-            onSpeakText={handleSpeakText}
-            onToggleAccent={() =>
-              updateSettings({
-                accent: settings.accent === 'en-US' ? 'en-GB' : 'en-US',
-              })
-            }
-            onToggleAutoSpeak={() =>
-              updateSettings({ autoSpeak: !settings.autoSpeak })
-            }
-          />
+          <div key="tab-study" className="animate-soft-reveal w-full">
+            <FlashcardDeck
+              cards={sessionQueue}
+              currentIndex={safeIndex}
+              isFlipped={isFlipped}
+              settings={settings}
+              ratingMode={fsrsSettings.ratingMode}
+              studyPrefs={studyPrefs}
+              fsrsMap={fsrsMap}
+              contextPool={contextPool}
+              onSaveStage4Sentence={handleSaveStage4Sentence}
+              onFlip={handleFlipCard}
+              onSwipeResult={handleSwipeResult}
+              onRateFsrs={handleRateFsrs}
+              onSpeakText={handleSpeakText}
+              onToggleAccent={() =>
+                updateSettings({
+                  accent: settings.accent === 'en-US' ? 'en-GB' : 'en-US',
+                })
+              }
+              onToggleAutoSpeak={() =>
+                updateSettings({ autoSpeak: !settings.autoSpeak })
+              }
+            />
+          </div>
         ) : (
-          <section className="surface-card rounded-2xl border border-line bg-surface p-7 text-center sm:p-8">
+          <section className="animate-soft-reveal surface-card rounded-2xl border border-line bg-surface p-7 text-center sm:p-8">
             <p className="text-base font-semibold text-ink">
               Bạn đã hoàn thành phiên học hiện tại!
             </p>
@@ -2278,13 +2284,13 @@ export default function App() {
           role="dialog"
           aria-modal="true"
           aria-label={`Ghi chú cho từ ${activeCard.word}`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4 backdrop-blur-sm"
+          className="animate-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4 backdrop-blur-sm"
           onClick={() => setIsNoteModalOpen(false)}
         >
           <div
             data-testid="quick-note-modal"
             onClick={(e) => e.stopPropagation()}
-            className="surface-card w-full max-w-md rounded-2xl border border-line bg-surface p-5 text-ink sm:p-6"
+            className="animate-modal-panel surface-card w-full max-w-md rounded-2xl border border-line bg-surface p-5 text-ink sm:p-6"
           >
             <h2 className="text-sm font-semibold text-ink">
               Ghi chú nhanh ·{' '}

@@ -78,7 +78,7 @@ export function FsrsSettingsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-scrim p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
+      className="animate-modal-backdrop fixed inset-0 z-50 flex items-end justify-center bg-scrim p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           onClose();
@@ -90,7 +90,7 @@ export function FsrsSettingsModal({
         aria-modal="true"
         aria-labelledby="fsrs-settings-title"
         data-testid="fsrs-settings-modal"
-        className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-line bg-bg p-5 text-ink shadow-xl sm:rounded-2xl sm:p-6"
+        className="animate-modal-panel max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-line bg-bg p-5 text-ink shadow-xl sm:rounded-2xl sm:p-6"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-line pb-4">

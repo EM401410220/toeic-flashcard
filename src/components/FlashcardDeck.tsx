@@ -98,7 +98,9 @@ function DraggableTopCard({
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-240, 0, 240], [-14, 0, 14]);
   const rememberedOpacity = useTransform(x, [25, SWIPE_THRESHOLD], [0, 1]);
+  const rememberedScale = useTransform(x, [25, SWIPE_THRESHOLD], [0.88, 1]);
   const forgotOpacity = useTransform(x, [-SWIPE_THRESHOLD, -25], [1, 0]);
+  const forgotScale = useTransform(x, [-SWIPE_THRESHOLD, -25], [1, 0.88]);
   const isDraggingRef = useRef<boolean>(false);
 
   const handleDragStart = () => {
@@ -134,6 +136,7 @@ function DraggableTopCard({
       dragTransition={{ bounceStiffness: 320, bounceDamping: 26 }}
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
+      whileDrag={prefersReducedMotion ? undefined : { scale: 1.015 }}
       style={{ x, rotate }}
       initial={
         prefersReducedMotion
@@ -158,7 +161,7 @@ function DraggableTopCard({
       <motion.div
         aria-hidden="true"
         data-testid="stamp-remembered"
-        style={{ opacity: rememberedOpacity }}
+        style={{ opacity: rememberedOpacity, scale: rememberedScale }}
         className="pointer-events-none absolute left-5 top-5 z-30 -rotate-12 rounded-lg border-2 border-success bg-bg/95 px-3 py-1 font-mono text-sm font-bold tracking-wider text-success shadow-sm"
       >
         ĐÃ THUỘC
@@ -168,7 +171,7 @@ function DraggableTopCard({
       <motion.div
         aria-hidden="true"
         data-testid="stamp-forgot"
-        style={{ opacity: forgotOpacity }}
+        style={{ opacity: forgotOpacity, scale: forgotScale }}
         className="pointer-events-none absolute right-5 top-5 z-30 rotate-12 rounded-lg border-2 border-danger bg-bg/95 px-3 py-1 font-mono text-sm font-bold tracking-wider text-danger shadow-sm"
       >
         CHƯA THUỘC
@@ -371,7 +374,7 @@ export function FlashcardDeck({
             type="button"
             data-testid="btn-rate-1"
             onClick={() => commitRating(1)}
-            className="flex min-h-[56px] cursor-pointer flex-col items-center justify-center rounded-xl border border-border-ui bg-surface px-3 py-2 text-center text-ink transition-colors duration-150 hover:border-danger hover:bg-danger-bg hover:text-danger"
+            className="flex min-h-[56px] cursor-pointer flex-col items-center justify-center rounded-xl border border-border-ui bg-surface px-3 py-2 text-center text-ink transition-all duration-150 hover:-translate-y-0.5 hover:border-danger hover:bg-danger-bg hover:text-danger hover:shadow-sm"
           >
             <div className="flex items-center gap-1.5 text-sm font-semibold">
               <kbd className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[10px] text-muted">
@@ -388,7 +391,7 @@ export function FlashcardDeck({
             type="button"
             data-testid="btn-rate-2"
             onClick={() => commitRating(2)}
-            className="flex min-h-[56px] cursor-pointer flex-col items-center justify-center rounded-xl border border-border-ui bg-surface px-3 py-2 text-center text-ink transition-colors duration-150 hover:border-warn hover:bg-warn-bg hover:text-warn"
+            className="flex min-h-[56px] cursor-pointer flex-col items-center justify-center rounded-xl border border-border-ui bg-surface px-3 py-2 text-center text-ink transition-all duration-150 hover:-translate-y-0.5 hover:border-warn hover:bg-warn-bg hover:text-warn hover:shadow-sm"
           >
             <div className="flex items-center gap-1.5 text-sm font-semibold">
               <kbd className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[10px] text-muted">
@@ -405,7 +408,7 @@ export function FlashcardDeck({
             type="button"
             data-testid="btn-rate-3"
             onClick={() => commitRating(3)}
-            className="flex min-h-[56px] cursor-pointer flex-col items-center justify-center rounded-xl border border-border-ui bg-surface px-3 py-2 text-center text-ink transition-colors duration-150 hover:border-success hover:bg-success-bg hover:text-success"
+            className="flex min-h-[56px] cursor-pointer flex-col items-center justify-center rounded-xl border border-border-ui bg-surface px-3 py-2 text-center text-ink transition-all duration-150 hover:-translate-y-0.5 hover:border-success hover:bg-success-bg hover:text-success hover:shadow-sm"
           >
             <div className="flex items-center gap-1.5 text-sm font-semibold">
               <kbd className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[10px] text-muted">
@@ -422,7 +425,7 @@ export function FlashcardDeck({
             type="button"
             data-testid="btn-rate-4"
             onClick={() => commitRating(4)}
-            className="flex min-h-[56px] cursor-pointer flex-col items-center justify-center rounded-xl border border-border-ui bg-surface px-3 py-2 text-center text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt hover:text-accent"
+            className="flex min-h-[56px] cursor-pointer flex-col items-center justify-center rounded-xl border border-border-ui bg-surface px-3 py-2 text-center text-ink transition-all duration-150 hover:-translate-y-0.5 hover:border-accent hover:bg-surface-alt hover:text-accent hover:shadow-sm"
           >
             <div className="flex items-center gap-1.5 text-sm font-semibold">
               <kbd className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[10px] text-muted">
@@ -441,7 +444,7 @@ export function FlashcardDeck({
             type="button"
             data-testid="btn-forgot"
             onClick={() => commitSwipe('forgot')}
-            className="flex min-h-[50px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface/90 px-4 py-3 text-sm font-medium text-ink shadow-sm transition-all duration-150 hover:border-danger/60 hover:bg-danger-bg hover:text-danger"
+            className="flex min-h-[50px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface/90 px-4 py-3 text-sm font-medium text-ink shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-danger/60 hover:bg-danger-bg hover:text-danger hover:shadow-md"
           >
             <ArrowLeft
               className="h-4 w-4"
@@ -455,7 +458,7 @@ export function FlashcardDeck({
             type="button"
             data-testid="btn-remembered"
             onClick={() => commitSwipe('remembered')}
-            className="flex min-h-[50px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-accent bg-accent px-4 py-3 text-sm font-semibold text-accent-ink shadow-sm transition-all duration-150 hover:bg-accent-mid hover:border-accent-mid"
+            className="flex min-h-[50px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-accent bg-accent px-4 py-3 text-sm font-semibold text-accent-ink shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-accent-mid hover:bg-accent-mid hover:shadow-md"
           >
             <span>Đã thuộc</span>
             <ArrowRight
