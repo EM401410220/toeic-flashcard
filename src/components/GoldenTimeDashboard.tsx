@@ -7,6 +7,7 @@ import {
   CloudUpload,
   Database,
   FastForward,
+  Gamepad2,
   GitCompare,
   Layers,
   Mail,
@@ -69,6 +70,7 @@ interface GoldenTimeDashboardProps {
   onOpenDataSovereignty?: () => void;
   onOpenLiteReader?: () => void;
   onOpenAiPractice?: () => void;
+  onOpenReviewGames?: () => void;
   onOpenFsrsSettings?: () => void;
   onToggleBacklogRescue?: () => void;
   onStartBacklogRescue?: () => void;
@@ -116,6 +118,7 @@ export function GoldenTimeDashboard({
   onOpenDataSovereignty,
   onOpenLiteReader,
   onOpenAiPractice,
+  onOpenReviewGames,
   onOpenFsrsSettings,
   onToggleBacklogRescue,
   onStartBacklogRescue,
@@ -283,8 +286,23 @@ export function GoldenTimeDashboard({
           </button>
         </div>
 
-        {onOpenLiteReader || onOpenAiPractice ? (
+        {onOpenReviewGames || onOpenLiteReader || onOpenAiPractice ? (
           <div className="flex flex-wrap items-center gap-2">
+            {onOpenReviewGames ? (
+              <button
+                type="button"
+                data-testid="open-review-games-btn"
+                onClick={onOpenReviewGames}
+                className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl border border-accent/60 bg-surface-alt/70 px-3.5 text-xs font-semibold text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
+              >
+                <Gamepad2
+                  className="h-3.5 w-3.5 text-accent"
+                  aria-hidden="true"
+                />
+                <span>Game ôn từ đã thuộc</span>
+              </button>
+            ) : null}
+
             {onOpenLiteReader ? (
               <button
                 type="button"
@@ -488,6 +506,20 @@ export function GoldenTimeDashboard({
               >
                 Luyện tập tự do
               </button>
+
+              {onOpenReviewGames ? (
+                <button
+                  type="button"
+                  onClick={onOpenReviewGames}
+                  className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-border-ui bg-bg px-5 py-2.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
+                >
+                  <Gamepad2
+                    className="h-4 w-4 text-accent"
+                    aria-hidden="true"
+                  />
+                  <span>Ôn bằng Mini-Game</span>
+                </button>
+              ) : null}
             </div>
           </div>
         ) : summary.learnedCount > 0 && summary.nextGoldenTimeAt !== null ? (
@@ -509,11 +541,21 @@ export function GoldenTimeDashboard({
               lúc nào.
             </p>
 
-            <div className="pt-1">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+              {onOpenReviewGames ? (
+                <button
+                  type="button"
+                  onClick={onOpenReviewGames}
+                  className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-accent bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition-opacity duration-150 hover:opacity-90"
+                >
+                  <Gamepad2 className="h-4 w-4" aria-hidden="true" />
+                  <span>Game ôn {summary.learnedCount} từ đã thuộc</span>
+                </button>
+              ) : null}
               <button
                 type="button"
                 onClick={onStartFreePractice}
-                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-opacity duration-150 hover:opacity-90"
+                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl border border-border-ui bg-bg px-5 py-2.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
               >
                 Luyện tập tự do
               </button>
@@ -528,11 +570,21 @@ export function GoldenTimeDashboard({
               Hãy vuốt thẻ ở tab Học thẻ để lưu từ vào 5 cấp độ trí nhớ và kích
               hoạt Thời điểm vàng.
             </p>
-            <div className="pt-1">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+              {onOpenReviewGames ? (
+                <button
+                  type="button"
+                  onClick={onOpenReviewGames}
+                  className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-accent bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition-opacity duration-150 hover:opacity-90"
+                >
+                  <Gamepad2 className="h-4 w-4" aria-hidden="true" />
+                  <span>Game ôn {summary.learnedCount} từ đã thuộc</span>
+                </button>
+              ) : null}
               <button
                 type="button"
                 onClick={onStartFreePractice}
-                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl border border-accent bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-opacity duration-150 hover:opacity-90"
+                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl border border-border-ui bg-bg px-5 py-2.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
               >
                 Luyện tập tự do
               </button>

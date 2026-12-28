@@ -11,6 +11,7 @@ import { GmailSyncModal } from './components/GmailSyncModal';
 import { GoldenTimeDashboard } from './components/GoldenTimeDashboard';
 import { LeechClinicModal } from './components/LeechClinicModal';
 import { LiteReader } from './components/LiteReader';
+import { ReviewGamesModal } from './components/ReviewGamesModal';
 import { ShortcutFooter } from './components/ShortcutFooter';
 import { TopBar } from './components/TopBar';
 import { shouldFireBedtimeReminder } from './lib/analytics/consistency';
@@ -75,6 +76,7 @@ import {
   FLUENCY_SPRINT_SECONDS,
   getLeechCards,
 } from './lib/study/fluencyAndLeech';
+import { getLearnedReviewPool } from './lib/study/reviewGames';
 import {
   TOEIC_TOPICS,
   type ActiveStage,
@@ -235,6 +237,7 @@ export default function App() {
   const [isDataModalOpen, setIsDataModalOpen] = useState<boolean>(false);
   const [isLiteReaderOpen, setIsLiteReaderOpen] = useState<boolean>(false);
   const [isAiPracticeOpen, setIsAiPracticeOpen] = useState<boolean>(false);
+  const [isReviewGamesOpen, setIsReviewGamesOpen] = useState<boolean>(false);
   const [isNoteModalOpen, setIsNoteModalOpen] = useState<boolean>(false);
   const [noteDraft, setNoteDraft] = useState<string>('');
   const [pendingOutboxCount, setPendingOutboxCount] = useState<number>(0);
@@ -392,6 +395,18 @@ export default function App() {
         ? buildFluencySprintQueue(allVocab, fsrsMap, reviewLogs)
         : [],
     [activeTab, allVocab, fsrsMap, reviewLogs],
+  );
+  const learnedReviewPool = useMemo(
+    () =>
+      isReviewGamesOpen ? getLearnedReviewPool(allVocab, srsMap, fsrsMap) : [],
+    [isReviewGamesOpen, allVocab, srsMap, fsrsMap],
+  );
+  const dueReviewPool = useMemo(
+    () =>
+      isReviewGamesOpen
+        ? getGoldenDueCardsOnly(allVocab, activeSrsMap, now)
+        : [],
+    [isReviewGamesOpen, allVocab, activeSrsMap, now],
   );
   const contrastPairs = useMemo(
     () =>
@@ -1912,6 +1927,7 @@ export default function App() {
       isDataModalOpen ||
       isLiteReaderOpen ||
       isAiPracticeOpen ||
+      isReviewGamesOpen ||
       isNoteModalOpen
     ) {
       return;
@@ -1976,9 +1992,47 @@ export default function App() {
     isDataModalOpen,
     isLiteReaderOpen,
     isAiPracticeOpen,
+    isReviewGamesOpen,
     isNoteModalOpen,
     studyPrefs.customNotes,
   ]);
+
+  const handleRecordGameResult = useCallback(
+    (card: VocabItem, passed: boolean) => {
+      const reviewNow = Date.now();
+      const existingFsrs = fsrsMap[card.id];
+      const existingLegacy = srsMap[card.id];
+      if (!existingFsrs && !existingLegacy) {
+        return;
+      }
+      const rating: FsrsRatingValue = passed ? 3 : 1;
+      const { record, log } = reviewWithFsrs({
+        cardId: card.id,
+        prevRecord: existingFsrs,
+        rating,
+        now: reviewNow,
+        settings: fsrsSettings,
+        allFsrsMap: fsrsMap,
+      });
+      const nextFsrsMap = { ...fsrsMap, [card.id]: record };
+      const nextSrsMap = {
+        ...srsMap,
+        [card.id]: syncFsrsToLegacySrs(record),
+      };
+      const nextLogs = appendReviewLog(log);
+
+      setFsrsMap(nextFsrsMap);
+      saveFsrsMap(nextFsrsMap);
+      void persistFsrsRecordToDb(record);
+      setSrsMap(nextSrsMap);
+      saveSrsMap(nextSrsMap);
+      setReviewLogs(nextLogs);
+      void persistReviewLogToDb(log);
+      setNow(reviewNow);
+      setDirtyRevision((rev) => rev + 1);
+    },
+    [fsrsMap, srsMap, fsrsSettings],
+  );
 
   return (
     <MotionConfig reducedMotion="user">
@@ -2166,6 +2220,7 @@ export default function App() {
                 onOpenDataSovereignty={() => setIsDataModalOpen(true)}
                 onOpenLiteReader={() => setIsLiteReaderOpen(true)}
                 onOpenAiPractice={() => setIsAiPracticeOpen(true)}
+                onOpenReviewGames={() => setIsReviewGamesOpen(true)}
                 onOpenFsrsSettings={() => setIsFsrsModalOpen(true)}
                 onToggleBacklogRescue={handleToggleBacklogRescue}
                 onStartBacklogRescue={handleStartBacklogRescue}
@@ -2316,6 +2371,16 @@ export default function App() {
           targetWords={aiTargetWords}
           contextPool={contextPool}
           onClose={() => setIsAiPracticeOpen(false)}
+        />
+
+        <ReviewGamesModal
+          isOpen={isReviewGamesOpen}
+          learnedCards={learnedReviewPool}
+          dueCards={dueReviewPool}
+          allVocab={allVocab}
+          onClose={() => setIsReviewGamesOpen(false)}
+          onSpeakText={handleSpeakText}
+          onRecordResult={handleRecordGameResult}
         />
 
         {isNoteModalOpen && activeCard ? (
