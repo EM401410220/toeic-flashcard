@@ -167,4 +167,26 @@ describe('TOEIC Flashcard Minimalist App (Phase 4)', () => {
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
     expect(screen.queryByText(/Ẩn ảnh|Hiện ảnh/i)).not.toBeInTheDocument();
   });
+
+  it('closes auto-hide TopBar when tapping outside or switching tabs', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const topBar = screen.getByTestId('auto-hide-topbar');
+    expect(topBar).toHaveAttribute('data-visible', 'false');
+
+    // Reveal TopBar via top handle
+    await user.click(screen.getByLabelText('Hiện thanh công cụ'));
+    expect(topBar).toHaveAttribute('data-visible', 'true');
+
+    // Pointer down outside TopBar closes it immediately (essential for mobile touch)
+    fireEvent.pointerDown(screen.getByRole('heading', { name: 'reimburse' }));
+    expect(topBar).toHaveAttribute('data-visible', 'false');
+
+    // Reveal again and switch tab -> auto-closes so TopBar doesn't overlap Dashboard
+    await user.click(screen.getByLabelText('Hiện thanh công cụ'));
+    expect(topBar).toHaveAttribute('data-visible', 'true');
+    await user.click(screen.getByRole('tab', { name: /Sổ tay/i }));
+    expect(topBar).toHaveAttribute('data-visible', 'false');
+  });
 });

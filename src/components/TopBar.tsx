@@ -92,6 +92,7 @@ export function TopBar({
 }: TopBarProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const triggerRef = useRef<HTMLDivElement>(null);
   const hideTimerRef = useRef<number | null>(null);
   const speakPulseTimerRef = useRef<number | null>(null);
   const [isVisible, setIsVisible] = useState<boolean>(false);
@@ -131,6 +132,19 @@ export function TopBar({
     setIsVisible(true);
   }, [clearHideTimer]);
 
+  const hideBarNow = useCallback(() => {
+    clearHideTimer();
+    const activeEl = document.activeElement;
+    if (
+      headerRef.current &&
+      activeEl instanceof HTMLElement &&
+      headerRef.current.contains(activeEl)
+    ) {
+      activeEl.blur();
+    }
+    setIsVisible(false);
+  }, [clearHideTimer]);
+
   const scheduleHideBar = (delayMs = 700) => {
     clearHideTimer();
     hideTimerRef.current = window.setTimeout(() => {
@@ -138,7 +152,8 @@ export function TopBar({
       if (
         headerRef.current &&
         activeEl instanceof HTMLElement &&
-        headerRef.current.contains(activeEl)
+        headerRef.current.contains(activeEl) &&
+        (activeEl.tagName === 'SELECT' || activeEl.tagName === 'INPUT')
       ) {
         return;
       }
@@ -148,7 +163,7 @@ export function TopBar({
 
   useEffect(() => {
     const onMouseMove = (e: MouseEvent) => {
-      if (e.clientY <= 24) {
+      if (e.clientY <= 24 && !document.querySelector('[aria-modal="true"]')) {
         revealBar();
       }
     };
@@ -162,6 +177,29 @@ export function TopBar({
     };
   }, [revealBar, clearHideTimer]);
 
+  useEffect(() => {
+    if (!isVisible) {
+      return;
+    }
+    const onOutsidePointerDown = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (!target) {
+        return;
+      }
+      if (
+        headerRef.current?.contains(target) ||
+        triggerRef.current?.contains(target)
+      ) {
+        return;
+      }
+      hideBarNow();
+    };
+    document.addEventListener('pointerdown', onOutsidePointerDown);
+    return () => {
+      document.removeEventListener('pointerdown', onOutsidePointerDown);
+    };
+  }, [isVisible, hideBarNow]);
+
   const progressPercent =
     totalCount > 0
       ? Math.min(100, Math.max(0, (currentPosition / totalCount) * 100))
@@ -171,13 +209,14 @@ export function TopBar({
     <>
       {/* Top Edge Hover & Tap Trigger Zone (auto-reveals taskbar) */}
       <div
+        ref={triggerRef}
         onMouseEnter={revealBar}
         className="fixed inset-x-0 top-0 z-40 flex h-6 justify-center"
       >
         <button
           type="button"
-          aria-label={isVisible ? 'Ẩn thanh công cụ' : 'Hiện thanh công cụ'}
-          onClick={() => (isVisible ? setIsVisible(false) : revealBar())}
+          aria-label="Hiện thanh công cụ"
+          onClick={revealBar}
           className={`inline-flex h-6 w-20 cursor-pointer items-center justify-center transition-all duration-200 ${
             isVisible ? 'pointer-events-none opacity-0' : 'opacity-100'
           }`}
@@ -215,7 +254,10 @@ export function TopBar({
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'study'}
-                onClick={() => onTabChange('study')}
+                onClick={() => {
+                  onTabChange('study');
+                  hideBarNow();
+                }}
                 className={`relative inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-2 font-medium transition-colors duration-150 sm:h-8 sm:px-3 ${
                   activeTab === 'study'
                     ? 'text-accent-ink'
@@ -242,7 +284,10 @@ export function TopBar({
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'dashboard'}
-                onClick={() => onTabChange('dashboard')}
+                onClick={() => {
+                  onTabChange('dashboard');
+                  hideBarNow();
+                }}
                 className={`relative inline-flex h-7 cursor-pointer items-center gap-1 rounded-lg px-2 font-medium transition-colors duration-150 sm:h-8 sm:gap-1.5 sm:px-3 ${
                   activeTab === 'dashboard'
                     ? 'text-accent-ink'
@@ -281,7 +326,10 @@ export function TopBar({
                   data-testid="open-gmail-sync-btn"
                   aria-label="Đồng bộ Gmail & Nhắc học"
                   title="Lưu tiến trình & Nhắc học mỗi ngày qua Gmail"
-                  onClick={onOpenGmailSync}
+                  onClick={() => {
+                    hideBarNow();
+                    onOpenGmailSync();
+                  }}
                   className="relative inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-border-ui bg-surface text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt sm:h-10 sm:w-10"
                 >
                   <Mail
@@ -598,6 +646,21 @@ export function TopBar({
             />
           </div>
         ) : null}
+
+        {/* Touch-friendly 1-tap collapse bar */}
+        <div className="flex justify-center py-1 sm:hidden">
+          <button
+            type="button"
+            aria-label="Thu gọn thanh công cụ"
+            onClick={hideBarNow}
+            className="inline-flex h-4 w-16 cursor-pointer items-center justify-center rounded-full"
+          >
+            <span
+              aria-hidden="true"
+              className="h-1 w-10 rounded-full bg-accent-mid/50"
+            />
+          </button>
+        </div>
       </header>
     </>
   );

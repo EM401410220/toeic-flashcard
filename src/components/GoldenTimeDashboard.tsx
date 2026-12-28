@@ -335,7 +335,7 @@ export function GoldenTimeDashboard({
             <input
               type="text"
               aria-label="Thu nạp nhanh từ tiếng Anh"
-              placeholder="Thu nạp nhanh: Từ tiếng Anh..."
+              placeholder="Từ tiếng Anh mới..."
               value={quickWord}
               onChange={(e) => setQuickWord(e.target.value)}
               className="h-10 min-w-0 rounded-xl border border-border-ui bg-bg px-3 text-xs text-ink placeholder:text-muted focus:border-accent"

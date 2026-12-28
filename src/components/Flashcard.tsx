@@ -219,8 +219,17 @@ export function Flashcard({
               <div
                 onPointerDown={stopBubble}
                 onClick={stopBubble}
-                className="flex flex-col items-center gap-2"
+                className="flex flex-wrap items-center justify-center gap-3"
               >
+                <button
+                  type="button"
+                  aria-label="Nghe lại từ vựng"
+                  onClick={() => onSpeakText(card.word)}
+                  className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-border-ui bg-bg/70 px-3.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
+                >
+                  <Volume2 className="h-4 w-4" aria-hidden="true" />
+                  <span>Nghe lại</span>
+                </button>
                 <button
                   type="button"
                   data-testid="audio-first-reveal-btn"
@@ -233,7 +242,7 @@ export function Flashcard({
               </div>
             ) : !isFrontWordHidden ? (
               <h1
-                className={`max-w-full text-balance break-words font-bold leading-[1.08] tracking-tight text-ink ${wordSizeClass}`}
+                className={`max-w-full text-balance break-words font-bold leading-[1.08] tracking-tight text-ink ${wordSizeClass} ${audioWordRevealed ? 'animate-soft-reveal' : ''}`}
               >
                 {card.word}
               </h1>
