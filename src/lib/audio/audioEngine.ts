@@ -3,7 +3,12 @@ import type {
   PlaybackRate,
   VoiceAccent,
 } from '../../types/vocab';
-import { speakWord } from '../../utils/tts';
+import {
+  hasVoiceForLang,
+  isSpeechSpeaking,
+  speakWord,
+  stopSpeech,
+} from '../../utils/tts';
 import {
   loadAllAudioCacheFromDb,
   persistAudioCacheToDb,
@@ -13,10 +18,34 @@ export const PLAYBACK_RATES: readonly PlaybackRate[] = [0.75, 1, 1.25] as const;
 
 const memoryAudioCache = new Map<string, AudioCacheEntry>();
 const inflightCloudFetches = new Map<string, Promise<string | null>>();
+let activeAudioEl: HTMLAudioElement | null = null;
+let sequenceGeneration = 0;
 
 export function clearMemoryAudioCacheForTests(): void {
   memoryAudioCache.clear();
   inflightCloudFetches.clear();
+  stopCardAudio();
+}
+
+export function stopCardAudio(): void {
+  sequenceGeneration += 1;
+  if (activeAudioEl) {
+    try {
+      activeAudioEl.pause();
+      activeAudioEl.currentTime = 0;
+    } catch {
+      // Ignore media pause errors
+    }
+    activeAudioEl = null;
+  }
+  stopSpeech();
+}
+
+export function isCardAudioPlaying(): boolean {
+  if (activeAudioEl && !activeAudioEl.paused && !activeAudioEl.ended) {
+    return true;
+  }
+  return isSpeechSpeaking();
 }
 
 export function hashAudioKey(
@@ -47,6 +76,7 @@ export interface PlayAudioOptions {
     accent: VoiceAccent,
     rate: number,
   ) => Promise<string | null>;
+  onEnd?: () => void;
 }
 
 export function playCardAudio(
@@ -60,6 +90,16 @@ export function playCardAudio(
     return false;
   }
 
+  // Cancel any prior HTMLAudioElement before starting new playback
+  if (activeAudioEl) {
+    try {
+      activeAudioEl.pause();
+    } catch {
+      // Ignore media pause errors
+    }
+    activeAudioEl = null;
+  }
+
   const key = hashAudioKey(trimmed, accent, rate);
   const cached = memoryAudioCache.get(key);
 
@@ -67,20 +107,33 @@ export function playCardAudio(
     try {
       const audio = new Audio(cached.audioUrl);
       audio.playbackRate = rate;
+      activeAudioEl = audio;
+      const onFinish = () => {
+        if (activeAudioEl === audio) {
+          activeAudioEl = null;
+        }
+        options?.onEnd?.();
+      };
+      audio.onended = onFinish;
+      audio.onerror = onFinish;
       const playPromise = audio.play?.();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
-          speakWord(trimmed, accent, rate);
+          if (activeAudioEl === audio) {
+            activeAudioEl = null;
+          }
+          speakWord(trimmed, accent, rate, { onEnd: options?.onEnd });
         });
       }
       return true;
     } catch {
-      return speakWord(trimmed, accent, rate);
+      activeAudioEl = null;
+      return speakWord(trimmed, accent, rate, { onEnd: options?.onEnd });
     }
   }
 
   // Synchronous-first TTS call on cache miss (never await IndexedDB before speaking)
-  const spoken = speakWord(trimmed, accent, rate);
+  const spoken = speakWord(trimmed, accent, rate, { onEnd: options?.onEnd });
 
   if (!cached && options?.cloudTtsResolver && !inflightCloudFetches.has(key)) {
     const fetchTask = options
@@ -110,6 +163,56 @@ export function playCardAudio(
   return spoken;
 }
 
+/**
+ * Reads Vietnamese meaning (only when a Vietnamese system voice is available)
+ * followed seamlessly by the English example sentence.
+ */
+export function playCommuteAnswerAudio(
+  meaningVi: string,
+  exampleEn: string,
+  accent: VoiceAccent,
+  rate: PlaybackRate | number = 1,
+  onAllFinished?: () => void,
+): boolean {
+  const gen = ++sequenceGeneration;
+  const trimmedVi = meaningVi.trim();
+  const trimmedEn = exampleEn.trim();
+
+  const playExample = () => {
+    if (gen !== sequenceGeneration) {
+      return false;
+    }
+    if (!trimmedEn) {
+      onAllFinished?.();
+      return false;
+    }
+    return playCardAudio(trimmedEn, accent, rate, {
+      onEnd: () => {
+        if (gen === sequenceGeneration) {
+          onAllFinished?.();
+        }
+      },
+    });
+  };
+
+  if (trimmedVi && hasVoiceForLang('vi')) {
+    const started = speakWord(trimmedVi, accent, rate, {
+      langOverride: 'vi-VN',
+      onEnd: () => {
+        if (gen !== sequenceGeneration) {
+          return;
+        }
+        playExample();
+      },
+    });
+    if (started) {
+      return true;
+    }
+  }
+
+  return playExample();
+}
+
 export type CommutePhase = 'idle' | 'countdown' | 'answer' | 'paused';
 
 export interface CommuteState {
@@ -121,10 +224,14 @@ export interface CommuteState {
 export interface CommuteControllerOptions {
   countdownSeconds?: number;
   answerDurationMs?: number;
+  maxAnswerWaitMs?: number;
+  postSpeechDelayMs?: number;
   onStateChange: (state: CommuteState) => void;
   onSpeakQuestion: () => void;
-  onRevealAndSpeakAnswer: () => void;
+  onRevealAndSpeakAnswer: (onSpeechDone: () => void) => void;
   onNextCard: () => void;
+  onStopAudio?: () => void;
+  isSpeaking?: () => boolean;
 }
 
 export interface CommuteController {
@@ -133,13 +240,19 @@ export interface CommuteController {
   resume: () => void;
   stop: () => void;
   next: () => void;
+  restartCycle: () => void;
 }
 
 export function createCommuteController(
   options: CommuteControllerOptions,
 ): CommuteController {
   const initialCountdown = Math.max(1, options.countdownSeconds ?? 4);
-  const answerDurationMs = Math.max(400, options.answerDurationMs ?? 2500);
+  const answerDurationMs = Math.max(400, options.answerDurationMs ?? 3000);
+  const maxAnswerWaitMs = Math.max(
+    answerDurationMs,
+    options.maxAnswerWaitMs ?? 15000,
+  );
+  const postSpeechDelayMs = Math.max(200, options.postSpeechDelayMs ?? 900);
 
   let active = false;
   let phase: CommutePhase = 'idle';
@@ -147,6 +260,7 @@ export function createCommuteController(
   let phaseBeforePause: CommutePhase = 'countdown';
   let intervalId: number | null = null;
   let timeoutId: number | null = null;
+  let answerEpoch = 0;
 
   const clearTimers = () => {
     if (intervalId !== null) {
@@ -167,23 +281,60 @@ export function createCommuteController(
     });
   };
 
+  const advanceToNextCard = (expectedEpoch: number) => {
+    if (!active || phase !== 'answer' || expectedEpoch !== answerEpoch) {
+      return;
+    }
+    clearTimers();
+    options.onNextCard();
+    beginQuestionCycle();
+  };
+
+  const scheduleAnswerAdvanceCheck = (
+    expectedEpoch: number,
+    startedAt: number,
+  ) => {
+    clearTimers();
+    const check = () => {
+      if (!active || phase !== 'answer' || expectedEpoch !== answerEpoch) {
+        return;
+      }
+      const elapsed = Date.now() - startedAt;
+      const stillSpeaking = Boolean(options.isSpeaking?.());
+      if (!stillSpeaking || elapsed >= maxAnswerWaitMs) {
+        advanceToNextCard(expectedEpoch);
+        return;
+      }
+      // Speech is still playing — poll gently instead of cutting voice off mid-sentence
+      timeoutId = window.setTimeout(check, 400);
+    };
+    timeoutId = window.setTimeout(check, answerDurationMs);
+  };
+
   const enterAnswerPhase = () => {
     clearTimers();
     if (!active) {
       return;
     }
+    answerEpoch += 1;
+    const myEpoch = answerEpoch;
+    const startedAt = Date.now();
     phase = 'answer';
     remainingSeconds = 0;
     emit();
-    options.onRevealAndSpeakAnswer();
 
-    timeoutId = window.setTimeout(() => {
-      if (!active || phase !== 'answer') {
+    const onSpeechDone = () => {
+      if (!active || phase !== 'answer' || myEpoch !== answerEpoch) {
         return;
       }
-      options.onNextCard();
-      beginQuestionCycle();
-    }, answerDurationMs);
+      clearTimers();
+      timeoutId = window.setTimeout(() => {
+        advanceToNextCard(myEpoch);
+      }, postSpeechDelayMs);
+    };
+
+    options.onRevealAndSpeakAnswer(onSpeechDone);
+    scheduleAnswerAdvanceCheck(myEpoch, startedAt);
   };
 
   const startCountdownTimer = () => {
@@ -206,6 +357,7 @@ export function createCommuteController(
     if (!active) {
       return;
     }
+    answerEpoch += 1;
     remainingSeconds = initialCountdown;
     phase = 'countdown';
     options.onSpeakQuestion();
@@ -222,41 +374,47 @@ export function createCommuteController(
       if (!active || phase === 'paused' || phase === 'idle') {
         return;
       }
+      answerEpoch += 1;
       phaseBeforePause = phase;
       phase = 'paused';
       clearTimers();
+      options.onStopAudio?.();
       emit();
     },
     resume() {
       if (!active || phase !== 'paused') {
         return;
       }
-      phase = phaseBeforePause;
-      emit();
-      if (phase === 'countdown') {
+      if (phaseBeforePause === 'countdown') {
+        phase = 'countdown';
+        emit();
         startCountdownTimer();
-      } else if (phase === 'answer') {
-        timeoutId = window.setTimeout(() => {
-          if (!active || phase !== 'answer') {
-            return;
-          }
-          options.onNextCard();
-          beginQuestionCycle();
-        }, answerDurationMs);
+      } else if (phaseBeforePause === 'answer') {
+        enterAnswerPhase();
       }
     },
     stop() {
+      answerEpoch += 1;
       active = false;
       phase = 'idle';
       remainingSeconds = initialCountdown;
       clearTimers();
+      options.onStopAudio?.();
       emit();
     },
     next() {
       if (!active) {
         return;
       }
+      options.onStopAudio?.();
       options.onNextCard();
+      beginQuestionCycle();
+    },
+    restartCycle() {
+      if (!active || phase === 'paused') {
+        return;
+      }
+      options.onStopAudio?.();
       beginQuestionCycle();
     },
   };

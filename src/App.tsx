@@ -20,8 +20,11 @@ import {
   PLAYBACK_RATES,
   createCommuteController,
   hydrateAudioCache,
+  isCardAudioPlaying,
   playCardAudio,
+  playCommuteAnswerAudio,
   setupMediaSession,
+  stopCardAudio,
   type CommuteController,
   type CommuteState,
 } from './lib/audio/audioEngine';
@@ -663,15 +666,25 @@ export default function App() {
 
       if (rating === 1) {
         // Push Again/forgotten card to the end of the current session queue
-        setSessionQueue((prevQueue) =>
-          requeueForgottenCard(prevQueue, safeIndex),
-        );
+        const nextQueue = requeueForgottenCard(sessionQueue, safeIndex);
+        setSessionQueue(nextQueue);
+        if (commuteState.active) {
+          commuteLatestRef.current.sessionQueue = nextQueue;
+          commuteLatestRef.current.activeCard = nextQueue[safeIndex];
+          commuteControllerRef.current?.restartCycle();
+        }
         return;
       }
 
       // Hard / Good / Easy: advance to next card or complete session
       if (safeIndex + 1 < sessionQueue.length) {
-        setCurrentIndex(safeIndex + 1);
+        const nextIdx = safeIndex + 1;
+        setCurrentIndex(nextIdx);
+        if (commuteState.active) {
+          commuteLatestRef.current.currentIndex = nextIdx;
+          commuteLatestRef.current.activeCard = sessionQueue[nextIdx];
+          commuteControllerRef.current?.restartCycle();
+        }
       } else {
         setSessionQueue([]);
         setCurrentIndex(0);
@@ -679,6 +692,7 @@ export default function App() {
     },
     [
       allVocab,
+      commuteState.active,
       fluencySprint.active,
       fluencySprint.fastCount,
       fluencySprint.reviewedCount,
@@ -686,7 +700,7 @@ export default function App() {
       fsrsSettings,
       srsMap,
       safeIndex,
-      sessionQueue.length,
+      sessionQueue,
     ],
   );
 
@@ -1838,11 +1852,51 @@ export default function App() {
     }
   }, [commuteState.active, activeTab, sessionQueue.length]);
 
+  // Keep mobile screen awake while hands-free Commute Mode is actively playing
+  useEffect(() => {
+    if (!commuteState.active || commuteState.phase === 'paused') {
+      return;
+    }
+    const nav = navigator as Navigator & {
+      wakeLock?: {
+        request: (type: 'screen') => Promise<{ release: () => Promise<void> }>;
+      };
+    };
+    if (!nav.wakeLock) {
+      return;
+    }
+    let sentinel: { release: () => Promise<void> } | null = null;
+    let cancelled = false;
+    void nav.wakeLock
+      .request('screen')
+      .then((lock) => {
+        if (cancelled) {
+          void lock.release().catch(() => {});
+        } else {
+          sentinel = lock;
+        }
+      })
+      .catch(() => {
+        // Ignore unsupported or battery-saver wake-lock rejections
+      });
+    return () => {
+      cancelled = true;
+      if (sentinel) {
+        void sentinel.release().catch(() => {});
+        sentinel = null;
+      }
+    };
+  }, [commuteState.active, commuteState.phase]);
+
   useEffect(() => {
     const controller = createCommuteController({
       countdownSeconds: 4,
-      answerDurationMs: 2500,
+      answerDurationMs: 3200,
+      maxAnswerWaitMs: 15000,
+      postSpeechDelayMs: 900,
       onStateChange: setCommuteState,
+      onStopAudio: stopCardAudio,
+      isSpeaking: isCardAudioPlaying,
       onSpeakQuestion: () => {
         setIsFlipped(false);
         const cur = commuteLatestRef.current;
@@ -1854,14 +1908,16 @@ export default function App() {
           );
         }
       },
-      onRevealAndSpeakAnswer: () => {
+      onRevealAndSpeakAnswer: (onSpeechDone) => {
         setIsFlipped(true);
         const cur = commuteLatestRef.current;
         if (cur.activeCard) {
-          playCardAudio(
+          playCommuteAnswerAudio(
+            cur.activeCard.meaning_vi,
             cur.activeCard.example_en,
             cur.settings.accent,
             cur.playbackRate,
+            onSpeechDone,
           );
         }
       },
@@ -1905,11 +1961,13 @@ export default function App() {
         cur.currentIndex = prevIndex;
         cur.activeCard = cur.sessionQueue[prevIndex];
         setCurrentIndex(prevIndex);
+        controller.restartCycle();
       },
     });
 
     return () => {
       controller.stop();
+      stopCardAudio();
       cleanupMedia();
       commuteControllerRef.current = null;
     };
@@ -2181,7 +2239,7 @@ export default function App() {
           {activeTab === 'study' && commuteState.active ? (
             <div
               data-testid="commute-mode-bar"
-              className="animate-soft-reveal mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-4 py-2.5 text-xs"
+              className="animate-soft-reveal mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-4 py-2.5 text-xs shadow-sm"
             >
               <span className="font-mono font-medium text-ink tabular-nums">
                 {commuteState.phase === 'countdown'
@@ -2190,7 +2248,7 @@ export default function App() {
                     ? 'Rảnh tay · Đang đọc nghĩa & ví dụ...'
                     : 'Rảnh tay · Đã tạm dừng'}
               </span>
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {commuteState.phase === 'paused' ? (
                   <button
                     type="button"
@@ -2208,6 +2266,24 @@ export default function App() {
                     Tạm dừng
                   </button>
                 )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const cur = commuteLatestRef.current;
+                    const len = cur.sessionQueue.length;
+                    if (len <= 0) {
+                      return;
+                    }
+                    const prevIndex = (cur.currentIndex - 1 + len) % len;
+                    cur.currentIndex = prevIndex;
+                    cur.activeCard = cur.sessionQueue[prevIndex];
+                    setCurrentIndex(prevIndex);
+                    commuteControllerRef.current?.restartCycle();
+                  }}
+                  className="h-8 cursor-pointer rounded-lg border border-border-ui bg-bg px-3 font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
+                >
+                  Thẻ trước
+                </button>
                 <button
                   type="button"
                   onClick={() => commuteControllerRef.current?.next()}

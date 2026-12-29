@@ -28,14 +28,17 @@ describe('App Batch B Regression Tests', () => {
     vi.restoreAllMocks();
   });
 
-  it('Commute Mode speaks the next card word on Thẻ tiếp and stops automatically when switching to dashboard', async () => {
+  it('Commute Mode hides TopBar on start, cancels speech on Stop/Pause, speaks next card on Thẻ tiếp, and stops on dashboard', async () => {
     const user = userEvent.setup({ delay: null });
     const spokenTexts: string[] = [];
+    const cancelSpy = vi.fn();
 
     class FakeUtterance {
       text: string;
       lang = '';
       rate = 1;
+      onend: (() => void) | null = null;
+      onerror: (() => void) | null = null;
       constructor(t: string) {
         this.text = t;
       }
@@ -50,16 +53,40 @@ describe('App Batch B Regression Tests', () => {
         speak: (u: FakeUtterance) => {
           spokenTexts.push(u.text);
         },
-        cancel: vi.fn(),
+        cancel: cancelSpy,
         getVoices: () => [],
       },
     });
 
     render(<App />);
 
+    // Open TopBar, click Rảnh tay -> TopBar auto-hides so it never covers commute-mode-bar
+    await user.click(screen.getByLabelText('Hiện thanh công cụ'));
+    expect(screen.getByTestId('auto-hide-topbar')).toHaveAttribute(
+      'data-visible',
+      'true',
+    );
     await user.click(screen.getByTestId('commute-toggle-btn'));
+    expect(screen.getByTestId('auto-hide-topbar')).toHaveAttribute(
+      'data-visible',
+      'false',
+    );
     expect(screen.getByTestId('commute-mode-bar')).toBeInTheDocument();
     expect(spokenTexts[spokenTexts.length - 1]).toBe('reimburse');
+
+    // Pause immediately cancels active speech
+    const cancelsBeforePause = cancelSpy.mock.calls.length;
+    await user.click(
+      within(screen.getByTestId('commute-mode-bar')).getByRole('button', {
+        name: 'Tạm dừng',
+      }),
+    );
+    expect(cancelSpy.mock.calls.length).toBeGreaterThan(cancelsBeforePause);
+    await user.click(
+      within(screen.getByTestId('commute-mode-bar')).getByRole('button', {
+        name: 'Tiếp tục',
+      }),
+    );
 
     const countBeforeNext = spokenTexts.length;
     await user.click(
@@ -74,9 +101,11 @@ describe('App Batch B Regression Tests', () => {
       screen.getByRole('heading', { name: 'account' }),
     ).toBeInTheDocument();
 
-    // Switching to dashboard stops Commute Mode cleanly
+    // Switching to dashboard stops Commute Mode and cancels speech cleanly
+    const cancelsBeforeDash = cancelSpy.mock.calls.length;
     await user.click(screen.getByRole('tab', { name: /Sổ tay/i }));
     expect(screen.queryByTestId('commute-mode-bar')).not.toBeInTheDocument();
+    expect(cancelSpy.mock.calls.length).toBeGreaterThan(cancelsBeforeDash);
 
     await user.click(screen.getByRole('tab', { name: /Học thẻ/i }));
     expect(screen.queryByTestId('commute-mode-bar')).not.toBeInTheDocument();

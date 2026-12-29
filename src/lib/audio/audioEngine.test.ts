@@ -146,6 +146,55 @@ describe('audioEngine (Sync-First Audio Cache & Commute Mode)', () => {
     expect(events).toEqual(['speakQ', 'speakA', 'next', 'speakQ']);
   });
 
+  it('waits until long answer speech finishes without cutting off mid-sentence and stops audio on pause/stop', () => {
+    const events: string[] = [];
+    let speaking = false;
+    let finishSpeech: (() => void) | null = null;
+    const onStopAudio = vi.fn(() => {
+      speaking = false;
+    });
+
+    const controller = createCommuteController({
+      countdownSeconds: 2,
+      answerDurationMs: 1500,
+      postSpeechDelayMs: 600,
+      onStateChange: vi.fn(),
+      onSpeakQuestion: () => events.push('speakQ'),
+      onRevealAndSpeakAnswer: (onDone) => {
+        events.push('speakA');
+        speaking = true;
+        finishSpeech = () => {
+          speaking = false;
+          onDone();
+        };
+      },
+      onNextCard: () => events.push('next'),
+      onStopAudio,
+      isSpeaking: () => speaking,
+    });
+
+    controller.start();
+    vi.advanceTimersByTime(2000);
+    expect(events).toEqual(['speakQ', 'speakA']);
+
+    // Even after 5000ms (> answerDurationMs), audio is STILL speaking -> must NOT cut off!
+    vi.advanceTimersByTime(5000);
+    expect(events).toEqual(['speakQ', 'speakA']);
+
+    // Once speech naturally finishes, waits postSpeechDelayMs (600ms) then advances
+    finishSpeech!();
+    vi.advanceTimersByTime(599);
+    expect(events).toEqual(['speakQ', 'speakA']);
+    vi.advanceTimersByTime(1);
+    expect(events).toEqual(['speakQ', 'speakA', 'next', 'speakQ']);
+
+    // Pause and stop must immediately silence audio
+    controller.pause();
+    expect(onStopAudio).toHaveBeenCalledTimes(1);
+    controller.stop();
+    expect(onStopAudio).toHaveBeenCalledTimes(2);
+  });
+
   it('registers navigator.mediaSession handlers safely when supported', () => {
     const setActionHandler = vi.fn();
     Object.defineProperty(navigator, 'mediaSession', {

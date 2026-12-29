@@ -619,7 +619,10 @@ export function TopBar({
                   data-testid="commute-toggle-btn"
                   aria-label="Chế độ Rảnh tay (Commute Mode)"
                   aria-pressed={commuteActive}
-                  onClick={onToggleCommute}
+                  onClick={() => {
+                    onToggleCommute();
+                    hideBarNow();
+                  }}
                   className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors duration-150 ${
                     commuteActive
                       ? 'border-accent bg-accent text-accent-ink'
