@@ -15,6 +15,7 @@ import { LiteReader } from './components/LiteReader';
 import { ReviewGamesModal } from './components/ReviewGamesModal';
 import { ShortcutFooter } from './components/ShortcutFooter';
 import { TopBar } from './components/TopBar';
+import { WritingStudio } from './components/WritingStudio';
 import { shouldFireBedtimeReminder } from './lib/analytics/consistency';
 import {
   PLAYBACK_RATES,
@@ -413,8 +414,17 @@ export default function App() {
   );
   const learnedReviewPool = useMemo(
     () =>
-      isReviewGamesOpen ? getLearnedReviewPool(allVocab, srsMap, fsrsMap) : [],
-    [isReviewGamesOpen, allVocab, srsMap, fsrsMap],
+      isReviewGamesOpen || activeTab === 'writing' || sessionQueue.length === 0
+        ? getLearnedReviewPool(allVocab, srsMap, fsrsMap)
+        : [],
+    [
+      isReviewGamesOpen,
+      activeTab,
+      sessionQueue.length,
+      allVocab,
+      srsMap,
+      fsrsMap,
+    ],
   );
   const dueReviewPool = useMemo(
     () =>
@@ -2110,6 +2120,57 @@ export default function App() {
     [fsrsMap, srsMap, fsrsSettings],
   );
 
+  const handleReinforceWritingWords = useCallback(
+    (cards: readonly VocabItem[]) => {
+      if (cards.length === 0) {
+        return;
+      }
+      const reviewNow = Date.now();
+      let nextFsrsMap = { ...fsrsMap };
+      let nextSrsMap = { ...srsMap };
+      const changedRecords: Record<string, FsrsCardRecord> = {};
+      let latestLogs = reviewLogs;
+
+      for (const card of cards) {
+        const existingFsrs = nextFsrsMap[card.id];
+        const existingLegacy = nextSrsMap[card.id];
+        if (!existingFsrs && !existingLegacy) {
+          continue;
+        }
+        const { record, log } = reviewWithFsrs({
+          cardId: card.id,
+          prevRecord: existingFsrs,
+          rating: 3,
+          now: reviewNow,
+          settings: fsrsSettings,
+          allFsrsMap: nextFsrsMap,
+        });
+        nextFsrsMap = { ...nextFsrsMap, [card.id]: record };
+        nextSrsMap = {
+          ...nextSrsMap,
+          [card.id]: syncFsrsToLegacySrs(record),
+        };
+        changedRecords[card.id] = record;
+        latestLogs = appendReviewLog(log);
+        void persistReviewLogToDb(log);
+      }
+
+      if (Object.keys(changedRecords).length === 0) {
+        return;
+      }
+
+      setFsrsMap(nextFsrsMap);
+      saveFsrsMap(nextFsrsMap);
+      void persistFsrsMapToDb(changedRecords);
+      setSrsMap(nextSrsMap);
+      saveSrsMap(nextSrsMap);
+      setReviewLogs(latestLogs);
+      setNow(reviewNow);
+      setDirtyRevision((rev) => rev + 1);
+    },
+    [fsrsMap, srsMap, fsrsSettings, reviewLogs],
+  );
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-dvh flex-col overflow-x-hidden bg-bg text-ink">
@@ -2302,7 +2363,16 @@ export default function App() {
             </div>
           ) : null}
 
-          {activeTab === 'dashboard' ? (
+          {activeTab === 'writing' ? (
+            <div key="tab-writing" className="animate-soft-reveal w-full">
+              <WritingStudio
+                learnedCards={learnedReviewPool}
+                allVocab={allVocab}
+                onSpeakText={handleSpeakText}
+                onReinforceWords={handleReinforceWritingWords}
+              />
+            </div>
+          ) : activeTab === 'dashboard' ? (
             <div key="tab-dashboard" className="animate-soft-reveal w-full">
               <GoldenTimeDashboard
                 srsMap={srsMap}

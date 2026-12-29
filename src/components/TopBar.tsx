@@ -9,6 +9,7 @@ import {
   Layers,
   Mail,
   Moon,
+  PenLine,
   Shuffle,
   Sun,
   Upload,
@@ -258,7 +259,7 @@ export function TopBar({
                   onTabChange('study');
                   hideBarNow();
                 }}
-                className={`relative inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-2 font-medium transition-colors duration-150 sm:h-8 sm:px-3 ${
+                className={`relative inline-flex h-7 cursor-pointer items-center gap-1 rounded-lg px-2 text-[11px] font-medium transition-colors duration-150 sm:h-8 sm:gap-1.5 sm:px-3 sm:text-xs ${
                   activeTab === 'study'
                     ? 'text-accent-ink'
                     : 'text-muted hover:bg-surface-alt/60 hover:text-ink'
@@ -277,7 +278,7 @@ export function TopBar({
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
-                <span className="relative z-10">Học thẻ</span>
+                <span className="relative z-10 whitespace-nowrap">Học thẻ</span>
               </button>
 
               <button
@@ -288,7 +289,7 @@ export function TopBar({
                   onTabChange('dashboard');
                   hideBarNow();
                 }}
-                className={`relative inline-flex h-7 cursor-pointer items-center gap-1 rounded-lg px-2 font-medium transition-colors duration-150 sm:h-8 sm:gap-1.5 sm:px-3 ${
+                className={`relative inline-flex h-7 cursor-pointer items-center gap-1 rounded-lg px-2 text-[11px] font-medium transition-colors duration-150 sm:h-8 sm:gap-1.5 sm:px-3 sm:text-xs ${
                   activeTab === 'dashboard'
                     ? 'text-accent-ink'
                     : 'text-muted hover:bg-surface-alt/60 hover:text-ink'
@@ -307,7 +308,7 @@ export function TopBar({
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
-                <span className="relative z-10">Sổ tay</span>
+                <span className="relative z-10 whitespace-nowrap">Sổ tay</span>
                 {goldenDueCount > 0 ? (
                   <span
                     data-testid="nav-due-badge"
@@ -316,6 +317,37 @@ export function TopBar({
                     {goldenDueCount > 999 ? '999+' : goldenDueCount}
                   </span>
                 ) : null}
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                data-testid="nav-writing-tab"
+                aria-selected={activeTab === 'writing'}
+                onClick={() => {
+                  onTabChange('writing');
+                  hideBarNow();
+                }}
+                className={`relative inline-flex h-7 cursor-pointer items-center gap-1 rounded-lg px-2 text-[11px] font-medium transition-colors duration-150 sm:h-8 sm:gap-1.5 sm:px-3 sm:text-xs ${
+                  activeTab === 'writing'
+                    ? 'text-accent-ink'
+                    : 'text-muted hover:bg-surface-alt/60 hover:text-ink'
+                }`}
+              >
+                {activeTab === 'writing' ? (
+                  <motion.span
+                    layoutId="topbar-active-tab"
+                    transition={pillSpring}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-lg bg-accent shadow-sm"
+                  />
+                ) : null}
+                <PenLine
+                  className="relative z-10 hidden h-3.5 w-3.5 sm:inline-block"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="relative z-10 whitespace-nowrap">Writing</span>
               </button>
             </div>
 
@@ -330,7 +362,7 @@ export function TopBar({
                     hideBarNow();
                     onOpenGmailSync();
                   }}
-                  className="relative inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-border-ui bg-surface text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt sm:h-10 sm:w-10"
+                  className="relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl border border-border-ui bg-surface text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt sm:h-10 sm:w-10"
                 >
                   <Mail
                     className={`h-4 w-4 ${isSyncing ? 'animate-pulse' : ''}`}
@@ -341,7 +373,7 @@ export function TopBar({
                     <span
                       data-testid="gmail-connected-dot"
                       aria-hidden="true"
-                      className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent-mid ring-2 ring-surface dark:bg-accent"
+                      className="absolute right-1 top-1 h-2 w-2 rounded-full bg-accent-mid ring-2 ring-surface dark:bg-accent sm:right-1.5 sm:top-1.5"
                     />
                   ) : null}
                 </button>
@@ -354,7 +386,7 @@ export function TopBar({
                   theme === 'dark' ? 'Chuyển sang Sáng' : 'Chuyển sang Tối'
                 }
                 onClick={onToggleTheme}
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-border-ui bg-surface text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt sm:h-10 sm:w-10"
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl border border-border-ui bg-surface text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt sm:h-10 sm:w-10"
               >
                 {theme === 'dark' ? (
                   <Sun
@@ -378,7 +410,7 @@ export function TopBar({
                 aria-label="Xuất JSON sao lưu"
                 title="Export JSON (Sao lưu tiến độ & câu tự viết)"
                 onClick={onExportBackup}
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-border-ui bg-surface text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt sm:h-10 sm:w-10"
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl border border-border-ui bg-surface text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt sm:h-10 sm:w-10"
               >
                 <Download
                   className="h-4 w-4"
@@ -392,7 +424,7 @@ export function TopBar({
                 aria-label="Nhập JSON sao lưu"
                 title="Import JSON (Khôi phục tiến độ hoặc nạp từ mới)"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-border-ui bg-surface text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt sm:h-10 sm:w-10"
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl border border-border-ui bg-surface text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt sm:h-10 sm:w-10"
               >
                 <Upload
                   className="h-4 w-4"

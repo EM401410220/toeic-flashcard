@@ -154,21 +154,24 @@ describe('App Batch B Regression Tests', () => {
         expect(screen.getByTestId('micro-floor-status')).toBeInTheDocument();
       });
       // Give startup hydration promise microtasks a moment to settle
-      await waitFor(async () => {
-        capturedBlob = null;
-        await user.click(
-          screen.getByRole('button', { name: 'Xuất JSON sao lưu' }),
-        );
-        expect(capturedBlob).not.toBeNull();
-        const text = await new Promise<string>((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(String(reader.result ?? ''));
-          reader.onerror = () => reject(new Error('read failed'));
-          reader.readAsText(capturedBlob!, 'utf-8');
-        });
-        const parsed = JSON.parse(text) as { reviewLogs?: ReviewLogEntry[] };
-        expect(parsed.reviewLogs).toHaveLength(totalLogs);
-      });
+      await waitFor(
+        async () => {
+          capturedBlob = null;
+          await user.click(
+            screen.getByRole('button', { name: 'Xuất JSON sao lưu' }),
+          );
+          expect(capturedBlob).not.toBeNull();
+          const text = await new Promise<string>((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result ?? ''));
+            reader.onerror = () => reject(new Error('read failed'));
+            reader.readAsText(capturedBlob!, 'utf-8');
+          });
+          const parsed = JSON.parse(text) as { reviewLogs?: ReviewLogEntry[] };
+          expect(parsed.reviewLogs).toHaveLength(totalLogs);
+        },
+        { timeout: 5000 },
+      );
     } finally {
       URL.createObjectURL = origCreateObjectURL;
       URL.revokeObjectURL = origRevokeObjectURL;

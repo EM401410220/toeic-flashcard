@@ -75,7 +75,80 @@ export interface SrsCardState {
 export type VoiceAccent = 'en-US' | 'en-GB';
 export type StudyMode = 'due' | 'shuffle';
 export type ThemeMode = 'light' | 'dark';
-export type AppTab = 'study' | 'dashboard';
+export type AppTab = 'study' | 'dashboard' | 'writing';
+
+export type WritingDifficulty = 'basic' | 'intermediate' | 'advanced';
+
+export type WritingIssueCategory =
+  'grammar' | 'vocabulary' | 'spelling' | 'structure' | 'style';
+
+export type WritingIssueSeverity = 'error' | 'warning' | 'tip';
+
+export interface WritingIssue {
+  id: string;
+  category: WritingIssueCategory;
+  severity: WritingIssueSeverity;
+  excerpt: string;
+  suggestion: string;
+  explanationVi: string;
+  offset?: number;
+  length?: number;
+  autoFix?: string;
+  source: 'local' | 'languagetool' | 'gemini';
+}
+
+export interface WritingRubricScores {
+  vocabulary: number; // max 35
+  grammar: number; // max 30
+  structure: number; // max 20
+  style: number; // max 15
+}
+
+export interface WritingWordUsage {
+  card: VocabItem;
+  used: boolean;
+  matchedCollocation: string | null;
+  nearMissWord: string | null;
+  confusedWith: string | null;
+}
+
+export interface WritingEvaluation {
+  score: number; // 0..100
+  toeicEstimate: number; // 0..200
+  band: 'A' | 'B' | 'C' | 'D';
+  wordCount: number;
+  rubric: WritingRubricScores;
+  wordUsage: WritingWordUsage[];
+  issues: WritingIssue[];
+  suggestedRevision: string;
+  overallFeedbackVi: string;
+  engineUsed: 'local' | 'languagetool' | 'gemini';
+}
+
+export interface WritingPrompt {
+  id: string;
+  difficulty: WritingDifficulty;
+  topic: string;
+  titleVi: string;
+  instructionVi: string;
+  minWords: number;
+  maxWords: number;
+  targetCards: VocabItem[];
+  usedFallbackPool: boolean;
+}
+
+export interface WritingHistoryEntry {
+  id: string;
+  createdAt: number;
+  difficulty: WritingDifficulty;
+  topic: string;
+  score: number;
+  band: 'A' | 'B' | 'C' | 'D';
+  wordCount: number;
+  targetWords: string[];
+  usedWords: string[];
+  textSnippet: string;
+}
 
 export interface AppSettings {
   theme: ThemeMode;
