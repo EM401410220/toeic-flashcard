@@ -1,8 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { VocabItem } from '../types/vocab';
-import { ReviewGamesModal } from './ReviewGamesModal';
+import { AUTO_ADVANCE_MS, ReviewGamesModal } from './ReviewGamesModal';
 
 const CARDS: VocabItem[] = [
   {
@@ -75,10 +75,16 @@ const CARDS: VocabItem[] = [
   },
 ];
 
-describe('ReviewGamesModal', () => {
-  it('runs a complete Missing Letters round on learned cards, records FSRS feedback, and shows summary', async () => {
-    const user = userEvent.setup();
+describe('ReviewGamesModal (Zero-Config Instant Play & Auto-Advance)', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('launches directly into gameplay without a setup screen and auto-advances after a correct answer', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     const onRecordResult = vi.fn();
+    const onSpeakText = vi.fn();
 
     render(
       <ReviewGamesModal
@@ -87,15 +93,21 @@ describe('ReviewGamesModal', () => {
         dueCards={[CARDS[0]!]}
         allVocab={CARDS}
         onClose={vi.fn()}
-        onSpeakText={vi.fn()}
+        onSpeakText={onSpeakText}
         onRecordResult={onRecordResult}
       />,
     );
 
-    await user.click(screen.getByTestId('game-mode-missing_letters'));
-    await user.click(screen.getByTestId('start-review-game-btn'));
+    // Zero setup clicks: question is already rendered immediately on open
+    expect(screen.getByTestId('review-game-question')).toBeInTheDocument();
+    expect(screen.getByTestId('review-game-scope-chip')).toHaveTextContent(
+      /Thời điểm vàng/i,
+    );
 
+    // 1-tap mode switch directly into Missing Letters
+    await user.click(screen.getByTestId('game-mode-missing_letters'));
     expect(screen.getByTestId('missing-letters-display')).toBeInTheDocument();
+
     const input = screen.getByTestId('game-text-input');
     await user.type(input, 'reimburse');
     await user.click(screen.getByTestId('game-submit-text-btn'));
@@ -103,15 +115,20 @@ describe('ReviewGamesModal', () => {
     expect(screen.getByTestId('game-answer-feedback')).toHaveTextContent(
       /Chính xác!/i,
     );
+    expect(screen.getByTestId('auto-advance-bar')).toBeInTheDocument();
     expect(onRecordResult).toHaveBeenCalledWith(CARDS[0], true);
+    expect(onSpeakText).toHaveBeenCalledWith('reimburse');
 
-    await user.click(screen.getByTestId('game-next-btn'));
+    // Auto-advances straight to summary without needing a manual "Next" click
+    act(() => {
+      vi.advanceTimersByTime(AUTO_ADVANCE_MS + 50);
+    });
     expect(screen.getByTestId('review-game-summary')).toHaveTextContent(
       /Hoàn thành 1 \/ 1 câu/i,
     );
   });
 
-  it('supports Multiple Choice mode and closes cleanly on Escape', async () => {
+  it('switches to Multiple Choice in 1 tap, pauses on wrong answers, and closes cleanly on Escape', async () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
 
@@ -127,7 +144,6 @@ describe('ReviewGamesModal', () => {
     );
 
     await user.click(screen.getByTestId('game-mode-multiple_choice'));
-    await user.click(screen.getByTestId('start-review-game-btn'));
 
     expect(screen.getByTestId('game-option-0')).toBeInTheDocument();
     expect(screen.getByTestId('game-option-3')).toBeInTheDocument();

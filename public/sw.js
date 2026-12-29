@@ -1,4 +1,4 @@
-const CACHE_NAME = 'toeic-flashcard-v5';
+const CACHE_NAME = 'toeic-flashcard-v6';
 const SHELL_URLS = ['./', './manifest.webmanifest', './favicon.svg'];
 
 self.addEventListener('install', (event) => {

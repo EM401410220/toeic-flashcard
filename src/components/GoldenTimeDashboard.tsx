@@ -184,76 +184,22 @@ export function GoldenTimeDashboard({
   );
 
   return (
-    <section aria-label="Sổ tay và Thời điểm vàng" className="w-full space-y-6">
-      {/* Header + Tier 2 Toggle + Demo Fast-Forward */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-lg font-bold tracking-tight text-ink sm:text-xl">
-            Sổ tay & 5 Cấp độ trí nhớ
-          </h1>
-          <p className="mt-0.5 text-xs text-muted">
-            Tổng số từ đã lưu vào sổ tay:{' '}
-            <span className="font-mono font-semibold tabular-nums text-ink">
-              {summary.learnedCount}
-            </span>
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {onOpenDataSovereignty ? (
-            <button
-              type="button"
-              data-testid="open-data-sovereignty-btn"
-              onClick={onOpenDataSovereignty}
-              className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-border-ui bg-surface px-3 font-mono text-xs text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
-            >
-              <Database
-                className="h-3.5 w-3.5"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-              <span>Xuất / Nhập dữ liệu</span>
-            </button>
-          ) : null}
-
-          {hasTier2Controls ? (
-            <button
-              type="button"
-              data-testid="toggle-tier2-btn"
-              aria-expanded={isTier2Open}
-              onClick={handleToggleTier2}
-              className={`inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border px-3 font-mono text-xs transition-colors duration-150 ${
-                isTier2Open
-                  ? 'border-accent bg-accent text-accent-ink'
-                  : 'border-border-ui bg-surface text-ink hover:border-accent hover:bg-surface-alt'
-              }`}
-            >
-              <Layers
-                className="h-3.5 w-3.5"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-              <span>Không gian chuyên sâu</span>
-            </button>
-          ) : null}
-
-          <button
-            type="button"
-            data-testid="demo-fast-forward-btn"
-            onClick={onTriggerDemoFastForward}
-            className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-border-ui bg-surface px-3 font-mono text-xs text-muted transition-colors duration-150 hover:border-accent hover:bg-surface-alt hover:text-ink"
-          >
-            <FastForward
-              className="h-3.5 w-3.5"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-            <span>Chế độ Demo (Giả lập hết giờ)</span>
-          </button>
-        </div>
+    <section aria-label="Sổ tay và Thời điểm vàng" className="w-full space-y-5">
+      {/* Minimal Header — Learning First, Zero Admin Clutter */}
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h1 className="text-lg font-bold tracking-tight text-ink sm:text-xl">
+          Sổ tay & 5 Cấp độ trí nhớ
+        </h1>
+        <p className="text-xs text-muted">
+          Đã lưu vào sổ tay:{' '}
+          <span className="font-mono font-semibold tabular-nums text-ink">
+            {summary.learnedCount}
+          </span>{' '}
+          từ
+        </p>
       </div>
 
-      {/* Tier 1 Focus: Daily Session Launcher & Quick Capture */}
+      {/* Tier 1 Hero: Zero-Config Smart Study Launcher */}
       <div
         data-testid="tier1-daily-launch"
         className="surface-card flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 sm:p-6"
@@ -267,10 +213,10 @@ export function GoldenTimeDashboard({
                   <span className="font-mono font-semibold tabular-nums text-ink">
                     {dueCount} thẻ đến hạn
                   </span>{' '}
-                  · Ước tính ~{estimatedMinutes} phút
+                  · Tự động sắp lịch ~{estimatedMinutes} phút
                 </>
               ) : (
-                'Đã hoàn tất thẻ đến hạn · Có thể ôn thêm hoặc nạp từ mới'
+                'Hệ thống tự chọn sẵn thẻ mới & từ cần củng cố — chỉ cần bấm học'
               )}
             </p>
           </div>
@@ -279,7 +225,7 @@ export function GoldenTimeDashboard({
             type="button"
             data-testid="tier1-start-today-btn"
             onClick={onStartDailySession ?? onStartGoldenReview}
-            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-accent bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink transition-opacity duration-150 hover:opacity-90"
+            className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-xl border border-accent bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink shadow-sm transition-opacity duration-150 hover:opacity-90"
           >
             <Play className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             <span>Bắt đầu phiên hôm nay</span>
@@ -287,13 +233,13 @@ export function GoldenTimeDashboard({
         </div>
 
         {onOpenReviewGames || onOpenLiteReader || onOpenAiPractice ? (
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 border-t border-line/70 pt-3.5">
             {onOpenReviewGames ? (
               <button
                 type="button"
                 data-testid="open-review-games-btn"
                 onClick={onOpenReviewGames}
-                className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl border border-accent/60 bg-surface-alt/70 px-3.5 text-xs font-semibold text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
+                className="inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 rounded-xl border border-accent/60 bg-surface-alt/75 px-3.5 text-xs font-semibold text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
               >
                 <Gamepad2
                   className="h-3.5 w-3.5 text-accent"
@@ -308,7 +254,7 @@ export function GoldenTimeDashboard({
                 type="button"
                 data-testid="open-lite-reader-btn"
                 onClick={onOpenLiteReader}
-                className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl border border-border-ui bg-bg px-3.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
+                className="inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 rounded-xl border border-border-ui bg-bg px-3.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
               >
                 <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Đọc &amp; Đào câu (1T)</span>
@@ -320,7 +266,7 @@ export function GoldenTimeDashboard({
                 type="button"
                 data-testid="open-ai-practice-btn"
                 onClick={onOpenAiPractice}
-                className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl border border-border-ui bg-bg px-3.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
+                className="inline-flex min-h-[42px] cursor-pointer items-center gap-1.5 rounded-xl border border-border-ui bg-bg px-3.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
               >
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>AI Thực hành</span>
@@ -328,81 +274,7 @@ export function GoldenTimeDashboard({
             ) : null}
           </div>
         ) : null}
-
-        {onQuickAddWord ? (
-          <form
-            data-testid="quick-capture-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!quickWord.trim() || !quickMeaning.trim()) {
-                return;
-              }
-              const added = onQuickAddWord({
-                word: quickWord.trim(),
-                meaningVi: quickMeaning.trim(),
-                exampleEn: quickExample.trim() || undefined,
-              });
-              if (added) {
-                setQuickWord('');
-                setQuickMeaning('');
-                setQuickExample('');
-              }
-            }}
-            className="grid grid-cols-1 gap-2 border-t border-line pt-3.5 sm:grid-cols-[1fr_1fr_1fr_auto]"
-          >
-            <input
-              type="text"
-              aria-label="Thu nạp nhanh từ tiếng Anh"
-              placeholder="Từ tiếng Anh mới..."
-              value={quickWord}
-              onChange={(e) => setQuickWord(e.target.value)}
-              className="h-10 min-w-0 rounded-xl border border-border-ui bg-bg px-3 text-xs text-ink placeholder:text-muted focus:border-accent"
-            />
-            <input
-              type="text"
-              aria-label="Nghĩa tiếng Việt"
-              placeholder="Nghĩa tiếng Việt..."
-              value={quickMeaning}
-              onChange={(e) => setQuickMeaning(e.target.value)}
-              className="h-10 min-w-0 rounded-xl border border-border-ui bg-bg px-3 text-xs text-ink placeholder:text-muted focus:border-accent"
-            />
-            <input
-              type="text"
-              aria-label="Ví dụ tiếng Anh (tùy chọn)"
-              placeholder="Câu ví dụ (tùy chọn)..."
-              value={quickExample}
-              onChange={(e) => setQuickExample(e.target.value)}
-              className="h-10 min-w-0 rounded-xl border border-border-ui bg-bg px-3 text-xs text-ink placeholder:text-muted focus:border-accent"
-            />
-            <button
-              type="submit"
-              className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-border-ui bg-bg px-4 text-xs font-semibold text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
-            >
-              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Lưu thẻ</span>
-            </button>
-          </form>
-        ) : null}
       </div>
-
-      {/* Tier 1 Consistency & Capability Summary */}
-      {allVocab.length > 0 || reviewLogs.length > 0 ? (
-        <ConsistencySummary
-          cards={allVocab}
-          fsrsMap={fsrsMap ?? {}}
-          logs={reviewLogs}
-          now={now}
-          dailyMicroFloorTarget={dailyMicroFloorTarget}
-          bedtimeReminderEnabled={bedtimeReminderEnabled}
-          bedtimeReminderTime={bedtimeReminderTime}
-          onChangeMicroFloorTarget={onChangeMicroFloorTarget}
-          onToggleBedtimeReminder={onToggleBedtimeReminder}
-          onChangeBedtimeReminderTime={onChangeBedtimeReminderTime}
-          onStartQuickThreeMinSession={
-            onStartDailySession ?? onStartGoldenReview
-          }
-        />
-      ) : null}
 
       {/* Backlog Triage Alert Banner when overdue > 50 or active */}
       {backlog && fsrsSettings && onToggleBacklogRescue ? (
@@ -415,7 +287,7 @@ export function GoldenTimeDashboard({
         />
       ) : null}
 
-      {/* 5-Column Memory Level Bar Chart */}
+      {/* 5-Column Memory Level Bar Chart (GPU scaleY, zero layout reflow) */}
       <div className="surface-card rounded-2xl border border-line bg-surface p-5 sm:p-6">
         <div className="grid grid-cols-5 items-end gap-3 sm:gap-5">
           {MEMORY_LEVELS.map((lvl) => {
@@ -440,19 +312,20 @@ export function GoldenTimeDashboard({
 
                 <div className="flex h-[152px] w-full max-w-[68px] items-end justify-center rounded-xl border border-line/70 bg-bg p-1.5">
                   <motion.div
-                    initial={prefersReducedMotion ? false : { height: 10 }}
-                    animate={{ height: barHeightPx }}
+                    initial={prefersReducedMotion ? false : { scaleY: 0.12 }}
+                    animate={{ scaleY: 1 }}
                     transition={
                       prefersReducedMotion
                         ? { duration: 0 }
                         : {
                             type: 'spring',
-                            stiffness: 260,
+                            stiffness: 280,
                             damping: 24,
-                            delay: (lvl - 1) * 0.045,
+                            delay: (lvl - 1) * 0.04,
                           }
                     }
-                    className={`w-full rounded-lg ${meta.barClass}`}
+                    style={{ height: barHeightPx }}
+                    className={`w-full origin-bottom rounded-lg ${meta.barClass}`}
                   />
                 </div>
 
@@ -593,6 +466,25 @@ export function GoldenTimeDashboard({
         )}
       </div>
 
+      {/* Consistency & Capability Summary */}
+      {allVocab.length > 0 || reviewLogs.length > 0 ? (
+        <ConsistencySummary
+          cards={allVocab}
+          fsrsMap={fsrsMap ?? {}}
+          logs={reviewLogs}
+          now={now}
+          dailyMicroFloorTarget={dailyMicroFloorTarget}
+          bedtimeReminderEnabled={bedtimeReminderEnabled}
+          bedtimeReminderTime={bedtimeReminderTime}
+          onChangeMicroFloorTarget={onChangeMicroFloorTarget}
+          onToggleBedtimeReminder={onToggleBedtimeReminder}
+          onChangeBedtimeReminderTime={onChangeBedtimeReminderTime}
+          onStartQuickThreeMinSession={
+            onStartDailySession ?? onStartGoldenReview
+          }
+        />
+      ) : null}
+
       {/* Tier 2 Power Workspace (Progressive Disclosure, persisted via tier2Open) */}
       {isTier2Open ? (
         <div
@@ -716,76 +608,188 @@ export function GoldenTimeDashboard({
         </div>
       ) : null}
 
-      {/* Gmail Cloud Sync & Daily Study Reminder Card */}
-      {onOpenGmailModal ? (
-        <div
-          data-testid="dashboard-gmail-card"
-          className="surface-card flex flex-col justify-between gap-4 rounded-2xl border border-line bg-surface p-5 sm:flex-row sm:items-center sm:p-6"
-        >
-          <div className="min-w-0 space-y-1">
-            <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-ink">
-              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Lưu tiến trình & Nhắc học qua Gmail</span>
-            </div>
-
-            {gmailConfig && isValidGmailAddress(gmailConfig.email) ? (
-              <div className="space-y-0.5 text-xs text-muted">
-                <p className="truncate">
-                  Tài khoản:{' '}
-                  <span className="font-mono font-medium text-ink">
-                    {gmailConfig.email}
-                  </span>
-                </p>
-                <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                  <span className="inline-flex items-center gap-1">
-                    <Bell className="h-3 w-3" aria-hidden="true" />
-                    {gmailConfig.reminderEnabled
-                      ? `Nhắc mỗi ngày lúc ${gmailConfig.reminderTime}`
-                      : 'Đang tắt nhắc học hàng ngày'}
-                  </span>
-                  <span>·</span>
-                  <span>{formatLastSyncedAt(gmailConfig.lastSyncedAt)}</span>
-                </p>
-              </div>
-            ) : (
-              <p className="text-xs leading-relaxed text-muted">
-                Kết nối địa chỉ Gmail để tự động lưu sổ tay 5 cấp độ lên Google
-                Drive và nhận email nhắc Thời điểm vàng mỗi ngày.
-              </p>
-            )}
-          </div>
-
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
-            {gmailConfig &&
-            isValidGmailAddress(gmailConfig.email) &&
-            isValidSyncEndpointUrl(gmailConfig.webappUrl) &&
-            onQuickSyncNow ? (
+      {/* Quiet Utilities & Optional Config (subordinated below learning flow) */}
+      <div className="space-y-3 border-t border-line/70 pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
+            Tiện ích &amp; Tùy chọn nâng cao
+          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {onOpenDataSovereignty ? (
               <button
                 type="button"
-                disabled={isSyncing}
-                onClick={onQuickSyncNow}
-                className="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-border-ui bg-bg px-3.5 py-2 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt disabled:cursor-not-allowed disabled:opacity-50"
+                data-testid="open-data-sovereignty-btn"
+                onClick={onOpenDataSovereignty}
+                className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-line bg-surface/80 px-3 font-mono text-xs text-muted transition-colors duration-150 hover:border-accent hover:bg-surface-alt hover:text-ink"
               >
-                <CloudUpload className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{isSyncing ? 'Đang lưu...' : 'Đồng bộ ngay'}</span>
+                <Database
+                  className="h-3.5 w-3.5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span>Xuất / Nhập dữ liệu</span>
+              </button>
+            ) : null}
+
+            {hasTier2Controls ? (
+              <button
+                type="button"
+                data-testid="toggle-tier2-btn"
+                aria-expanded={isTier2Open}
+                onClick={handleToggleTier2}
+                className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border px-3 font-mono text-xs transition-colors duration-150 ${
+                  isTier2Open
+                    ? 'border-accent bg-accent text-accent-ink'
+                    : 'border-line bg-surface/80 text-muted hover:border-accent hover:bg-surface-alt hover:text-ink'
+                }`}
+              >
+                <Layers
+                  className="h-3.5 w-3.5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span>Không gian chuyên sâu</span>
               </button>
             ) : null}
 
             <button
               type="button"
-              data-testid="dashboard-open-gmail-btn"
-              onClick={onOpenGmailModal}
-              className="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-accent bg-accent px-4 py-2 text-xs font-semibold text-accent-ink transition-opacity duration-150 hover:opacity-90"
+              data-testid="demo-fast-forward-btn"
+              onClick={onTriggerDemoFastForward}
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-line bg-surface/80 px-3 font-mono text-xs text-muted transition-colors duration-150 hover:border-accent hover:bg-surface-alt hover:text-ink"
             >
-              <span>
-                {gmailConfig && isValidGmailAddress(gmailConfig.email)
-                  ? 'Cài đặt Gmail & Lịch nhắc'
-                  : 'Kết nối Gmail & Nhắc học'}
-              </span>
+              <FastForward
+                className="h-3.5 w-3.5"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span>Chế độ Demo (Giả lập hết giờ)</span>
             </button>
           </div>
         </div>
-      ) : null}
+
+        {onQuickAddWord ? (
+          <form
+            data-testid="quick-capture-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!quickWord.trim() || !quickMeaning.trim()) {
+                return;
+              }
+              const added = onQuickAddWord({
+                word: quickWord.trim(),
+                meaningVi: quickMeaning.trim(),
+                exampleEn: quickExample.trim() || undefined,
+              });
+              if (added) {
+                setQuickWord('');
+                setQuickMeaning('');
+                setQuickExample('');
+              }
+            }}
+            className="grid grid-cols-1 gap-2 rounded-2xl border border-line/80 bg-surface/70 p-3.5 sm:grid-cols-[1fr_1fr_1fr_auto]"
+          >
+            <input
+              type="text"
+              aria-label="Thu nạp nhanh từ tiếng Anh"
+              placeholder="Thêm nhanh từ tiếng Anh..."
+              value={quickWord}
+              onChange={(e) => setQuickWord(e.target.value)}
+              className="h-9 min-w-0 rounded-xl border border-line bg-bg px-3 text-xs text-ink placeholder:text-muted focus:border-accent"
+            />
+            <input
+              type="text"
+              aria-label="Nghĩa tiếng Việt"
+              placeholder="Nghĩa tiếng Việt..."
+              value={quickMeaning}
+              onChange={(e) => setQuickMeaning(e.target.value)}
+              className="h-9 min-w-0 rounded-xl border border-line bg-bg px-3 text-xs text-ink placeholder:text-muted focus:border-accent"
+            />
+            <input
+              type="text"
+              aria-label="Ví dụ tiếng Anh (tùy chọn)"
+              placeholder="Câu ví dụ (tùy chọn)..."
+              value={quickExample}
+              onChange={(e) => setQuickExample(e.target.value)}
+              className="h-9 min-w-0 rounded-xl border border-line bg-bg px-3 text-xs text-ink placeholder:text-muted focus:border-accent"
+            />
+            <button
+              type="submit"
+              className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-border-ui bg-bg px-3.5 text-xs font-semibold text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
+            >
+              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Lưu thẻ</span>
+            </button>
+          </form>
+        ) : null}
+
+        {/* Gmail Cloud Sync & Daily Study Reminder Card */}
+        {onOpenGmailModal ? (
+          <div
+            data-testid="dashboard-gmail-card"
+            className="flex flex-col justify-between gap-3 rounded-2xl border border-line/80 bg-surface/70 px-4 py-3.5 sm:flex-row sm:items-center"
+          >
+            <div className="min-w-0 space-y-0.5">
+              <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-ink">
+                <Mail className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                <span>Lưu tiến trình & Nhắc học qua Gmail</span>
+              </div>
+
+              {gmailConfig && isValidGmailAddress(gmailConfig.email) ? (
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted">
+                  <span className="truncate font-mono font-medium text-ink">
+                    {gmailConfig.email}
+                  </span>
+                  <span>·</span>
+                  <span className="inline-flex items-center gap-1">
+                    <Bell className="h-3 w-3" aria-hidden="true" />
+                    {gmailConfig.reminderEnabled
+                      ? `Nhắc lúc ${gmailConfig.reminderTime}`
+                      : 'Tắt nhắc'}
+                  </span>
+                  <span>·</span>
+                  <span>{formatLastSyncedAt(gmailConfig.lastSyncedAt)}</span>
+                </p>
+              ) : (
+                <p className="text-xs text-muted">
+                  Tùy chọn: kết nối Gmail để tự sao lưu lên Drive &amp; nhận
+                  email nhắc học.
+                </p>
+              )}
+            </div>
+
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              {gmailConfig &&
+              isValidGmailAddress(gmailConfig.email) &&
+              isValidSyncEndpointUrl(gmailConfig.webappUrl) &&
+              onQuickSyncNow ? (
+                <button
+                  type="button"
+                  disabled={isSyncing}
+                  onClick={onQuickSyncNow}
+                  className="inline-flex min-h-[38px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-border-ui bg-bg px-3 py-1.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <CloudUpload className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{isSyncing ? 'Đang lưu...' : 'Đồng bộ ngay'}</span>
+                </button>
+              ) : null}
+
+              <button
+                type="button"
+                data-testid="dashboard-open-gmail-btn"
+                onClick={onOpenGmailModal}
+                className="inline-flex min-h-[38px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-border-ui bg-bg px-3.5 py-1.5 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-alt"
+              >
+                <span>
+                  {gmailConfig && isValidGmailAddress(gmailConfig.email)
+                    ? 'Cài đặt Gmail & Lịch nhắc'
+                    : 'Kết nối Gmail & Nhắc học'}
+                </span>
+              </button>
+            </div>
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }

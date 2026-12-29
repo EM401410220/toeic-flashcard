@@ -133,8 +133,10 @@ export function ConsistencySummary({
             className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-line"
           >
             <div
-              className="h-full bg-accent-mid transition-[width] duration-300 ease-out dark:bg-accent"
-              style={{ width: `${metrics.masteryPercent}%` }}
+              className="h-full w-full origin-left bg-accent-mid transition-transform duration-300 ease-out dark:bg-accent"
+              style={{
+                transform: `scaleX(${Math.max(0, Math.min(1, metrics.masteryPercent / 100))})`,
+              }}
             />
           </div>
           <p className="mt-1 text-[11px] tabular-nums text-muted">

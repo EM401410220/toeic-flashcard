@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { Gamepad2 } from 'lucide-react';
 import rawVocabData from './data/vocab.json';
 import { AiPracticeModal } from './components/AiPracticeModal';
 import { BacklogTriageBanner } from './components/BacklogTriageBanner';
@@ -273,6 +274,17 @@ export default function App() {
   useEffect(() => {
     applyThemeToDocument(settings.theme);
   }, [settings.theme]);
+
+  // Auto-dismiss transient status notices so the learner never has to close toasts manually
+  useEffect(() => {
+    if (!statusNotice) {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setStatusNotice(null);
+    }, 3800);
+    return () => window.clearTimeout(timer);
+  }, [statusNotice]);
 
   // Live 1-second clock tick ONLY on Dashboard (where HH:MM:SS countdown is visible);
   // 1-minute tick on Study tab prevents 60x/min idle re-renders during card flips/swipes.
@@ -736,11 +748,17 @@ export default function App() {
   }, [allVocab, fsrsMap, fsrsSettings, srsMap]);
 
   const handleStartDailySession = useCallback(() => {
+    const nowMs = Date.now();
+    const detected = detectBacklog(fsrsMap, nowMs);
+    const effectiveSettings: FsrsSettings =
+      detected.isBacklog && !fsrsSettings.backlogRescueActive
+        ? { ...fsrsSettings, backlogRescueActive: true }
+        : fsrsSettings;
     const dailyQueue = buildDailySessionQueue(
       allVocab,
       fsrsMap,
-      Date.now(),
-      fsrsSettings,
+      nowMs,
+      effectiveSettings,
     );
     setSelectedTopic('all');
     setSelectedLevel('all');
@@ -2089,22 +2107,48 @@ export default function App() {
           onToggleCommute={handleToggleCommute}
         />
 
-        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 pb-5 pt-8 sm:px-6 sm:pb-8 sm:pt-10">
-          {statusNotice ? (
+        {/* Whisper-thin GPU session progress hairline (zero clutter while TopBar stays hidden) */}
+        {activeTab === 'study' && sessionQueue.length > 0 ? (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-x-0 top-0 z-30 h-[2.5px] bg-line/40"
+          >
             <div
-              role="status"
-              className="animate-soft-reveal mb-4 flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-2.5 text-xs text-ink"
-            >
-              <span>{statusNotice}</span>
-              <button
-                type="button"
-                onClick={() => setStatusNotice(null)}
-                className="ml-3 cursor-pointer rounded-md px-2 py-1 font-mono text-xs font-medium text-ink transition-colors duration-150 hover:bg-surface-alt"
+              className="h-full w-full origin-left bg-accent/80 transition-transform duration-200 ease-out"
+              style={{
+                transform: `scaleX(${Math.min(1, Math.max(0, (safeIndex + 1) / sessionQueue.length))})`,
+              }}
+            />
+          </div>
+        ) : null}
+
+        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 pb-5 pt-8 sm:px-6 sm:pb-8 sm:pt-10">
+          <AnimatePresence>
+            {statusNotice ? (
+              <motion.div
+                key="status-notice"
+                role="status"
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{
+                  opacity: 0,
+                  y: -6,
+                  transition: { duration: 0.12, ease: 'easeIn' },
+                }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="mb-4 flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-2.5 text-xs text-ink shadow-sm"
               >
-                Đóng
-              </button>
-            </div>
-          ) : null}
+                <span>{statusNotice}</span>
+                <button
+                  type="button"
+                  onClick={() => setStatusNotice(null)}
+                  className="ml-3 cursor-pointer rounded-md px-2 py-1 font-mono text-xs font-medium text-ink transition-colors duration-150 hover:bg-surface-alt"
+                >
+                  Đóng
+                </button>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
 
           {activeTab === 'study' &&
           (backlogStatus.isBacklog || fsrsSettings.backlogRescueActive) ? (
@@ -2286,18 +2330,51 @@ export default function App() {
             </div>
           ) : (
             <section className="animate-soft-reveal surface-card rounded-2xl border border-line bg-surface p-7 text-center sm:p-8">
+              <div className="mx-auto mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-accent text-accent-ink shadow-sm">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="h-5 w-5"
+                  aria-hidden="true"
+                >
+                  <motion.path
+                    d="M5 13l4 4L19 7"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                </svg>
+              </div>
               <p className="text-base font-semibold text-ink">
                 Bạn đã hoàn thành phiên học hiện tại!
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-muted">
-                Xem biểu đồ 5 cấp độ trí nhớ và đếm ngược Thời điểm vàng trong
-                Sổ tay, hoặc tiếp tục luyện tập tự do.
+                Củng cố ngay các từ vừa học bằng Mini-Game tương tác hoặc xem
+                lịch Thời điểm vàng trong Sổ tay.
               </p>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                {learnedReviewPool.length > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => setIsReviewGamesOpen(true)}
+                    className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-accent bg-accent px-5 py-2.5 text-xs font-semibold text-accent-ink transition-opacity duration-150 hover:opacity-95"
+                  >
+                    <Gamepad2 className="h-4 w-4" aria-hidden="true" />
+                    <span>Ôn ngay bằng Mini-Game</span>
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   onClick={() => setActiveTab('dashboard')}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl border border-accent bg-accent px-5 py-2.5 text-xs font-medium text-accent-ink transition-opacity duration-150 hover:opacity-95"
+                  className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl border px-5 py-2.5 text-xs font-medium transition-colors duration-150 ${
+                    learnedReviewPool.length > 0
+                      ? 'border-border-ui bg-bg text-ink hover:border-accent hover:bg-surface-alt'
+                      : 'border-accent bg-accent text-accent-ink hover:opacity-95'
+                  }`}
                 >
                   Mở Sổ tay & Thời điểm vàng
                 </button>
