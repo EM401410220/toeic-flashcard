@@ -6,6 +6,7 @@ import {
   hydrateAudioCache,
   playCardAudio,
   setupMediaSession,
+  subscribeActiveSpeaker,
 } from './audioEngine';
 import { resetFlashcardDbForTests } from '../db/flashcardDb';
 
@@ -226,5 +227,44 @@ describe('audioEngine (Sync-First Audio Cache & Commute Mode)', () => {
     cleanup();
     expect(setActionHandler).toHaveBeenCalledWith('play', null);
     Reflect.deleteProperty(navigator, 'mediaSession');
+  });
+
+  it('rotates randomly across distinct expressive character voices without consecutive repeats and emits active speaker info', () => {
+    const cancel = vi.fn();
+    const speak = vi.fn();
+    class FakeUtterance {
+      text: string;
+      lang = '';
+      rate = 1;
+      pitch = 1;
+      constructor(text: string) {
+        this.text = text;
+      }
+    }
+    Object.defineProperty(window, 'SpeechSynthesisUtterance', {
+      configurable: true,
+      value: FakeUtterance,
+    });
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: { cancel, speak, getVoices: () => [] },
+    });
+
+    const heardIds: string[] = [];
+    const unsubscribe = subscribeActiveSpeaker((info) => {
+      if (info?.speaking) {
+        heardIds.push(info.character.id);
+      }
+    });
+
+    for (let i = 0; i < 6; i += 1) {
+      playCardAudio('reimburse', 'en-US', 1, { scope: 'mix' });
+    }
+    unsubscribe();
+
+    expect(heardIds).toHaveLength(6);
+    for (let i = 1; i < heardIds.length; i += 1) {
+      expect(heardIds[i]).not.toBe(heardIds[i - 1]);
+    }
   });
 });

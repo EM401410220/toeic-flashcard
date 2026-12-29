@@ -11,10 +11,12 @@ import {
   Moon,
   PenLine,
   Shuffle,
+  Sparkles,
   Sun,
   Upload,
   Volume2,
 } from 'lucide-react';
+import type { KokoroEngineState } from '../lib/audio/kokoroClient';
 import {
   TOEIC_LEVELS,
   TOEIC_TOPICS,
@@ -43,6 +45,8 @@ interface TopBarProps {
   playbackRate?: PlaybackRate;
   commuteActive?: boolean;
   canSpeak?: boolean;
+  kokoroState?: KokoroEngineState;
+  onToggleKokoroAi?: () => void;
   onTabChange: (tab: AppTab) => void;
   onTopicChange: (topic: string) => void;
   onLevelChange: (level: 'all' | ToeicLevel) => void;
@@ -76,6 +80,8 @@ export function TopBar({
   playbackRate = 1,
   commuteActive = false,
   canSpeak = false,
+  kokoroState,
+  onToggleKokoroAi,
   onTabChange,
   onTopicChange,
   onLevelChange,
@@ -642,6 +648,40 @@ export function TopBar({
                 >
                   <Ear className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Audio-First</span>
+                </button>
+              ) : null}
+
+              {onToggleKokoroAi && kokoroState ? (
+                <button
+                  type="button"
+                  data-testid="kokoro-ai-toggle-btn"
+                  aria-label="Giọng AI nhân vật lồng tiếng"
+                  aria-pressed={kokoroState.enabled}
+                  title={
+                    kokoroState.status === 'ready'
+                      ? 'Đang bật 12 nhân vật AI Kokoro lồng tiếng ngẫu nhiên (bấm để tắt)'
+                      : kokoroState.status === 'loading'
+                        ? `Đang tải mô hình giọng AI (${kokoroState.progress}%) — vẫn phát ngay bằng giọng Neural trên máy`
+                        : 'Bật 12 nhân vật AI Kokoro lồng tiếng điện ảnh (tải 1 lần ~90MB, lưu cache offline)'
+                  }
+                  onClick={onToggleKokoroAi}
+                  className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors duration-150 ${
+                    kokoroState.enabled
+                      ? 'border-accent bg-accent text-accent-ink'
+                      : 'border-border-ui bg-surface text-ink hover:border-accent hover:bg-surface-alt'
+                  }`}
+                >
+                  <Sparkles
+                    className={`h-3.5 w-3.5 ${kokoroState.status === 'loading' ? 'animate-pulse' : ''}`}
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {kokoroState.status === 'loading'
+                      ? `AI ${kokoroState.progress}%`
+                      : kokoroState.enabled
+                        ? 'AI Phim'
+                        : 'Giọng AI'}
+                  </span>
                 </button>
               ) : null}
 

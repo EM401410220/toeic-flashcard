@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { Gamepad2 } from 'lucide-react';
+import { Gamepad2, Sparkles, Volume2 } from 'lucide-react';
 import rawVocabData from './data/vocab.json';
 import { AiPracticeModal } from './components/AiPracticeModal';
 import { BacklogTriageBanner } from './components/BacklogTriageBanner';
@@ -22,13 +22,28 @@ import {
   createCommuteController,
   hydrateAudioCache,
   isCardAudioPlaying,
+  pickNextVoiceCharacter,
   playCardAudio,
   playCommuteAnswerAudio,
+  prefetchCardVoiceAudio,
   setupMediaSession,
   stopCardAudio,
+  subscribeActiveSpeaker,
+  type ActiveSpeakerInfo,
   type CommuteController,
   type CommuteState,
 } from './lib/audio/audioEngine';
+import {
+  getKokoroState,
+  initKokoroEngine,
+  setKokoroEnabled,
+  subscribeKokoroState,
+  type KokoroEngineState,
+} from './lib/audio/kokoroClient';
+import type {
+  CharacterVoiceProfile,
+  VoiceRegionScope,
+} from './lib/audio/voiceCast';
 import {
   exportBackupJsonString,
   exportCsvString,
@@ -266,6 +281,14 @@ export default function App() {
   });
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [dirtyRevision, setDirtyRevision] = useState<number>(0);
+  const [kokoroState, setKokoroState] = useState<KokoroEngineState>(() =>
+    getKokoroState(),
+  );
+  const [activeSpeaker, setActiveSpeaker] = useState<ActiveSpeakerInfo | null>(
+    null,
+  );
+  const [voiceRegionScope, setVoiceRegionScope] =
+    useState<VoiceRegionScope>('mix');
   const [recognitionLexicon, setRecognitionLexicon] = useState<
     RecognitionLexiconItem[]
   >(() => cachedRecognitionLexicon ?? []);
@@ -278,6 +301,32 @@ export default function App() {
   useEffect(() => {
     applyThemeToDocument(settings.theme);
   }, [settings.theme]);
+
+  // Subscribe to Kokoro-82M AI Voice Worker & Active Character Speaker updates
+  useEffect(() => {
+    const unsubKokoro = subscribeKokoroState(setKokoroState);
+    const unsubSpeaker = subscribeActiveSpeaker(setActiveSpeaker);
+    // Defer background AI model init slightly so initial paint stays instant
+    const bootTimer = window.setTimeout(() => {
+      initKokoroEngine(false);
+    }, 1500);
+    return () => {
+      window.clearTimeout(bootTimer);
+      unsubKokoro();
+      unsubSpeaker();
+    };
+  }, []);
+
+  // Auto-fade the quiet active-speaker chip 2.4s after playback ends
+  useEffect(() => {
+    if (!activeSpeaker || activeSpeaker.speaking) {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setActiveSpeaker((prev) => (prev && !prev.speaking ? null : prev));
+    }, 2400);
+    return () => window.clearTimeout(timer);
+  }, [activeSpeaker]);
 
   // Auto-dismiss transient status notices so the learner never has to close toasts manually
   useEffect(() => {
@@ -497,6 +546,7 @@ export default function App() {
         activeCard.word,
         settings.accent,
         studyPrefs.playbackRate ?? 1,
+        { scope: voiceRegionScope, cardId: activeCard.id },
       );
     }
   }, [
@@ -507,6 +557,46 @@ export default function App() {
     settings.accent,
     studyPrefs.audioFirst,
     studyPrefs.playbackRate,
+    voiceRegionScope,
+  ]);
+
+  // Background pre-fetch current & next card audio with random non-repeating characters when Kokoro AI is ready
+  useEffect(() => {
+    if (
+      activeTab !== 'study' ||
+      !activeCard ||
+      !kokoroState.enabled ||
+      kokoroState.status !== 'ready'
+    ) {
+      return;
+    }
+    const rate = studyPrefs.playbackRate ?? 1;
+    prefetchCardVoiceAudio(
+      activeCard.id,
+      activeCard.word,
+      activeCard.example_en,
+      voiceRegionScope,
+      rate,
+    );
+    const nextCard = sessionQueue[safeIndex + 1];
+    if (nextCard) {
+      prefetchCardVoiceAudio(
+        nextCard.id,
+        nextCard.word,
+        undefined,
+        voiceRegionScope,
+        rate,
+      );
+    }
+  }, [
+    activeTab,
+    activeCard,
+    sessionQueue,
+    safeIndex,
+    kokoroState.enabled,
+    kokoroState.status,
+    studyPrefs.playbackRate,
+    voiceRegionScope,
   ]);
 
   const handleFlipCard = useCallback(() => {
@@ -1262,9 +1352,21 @@ export default function App() {
 
   const handleSpeakText = useCallback(
     (text: string) => {
-      playCardAudio(text, settings.accent, studyPrefs.playbackRate ?? 1);
+      playCardAudio(text, settings.accent, studyPrefs.playbackRate ?? 1, {
+        scope: voiceRegionScope,
+        cardId:
+          activeTab === 'study' && activeCard && text === activeCard.word
+            ? activeCard.id
+            : undefined,
+      });
     },
-    [settings.accent, studyPrefs.playbackRate],
+    [
+      settings.accent,
+      studyPrefs.playbackRate,
+      voiceRegionScope,
+      activeTab,
+      activeCard,
+    ],
   );
 
   const downloadTextFile = useCallback(
@@ -1836,6 +1938,8 @@ export default function App() {
     settings: AppSettings;
     playbackRate: number;
     sessionLength: number;
+    voiceRegionScope: VoiceRegionScope;
+    currentCharacter?: CharacterVoiceProfile;
   }>({
     activeCard,
     currentIndex: safeIndex,
@@ -1843,6 +1947,7 @@ export default function App() {
     settings,
     playbackRate: studyPrefs.playbackRate ?? 1,
     sessionLength: sessionQueue.length,
+    voiceRegionScope,
   });
   commuteLatestRef.current = {
     activeCard,
@@ -1851,6 +1956,8 @@ export default function App() {
     settings,
     playbackRate: studyPrefs.playbackRate ?? 1,
     sessionLength: sessionQueue.length,
+    voiceRegionScope,
+    currentCharacter: commuteLatestRef.current.currentCharacter,
   };
 
   useEffect(() => {
@@ -1911,10 +2018,13 @@ export default function App() {
         setIsFlipped(false);
         const cur = commuteLatestRef.current;
         if (cur.activeCard) {
+          const character = pickNextVoiceCharacter(cur.voiceRegionScope);
+          cur.currentCharacter = character;
           playCardAudio(
             cur.activeCard.word,
             cur.settings.accent,
             cur.playbackRate,
+            { scope: cur.voiceRegionScope, character },
           );
         }
       },
@@ -1928,6 +2038,10 @@ export default function App() {
             cur.settings.accent,
             cur.playbackRate,
             onSpeechDone,
+            {
+              scope: cur.voiceRegionScope,
+              character: cur.currentCharacter,
+            },
           );
         }
       },
@@ -2191,6 +2305,8 @@ export default function App() {
           playbackRate={studyPrefs.playbackRate ?? 1}
           commuteActive={commuteState.active}
           canSpeak={Boolean(activeCard)}
+          kokoroState={kokoroState}
+          onToggleKokoroAi={() => setKokoroEnabled(!kokoroState.enabled)}
           onTabChange={setActiveTab}
           onTopicChange={handleTopicChange}
           onLevelChange={handleLevelChange}
@@ -2208,11 +2324,11 @@ export default function App() {
               handleSpeakText(activeCard.word);
             }
           }}
-          onToggleAccent={() =>
-            updateSettings({
-              accent: settings.accent === 'en-US' ? 'en-GB' : 'en-US',
-            })
-          }
+          onToggleAccent={() => {
+            const nextAccent = settings.accent === 'en-US' ? 'en-GB' : 'en-US';
+            updateSettings({ accent: nextAccent });
+            setVoiceRegionScope(nextAccent);
+          }}
           onToggleAutoSpeak={() =>
             updateSettings({ autoSpeak: !settings.autoSpeak })
           }
@@ -2535,6 +2651,48 @@ export default function App() {
             </section>
           )}
         </main>
+
+        {/* Subtle Active Character Speaker Indicator */}
+        <AnimatePresence>
+          {activeSpeaker ? (
+            <motion.div
+              key={`${activeSpeaker.character.id}-${activeSpeaker.engine}`}
+              data-testid="active-speaker-pill"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{
+                opacity: 0,
+                y: 8,
+                transition: { duration: 0.14, ease: 'easeIn' },
+              }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none fixed bottom-4 right-4 z-30 inline-flex items-center gap-2 rounded-full border border-line bg-surface/95 px-3 py-1.5 text-[11px] text-ink shadow-md backdrop-blur-sm"
+            >
+              {activeSpeaker.engine === 'kokoro' ? (
+                <Sparkles
+                  className={`h-3.5 w-3.5 text-accent ${activeSpeaker.speaking ? 'animate-pulse' : ''}`}
+                  aria-hidden="true"
+                />
+              ) : (
+                <Volume2
+                  className={`h-3.5 w-3.5 text-accent ${activeSpeaker.speaking ? 'animate-speak-wave' : ''}`}
+                  aria-hidden="true"
+                />
+              )}
+              <span className="font-semibold">
+                {activeSpeaker.character.name}
+              </span>
+              <span className="text-muted">
+                · {activeSpeaker.character.regionLabelVi}
+              </span>
+              {activeSpeaker.engine === 'kokoro' ? (
+                <span className="rounded-full bg-accent/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-accent">
+                  AI Phim
+                </span>
+              ) : null}
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
 
         <GmailSyncModal
           isOpen={isGmailModalOpen}

@@ -13,22 +13,71 @@ import {
   loadAllAudioCacheFromDb,
   persistAudioCacheToDb,
 } from '../db/flashcardDb';
+import {
+  getCachedKokoroAudioUrl,
+  getKokoroState,
+  prefetchKokoroSpeech,
+  synthesizeKokoroAudio,
+} from './kokoroClient';
+import {
+  pickRandomCharacterVoice,
+  type CharacterVoiceProfile,
+  type KokoroVoiceId,
+  type VoiceRegionScope,
+} from './voiceCast';
 
 export const PLAYBACK_RATES: readonly PlaybackRate[] = [0.75, 1, 1.25] as const;
 
+export interface ActiveSpeakerInfo {
+  character: CharacterVoiceProfile;
+  engine: 'kokoro' | 'neural_os';
+  speaking: boolean;
+  updatedAt: number;
+}
+
+type SpeakerListener = (info: ActiveSpeakerInfo | null) => void;
+
 const memoryAudioCache = new Map<string, AudioCacheEntry>();
 const inflightCloudFetches = new Map<string, Promise<string | null>>();
+const cardAssignedCharacter = new Map<string, CharacterVoiceProfile>();
+const speakerListeners = new Set<SpeakerListener>();
+
 let activeAudioEl: HTMLAudioElement | null = null;
 let sequenceGeneration = 0;
+let lastCharacterId: KokoroVoiceId | null = null;
+let activeSpeaker: ActiveSpeakerInfo | null = null;
+let isKokoroSynthesizing = false;
+
+function emitActiveSpeaker(info: ActiveSpeakerInfo | null): void {
+  activeSpeaker = info;
+  for (const listener of speakerListeners) {
+    try {
+      listener(info);
+    } catch {
+      // Ignore subscriber errors
+    }
+  }
+}
+
+export function subscribeActiveSpeaker(listener: SpeakerListener): () => void {
+  speakerListeners.add(listener);
+  listener(activeSpeaker);
+  return () => {
+    speakerListeners.delete(listener);
+  };
+}
 
 export function clearMemoryAudioCacheForTests(): void {
   memoryAudioCache.clear();
   inflightCloudFetches.clear();
+  cardAssignedCharacter.clear();
+  lastCharacterId = null;
   stopCardAudio();
 }
 
 export function stopCardAudio(): void {
   sequenceGeneration += 1;
+  isKokoroSynthesizing = false;
   if (activeAudioEl) {
     try {
       activeAudioEl.pause();
@@ -39,9 +88,15 @@ export function stopCardAudio(): void {
     activeAudioEl = null;
   }
   stopSpeech();
+  if (activeSpeaker?.speaking) {
+    emitActiveSpeaker({ ...activeSpeaker, speaking: false });
+  }
 }
 
 export function isCardAudioPlaying(): boolean {
+  if (isKokoroSynthesizing) {
+    return true;
+  }
   if (activeAudioEl && !activeAudioEl.paused && !activeAudioEl.ended) {
     return true;
   }
@@ -70,6 +125,59 @@ export async function hydrateAudioCache(): Promise<number> {
   return entries.length;
 }
 
+export function pickNextVoiceCharacter(
+  scope: VoiceRegionScope = 'mix',
+  rng: () => number = Math.random,
+): CharacterVoiceProfile {
+  const chosen = pickRandomCharacterVoice(scope, lastCharacterId, rng);
+  lastCharacterId = chosen.id;
+  return chosen;
+}
+
+/**
+ * Assigns a random non-repeating character to a card (cached per session so
+ * prefetch and playback use the exact same character) and pre-warms Kokoro AI.
+ */
+export function prefetchCardVoiceAudio(
+  cardId: string,
+  word: string,
+  exampleEn: string | undefined,
+  scope: VoiceRegionScope = 'mix',
+  rate: PlaybackRate | number = 1,
+): CharacterVoiceProfile {
+  let assigned = cardAssignedCharacter.get(cardId);
+  if (!assigned || (scope !== 'mix' && assigned.accent !== scope)) {
+    assigned = pickNextVoiceCharacter(scope);
+    cardAssignedCharacter.set(cardId, assigned);
+    if (cardAssignedCharacter.size > 120) {
+      const oldest = cardAssignedCharacter.keys().next().value;
+      if (oldest) {
+        cardAssignedCharacter.delete(oldest);
+      }
+    }
+  }
+
+  const kokoro = getKokoroState();
+  if (kokoro.enabled && kokoro.status === 'ready') {
+    prefetchKokoroSpeech(word, assigned.id, rate);
+    if (exampleEn && exampleEn.trim().length > 0 && exampleEn.length <= 160) {
+      prefetchKokoroSpeech(exampleEn, assigned.id, rate);
+    }
+  }
+  return assigned;
+}
+
+export function getAssignedCharacterForCard(
+  cardId: string,
+  scope: VoiceRegionScope = 'mix',
+): CharacterVoiceProfile | undefined {
+  const existing = cardAssignedCharacter.get(cardId);
+  if (existing && (scope === 'mix' || existing.accent === scope)) {
+    return existing;
+  }
+  return undefined;
+}
+
 export interface PlayAudioOptions {
   cloudTtsResolver?: (
     text: string,
@@ -77,6 +185,76 @@ export interface PlayAudioOptions {
     rate: number,
   ) => Promise<string | null>;
   onEnd?: () => void;
+  scope?: VoiceRegionScope;
+  character?: CharacterVoiceProfile;
+  cardId?: string;
+}
+
+function playHtmlAudioUrl(
+  url: string,
+  rate: number,
+  gen: number,
+  character: CharacterVoiceProfile,
+  engine: 'kokoro' | 'neural_os',
+  onEnd?: () => void,
+  onFallback?: () => void,
+): boolean {
+  if (typeof Audio === 'undefined') {
+    return false;
+  }
+  try {
+    const audio = new Audio(url);
+    audio.playbackRate = rate;
+    activeAudioEl = audio;
+    emitActiveSpeaker({
+      character,
+      engine,
+      speaking: true,
+      updatedAt: Date.now(),
+    });
+    const onFinish = () => {
+      if (activeAudioEl === audio) {
+        activeAudioEl = null;
+      }
+      if (gen === sequenceGeneration) {
+        emitActiveSpeaker({
+          character,
+          engine,
+          speaking: false,
+          updatedAt: Date.now(),
+        });
+        onEnd?.();
+      }
+    };
+    audio.onended = onFinish;
+    audio.onerror = () => {
+      if (activeAudioEl === audio) {
+        activeAudioEl = null;
+      }
+      if (gen === sequenceGeneration && onFallback) {
+        onFallback();
+      } else {
+        onFinish();
+      }
+    };
+    const playPromise = audio.play?.();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        if (activeAudioEl === audio) {
+          activeAudioEl = null;
+        }
+        if (gen === sequenceGeneration && onFallback) {
+          onFallback();
+        } else {
+          onFinish();
+        }
+      });
+    }
+    return true;
+  } catch {
+    activeAudioEl = null;
+    return false;
+  }
 }
 
 export function playCardAudio(
@@ -90,6 +268,9 @@ export function playCardAudio(
     return false;
   }
 
+  const gen = ++sequenceGeneration;
+  isKokoroSynthesizing = false;
+
   // Cancel any prior HTMLAudioElement before starting new playback
   if (activeAudioEl) {
     try {
@@ -100,40 +281,146 @@ export function playCardAudio(
     activeAudioEl = null;
   }
 
+  const effectiveScope: VoiceRegionScope = options?.scope ?? accent;
+  const character =
+    options?.character ??
+    (options?.cardId
+      ? getAssignedCharacterForCard(options.cardId, effectiveScope)
+      : undefined) ??
+    pickNextVoiceCharacter(effectiveScope);
+
+  // Rotate card assignment after play so repeated clicks on the same word also hear varied voices
+  if (!options?.character && options?.cardId) {
+    cardAssignedCharacter.delete(options.cardId);
+  }
+
   const key = hashAudioKey(trimmed, accent, rate);
   const cached = memoryAudioCache.get(key);
 
   if (cached?.audioUrl && typeof Audio !== 'undefined') {
-    try {
-      const audio = new Audio(cached.audioUrl);
-      audio.playbackRate = rate;
-      activeAudioEl = audio;
-      const onFinish = () => {
-        if (activeAudioEl === audio) {
-          activeAudioEl = null;
-        }
-        options?.onEnd?.();
-      };
-      audio.onended = onFinish;
-      audio.onerror = onFinish;
-      const playPromise = audio.play?.();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
-          if (activeAudioEl === audio) {
-            activeAudioEl = null;
-          }
-          speakWord(trimmed, accent, rate, { onEnd: options?.onEnd });
+    const ok = playHtmlAudioUrl(
+      cached.audioUrl,
+      rate,
+      gen,
+      character,
+      'neural_os',
+      options?.onEnd,
+      () => {
+        speakWord(trimmed, character.accent, rate, {
+          character,
+          onEnd: options?.onEnd,
         });
-      }
+      },
+    );
+    if (ok) {
       return true;
-    } catch {
-      activeAudioEl = null;
-      return speakWord(trimmed, accent, rate, { onEnd: options?.onEnd });
     }
   }
 
-  // Synchronous-first TTS call on cache miss (never await IndexedDB before speaking)
-  const spoken = speakWord(trimmed, accent, rate, { onEnd: options?.onEnd });
+  // Layer 2: In-Browser Kokoro-82M Cinematic Neural AI (12 character voices)
+  const kokoro = getKokoroState();
+  if (kokoro.enabled && kokoro.status === 'ready') {
+    const cachedKokoroUrl = getCachedKokoroAudioUrl(
+      trimmed,
+      character.id,
+      rate,
+    );
+    if (cachedKokoroUrl) {
+      stopSpeech();
+      const played = playHtmlAudioUrl(
+        cachedKokoroUrl,
+        1,
+        gen,
+        character,
+        'kokoro',
+        options?.onEnd,
+        () => {
+          speakWord(trimmed, character.accent, rate, {
+            character,
+            onEnd: options?.onEnd,
+          });
+        },
+      );
+      if (played) {
+        return true;
+      }
+    }
+
+    // Synthesize in Web Worker without blocking main thread
+    stopSpeech();
+    isKokoroSynthesizing = true;
+    emitActiveSpeaker({
+      character,
+      engine: 'kokoro',
+      speaking: true,
+      updatedAt: Date.now(),
+    });
+    void synthesizeKokoroAudio(trimmed, character.id, rate, 8000).then(
+      (url) => {
+        if (gen !== sequenceGeneration) {
+          return;
+        }
+        isKokoroSynthesizing = false;
+        if (url) {
+          const played = playHtmlAudioUrl(
+            url,
+            1,
+            gen,
+            character,
+            'kokoro',
+            options?.onEnd,
+            () => {
+              speakWord(trimmed, character.accent, rate, {
+                character,
+                onEnd: options?.onEnd,
+              });
+            },
+          );
+          if (played) {
+            return;
+          }
+        }
+        // Fallback smoothly to Layer 1 OS Neural voice if synthesis timed out or failed
+        speakWord(trimmed, character.accent, rate, {
+          character,
+          onEnd: () => {
+            if (gen === sequenceGeneration) {
+              emitActiveSpeaker({
+                character,
+                engine: 'neural_os',
+                speaking: false,
+                updatedAt: Date.now(),
+              });
+              options?.onEnd?.();
+            }
+          },
+        });
+      },
+    );
+    return true;
+  }
+
+  // Layer 1 (0ms Sync-First): Expressive OS Neural Voice Cast
+  emitActiveSpeaker({
+    character,
+    engine: 'neural_os',
+    speaking: true,
+    updatedAt: Date.now(),
+  });
+  const spoken = speakWord(trimmed, character.accent, rate, {
+    character,
+    onEnd: () => {
+      if (gen === sequenceGeneration) {
+        emitActiveSpeaker({
+          character,
+          engine: 'neural_os',
+          speaking: false,
+          updatedAt: Date.now(),
+        });
+        options?.onEnd?.();
+      }
+    },
+  });
 
   if (!cached && options?.cloudTtsResolver && !inflightCloudFetches.has(key)) {
     const fetchTask = options
@@ -165,7 +452,7 @@ export function playCardAudio(
 
 /**
  * Reads Vietnamese meaning (only when a Vietnamese system voice is available)
- * followed seamlessly by the English example sentence.
+ * followed seamlessly by the English example sentence using a cohesive character voice.
  */
 export function playCommuteAnswerAudio(
   meaningVi: string,
@@ -173,10 +460,13 @@ export function playCommuteAnswerAudio(
   accent: VoiceAccent,
   rate: PlaybackRate | number = 1,
   onAllFinished?: () => void,
+  options?: { scope?: VoiceRegionScope; character?: CharacterVoiceProfile },
 ): boolean {
   const gen = ++sequenceGeneration;
   const trimmedVi = meaningVi.trim();
   const trimmedEn = exampleEn.trim();
+  const scope = options?.scope ?? accent;
+  const chosenCharacter = options?.character ?? pickNextVoiceCharacter(scope);
 
   const playExample = () => {
     if (gen !== sequenceGeneration) {
@@ -187,10 +477,10 @@ export function playCommuteAnswerAudio(
       return false;
     }
     return playCardAudio(trimmedEn, accent, rate, {
+      scope,
+      character: chosenCharacter,
       onEnd: () => {
-        if (gen === sequenceGeneration) {
-          onAllFinished?.();
-        }
+        onAllFinished?.();
       },
     });
   };

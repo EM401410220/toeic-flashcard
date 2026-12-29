@@ -1,12 +1,18 @@
 import type { VoiceAccent } from '../types/vocab';
+import {
+  pickExpressiveSystemVoice,
+  type CharacterVoiceProfile,
+} from '../lib/audio/voiceCast';
 
 export interface SpeakWordOptions {
   langOverride?: string;
   onEnd?: () => void;
+  character?: CharacterVoiceProfile;
 }
 
 // Hold strong reference to active utterance to avoid Chrome GC bug cutting off onend
 let activeUtteranceRef: SpeechSynthesisUtterance | null = null;
+let lastSystemVoiceName: string | null = null;
 
 export function isTtsSupported(): boolean {
   return (
@@ -73,28 +79,29 @@ export function speakWord(
       synth.resume();
     }
 
-    const targetLang = options?.langOverride ?? accent;
+    const character = options?.character;
+    const targetLang = options?.langOverride ?? character?.accent ?? accent;
     const utterance = new window.SpeechSynthesisUtterance(trimmed);
     utterance.lang = targetLang;
-    utterance.rate = Number.isFinite(rate)
-      ? Math.min(2, Math.max(0.5, rate))
-      : 0.95;
+
+    const baseRate = Number.isFinite(rate) ? rate : 0.95;
+    utterance.rate = Math.min(2, Math.max(0.5, baseRate));
+
+    if (character && !options?.langOverride) {
+      utterance.pitch = Math.min(1.3, Math.max(0.75, character.pitch));
+    }
 
     const voices = synth.getVoices?.() ?? [];
-    const normalizedTarget = targetLang.toLowerCase();
-    const exactVoice =
-      voices.find(
-        (v) => v.lang.replace('_', '-').toLowerCase() === normalizedTarget,
-      ) ??
-      voices.find((v) =>
-        v.lang
-          .replace('_', '-')
-          .toLowerCase()
-          .startsWith(normalizedTarget.slice(0, 2)),
-      );
+    const chosenVoice = pickExpressiveSystemVoice(voices, targetLang, {
+      character: options?.langOverride ? undefined : character,
+      lastVoiceName: options?.langOverride ? null : lastSystemVoiceName,
+    });
 
-    if (exactVoice) {
-      utterance.voice = exactVoice;
+    if (chosenVoice) {
+      utterance.voice = chosenVoice;
+      if (!options?.langOverride) {
+        lastSystemVoiceName = chosenVoice.name;
+      }
     }
 
     let settled = false;
